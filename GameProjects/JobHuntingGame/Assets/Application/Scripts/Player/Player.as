@@ -1,18 +1,17 @@
 #include "PlayerInput.as"
-#include "PlayerTransformation.as"
+#include "PlayerBody.as"
 #include "PlayerMovement.as"
 #include "PlayerDamageFlash.as"
 #include "PlayerCombat.as"
-#include "PlayerEmbedding.as"
 #include "PlayerMovementTarget.as"
 #include "PlayerAttack.as"
 #include "PlayerAnimation.as"
 
+// プレイヤー本体。左右移動・ジャンプ・坂での滑り・ダッシュ（回避）・しゃがみ・攻撃を扱う。
+// 超ジャンプと空中ジャンプは街のショップで解放する能力（ステージ側のお試しでも一時的に使える）。
 class Player : ScriptComponentBehavior {
-    [SerializeField, Tooltip("通常形態のスキンメッシュとAnimatorを持つ表示用オブジェクト")]
+    [SerializeField, Tooltip("スキンメッシュとAnimatorを持つ表示用オブジェクト")]
     Object@ humanoidVisual;
-    [SerializeField, Tooltip("旧アクションステージの球形判定と変身入力を使う")]
-    bool useClassicForms = false;
     [Header("プレイヤーの基本設定")]
 
     [SerializeField, Tooltip("移動速度")]
@@ -27,6 +26,28 @@ class Player : ScriptComponentBehavior {
     Vector3 minVelocity = Vector3(-8.0f, -16.0f, -8.0f);
     [SerializeField, Tooltip("最大速度")]
     Vector3 maxVelocity = Vector3(8.0f, 16.0f, 8.0f);
+
+    [Header("ダッシュ（回避）")]
+
+    [SerializeField, Tooltip("ダッシュ中の横速度")]
+    float dashSpeed = 17.0f;
+    [SerializeField, Tooltip("ダッシュの継続時間（秒）。この間は無敵")]
+    float dashDuration = 0.2f;
+    [SerializeField, Tooltip("ダッシュの再使用までの時間（秒）")]
+    float dashCooldown = 0.45f;
+
+    [Header("しゃがみ・能力")]
+
+    [SerializeField, Tooltip("しゃがみ中の最高速度の倍率")]
+    float crouchSpeedRate = 0.4f;
+    [SerializeField, Tooltip("物を持っている間の最高速度の倍率")]
+    float carrySpeedRate = 0.8f;
+    [SerializeField, Tooltip("しゃがんで静止してから超ジャンプの溜めが完了するまでの時間（秒）")]
+    float superJumpChargeTime = 0.5f;
+    [SerializeField, Tooltip("超ジャンプのジャンプ力倍率")]
+    float superJumpMultiplier = 1.45f;
+    [SerializeField, Tooltip("空中ジャンプのジャンプ力倍率")]
+    float airJumpMultiplier = 0.85f;
 
     [Header("移動方向追従オブジェクト")]
 
@@ -56,16 +77,6 @@ class Player : ScriptComponentBehavior {
     [SerializeField, Tooltip("急斜面を滑り落ちる最大速度")]
     float maxSlideSpeed = 10.0f;
 
-    [Header("Box形態の傾き設定")]
-
-    [SerializeField, Tooltip("Box形態が接地面の法線へ傾く速さ。大きいほど素早く追従する")]
-    float boxGroundTiltFollowSpeed = 8.0f;
-
-    [Header("Cone形態の刺さり解除設定")]
-
-    [SerializeField, Tooltip("Coneが壁から刺さり解除する際に加える上向き速度")]
-    float coneWallReleaseUpwardPower = 6.0f;
-
     [Header("プレイヤーの状態")]
 
     [SerializeField, Tooltip("最大HP")]
@@ -85,11 +96,10 @@ class Player : ScriptComponentBehavior {
 
     // --- 責務ごとに分割したサブモジュール（Awake()で生成） ---
     PlayerInput@ input;
-    PlayerTransformation@ transformation;
+    PlayerBody@ body;
     PlayerMovement@ movement;
     PlayerDamageFlash@ damageFlash;
     PlayerCombat@ combat;
-    PlayerEmbedding@ embedding;
     PlayerMovementTarget@ movementTarget;
     PlayerAttack@ attack = PlayerAttack();
     PlayerAnimation@ animation;
@@ -100,79 +110,76 @@ class Player : ScriptComponentBehavior {
 
     void Awake() {
         @input = PlayerInput();
-        @transformation = PlayerTransformation(this);
-        @movement = PlayerMovement(this, transformation);
+        @body = PlayerBody(this);
+        @movement = PlayerMovement(this, body);
         @damageFlash = PlayerDamageFlash(this);
-        @combat = PlayerCombat(this, movement, damageFlash, transformation);
-        @embedding = PlayerEmbedding(this, transformation);
+        @combat = PlayerCombat(this, movement, damageFlash);
         @movementTarget = PlayerMovementTarget(this);
         @animation = PlayerAnimation(this);
 
-        transformation.Awake();
+        body.Awake();
         animation.Initialize();
+    }
+
+    // 能力の解放状態。街のショップでの購入（グローバル変数）か、ステージのお試し（シーン変数）で有効になる
+    bool SuperJumpUnlocked() {
+        bool unlocked = false, trial = false;
+        GetScene().GetGlobalVariable("LightTown.SuperJumpUnlocked", unlocked);
+        GetScene().GetVariable("Stage.AbilityTrial", trial);
+        return unlocked || trial;
+    }
+    bool AirJumpUnlocked() {
+        bool unlocked = false, trial = false;
+        GetScene().GetGlobalVariable("LightTown.AirJumpUnlocked", unlocked);
+        GetScene().GetVariable("Stage.AbilityTrial", trial);
+        return unlocked || trial;
+    }
+    // 箱やランタンを持っている間は攻撃・ダッシュができない（ステージ側がシーン変数で通知する）
+    bool IsCarrying() {
+        bool carrying = false;
+        GetScene().GetVariable("Player.Carrying", carrying);
+        return carrying;
     }
 
     void Update() {
         const float dt = GetDeltaTime() * GetGameSpeed();
 
         input.Update();
-        embedding.Update(dt);
 
-        bool transformationUnlocked = false;
-        GetScene().GetGlobalVariable("LightTown.TransformationUnlocked", transformationUnlocked);
-        if (input.transformationTriggered &&
-            (useClassicForms || (TownTransformationsEnabled() && transformationUnlocked))) {
-            transformation.CycleForm();
-            // 刺さっている最中に別の形態へ変わった場合は、刺さり状態を強制的に解除する
-            if (!transformation.CanEmbedOnImpact()) {
-                embedding.Release();
-            }
-        }
-
-        if (embedding.IsEmbedded()) {
-            // 刺さっている間は通常の移動・戦闘処理を一切行わず、相手への追従とジャンプ解除だけを見る
-            embedding.FollowSurface();
-            Vector3 popVelocity;
-            if (embedding.TryRelease(input.jumpTriggered, popVelocity)) {
-                movement.ApplyExternalVelocity(popVelocity);
-                // 通常ジャンプと同様、速度を設定したフレームから移動へ反映する。
-                // 次フレームまで待つと先に重力が適用され、通常ジャンプより到達高度が低くなる。
-                movement.ApplyVelocity(dt);
-            }
-        } else {
-            movement.isJumping = input.jumpTriggered;
-
-            movement.UpdateGroundState(dt);
-            // Cone形態は接地中の左右移動ができない（ジャンプと空中移動のみ許可する）
-            const bool allowGroundInput = transformation.CanWalkOnGround() || !movement.IsGrounded();
-            movement.LateralMovement(allowGroundInput ? input.moveDirection : 0.0f);
-            movement.UpdateSlideVelocity(dt, input.moveDirection);
-            movement.UpdateVerticalMotion(dt, combat.isCollidingWithEnemy, combat.enemyHitNormal, combat.enemyBounceRequested);
-            combat.UpdateDamageCooldown(dt);
-            combat.CheckEnemyDamage(input.moveDirection);
-            movement.ApplyVelocity(dt);
-        }
-
-        // 刺さっている間は面に固定されているため、移動方向への回転は更新しない。
-        // 刺さり解除ジャンプ後はApplyExternalVelocityで設定された自機速度に合わせて回転する。
-        if (!embedding.IsEmbedded()) {
-            movement.UpdateBoxGroundTilt(dt);
-            movement.UpdateConeFacing();
-        }
+        movement.isJumping = input.jumpTriggered;
+        movement.UpdateGroundState(dt);
+        movement.UpdateCrouch(dt, input.crouchHeld, input.moveDirection);
+        movement.UpdateDash(dt, input.dashTriggered, input.moveDirection, attack.facing);
+        movement.LateralMovement(input.moveDirection);
+        movement.UpdateSlideVelocity(dt, input.moveDirection);
+        movement.UpdateVerticalMotion(dt, combat.isCollidingWithEnemy, combat.enemyHitNormal, combat.enemyBounceRequested);
+        combat.UpdateDamageCooldown(dt);
+        combat.CheckEnemyDamage(input.moveDirection);
+        combat.CheckHazards(input.moveDirection);
+        movement.ApplyVelocity(dt);
 
         damageFlash.Update(dt);
-        if(embedding.IsEmbedded()||currentHp<=0)attack.Reset();
-        attack.Update(dt,input.moveDirection,input.attackTriggered&&!embedding.IsEmbedded()&&currentHp>0);
+        bool canAttack = currentHp > 0 && !IsCarrying() && !movement.IsDashing();
+        if(currentHp<=0)attack.Reset();
+        attack.Update(dt,input.moveDirection,input.attackTriggered&&canAttack);
         attackSequence=attack.sequence;attackFacing=attack.swingFacing;
         attackAge=attack.age;attackActive=attack.Active();
         CheckDeath();
-        animation.Update();
-        // GetVariableはSerializeFieldのみを公開するため、実行時の攻撃通知はシーン変数で共有する。
-        GetScene().SetVariable("Player.AttackSequence",attackSequence);
-        GetScene().SetVariable("Player.AttackFacing",attackFacing);
-        GetScene().SetVariable("Player.Facing",attack.facing);
-        GetScene().SetVariable("Player.AttackAge",attackAge);
-        GetScene().SetVariable("Player.AttackActive",attackActive);
+        animation.Update(dt);
+        // GetVariableはSerializeFieldのみを公開するため、実行時の状態はシーン変数で共有する。
+        Scene@ scene = GetScene();
+        scene.SetVariable("Player.AttackSequence",attackSequence);
+        scene.SetVariable("Player.AttackFacing",attackFacing);
+        scene.SetVariable("Player.Facing",attack.facing);
+        scene.SetVariable("Player.AttackAge",attackAge);
+        scene.SetVariable("Player.AttackActive",attackActive);
+        scene.SetVariable("Player.Hp",currentHp);
+        scene.SetVariable("Player.MaxHp",maxHp);
+        scene.SetVariable("Player.MoveInput",input.moveDirection);
+        scene.SetVariable("Player.Grounded",movement.IsGrounded());
+        scene.SetVariable("Player.Crouching",movement.IsCrouching());
+        scene.SetVariable("Player.Dashing",movement.IsDashing());
+        scene.SetVariable("Player.VelocityY",movement.velocity.y);
         movementTarget.Update(movement);
 
         // 生の接触情報は毎フレームリセットする（次フレームの衝突コールバックで再設定される）
@@ -182,17 +189,10 @@ class Player : ScriptComponentBehavior {
     }
 
     void OnCollisionEnter(const HitInfo &in hit) {
-        embedding.HandleCollisionContact(hit);
         combat.HandleCollisionEnter(hit);
     }
 
     void OnCollisionStay(const HitInfo &in hit) {
-        embedding.HandleCollisionContact(hit);
-        // 刺さっている間は通常の接地処理（押し戻し等）を行わない。Transformの制御はembedding側に任せる
-        if (embedding.IsEmbedded()) return;
-        // 解除直後に元の面との接触が残っていても、Coneの角度依存の接触法線で
-        // ジャンプ速度が打ち消されないよう、短い猶予時間中は通常衝突処理へ渡さない
-        if (embedding.ShouldIgnoreReleasedSurface(hit)) return;
         movement.HandleCollisionStay(hit);
     }
 
@@ -211,11 +211,19 @@ class Player : ScriptComponentBehavior {
         }
 
         movement.ResetVelocities();
-        embedding.Release();
+        body.Apply(false);
         currentHp = maxHp;
         combat.ResetAfterRespawn();
         damageFlash.Stop();
         attack.Reset();
         attackActive=false;attackAge=1;
+        int respawns = 0;
+        scene.GetVariable("Player.RespawnCount", respawns);
+        scene.SetVariable("Player.RespawnCount", respawns + 1);
+    }
+
+    // 踏み台・バネなど外部から上向きに弾く（ステージ側からCallMethodで呼ぶ）
+    void Launch(float power) {
+        movement.ApplyExternalVelocity(Vector3(movement.velocity.x, jumpPower * power, 0.0f));
     }
 }

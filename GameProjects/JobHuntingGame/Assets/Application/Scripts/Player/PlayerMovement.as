@@ -5,20 +5,17 @@ enum PlayerGroundState {
     Sliding   // 急斜面に接地していて滑り落ちる
 }
 
-// プレイヤーの接地状態遷移、移動、ジャンプ、速度適用を担当する
+// プレイヤーの接地状態遷移、移動、ジャンプ、ダッシュ、しゃがみ、速度適用を担当する
 // 設定値（moveSpeed 等）は Player 側の [SerializeField] をそのまま参照する
 //
-// 速度は役割ごとに3つのベクトルへ集約している（以前はgroundDelta/platformInertiaVelocity/
-// lastGroundVelocityの3つに分かれていたが、「乗っている/最後に乗っていた床の速度」という
-// 同じ概念なのでsurfaceVelocity 1つへ統合した）:
-//   - velocity:        自機自身の運動速度（横移動・重力・ジャンプ・ノックバック）
+// 速度は役割ごとに3つのベクトルへ集約している:
+//   - velocity:        自機自身の運動速度（横移動・重力・ジャンプ・ノックバック・ダッシュ）
 //   - surfaceVelocity: 床由来の速度（接地中は毎フレーム実測値へ更新され、離床した瞬間の
-//                       値がそのまま慣性としてairborne中も使われ続ける。着地すると再び
-//                       実測値で上書きされるため、慣性の開始・終了を別途管理する必要が無い）
+//                       値がそのまま慣性としてairborne中も使われ続ける）
 //   - slideVelocity:   急斜面を滑り落ちる速度
 class PlayerMovement {
     Player@ owner;
-    PlayerTransformation@ transformation;
+    PlayerBody@ body;
 
     PlayerGroundState state = PlayerGroundState::Airborne;
     bool wasGrounded = false;           // 直前フレームが接地状態だったか（着地検出用）
@@ -26,8 +23,6 @@ class PlayerMovement {
     bool isOnSteepSlopeContact = false; // 直近の地面接触が急斜面だったか
     float airborneTime = 1000.0f;       // 最後に地面と接触してからの経過時間（秒）
     Vector3 groundHitNormal = Vector3(0.0f, 0.0f, 0.0f);
-    // このフレームで測定した床の移動量（HandleCollisionStayで設定し、UpdateGroundStateで
-    // surfaceVelocityへ変換する。hasGroundContactがfalseの間は読まれないため明示的なリセットは不要）
     Vector3 rawGroundDelta = Vector3(0.0f, 0.0f, 0.0f);
 
     Vector3 velocity = Vector3(0.0f, 0.0f, 0.0f);
@@ -37,33 +32,49 @@ class PlayerMovement {
     bool isJumping = false;
     bool wasJumping = false;
 
+    // --- ダッシュ（回避） ---
+    float dashTimer = 0.0f;         // 残りダッシュ時間。0より大きい間は無敵
+    float dashCooldownTimer = 0.0f;
+    float dashDirection = 1.0f;
+    bool airDashUsed = false;       // 空中ダッシュは着地まで1回だけ
+
+    // --- しゃがみ・超ジャンプ・空中ジャンプ ---
+    float crouchChargeTime = 0.0f;  // しゃがんで静止している時間（超ジャンプのため）
+    bool airJumpUsed = false;
+    bool superJumpReady = false;
+
     Tag groundColliderTag = Tag("GroundBox");
     Tag audioSourcePlayerLandingTag = Tag("PlayerLanding");
     Tag particleSystemPlayerLandingTag = Tag("PlayerLanding");
 
-    PlayerMovement(Player@ inOwner, PlayerTransformation@ inTransformation) {
+    PlayerMovement(Player@ inOwner, PlayerBody@ inBody) {
         @owner = inOwner;
-        @transformation = inTransformation;
+        @body = inBody;
     }
 
     bool IsGrounded() const {
         return state != PlayerGroundState::Airborne;
     }
 
+    bool IsDashing() const {
+        return dashTimer > 0.0f;
+    }
+
+    bool IsCrouching() const {
+        return body.crouching;
+    }
+
     // 接地の猶予判定・状態遷移・床速度の実測・着地演出をまとめて行う
     void UpdateGroundState(float dt) {
         ProbeGround();
-        // 坂道や動く床の上では、押し戻しの結果次のフレームで一瞬だけ接触が途切れることがあり、
-        // 生の接触フラグをそのまま接地判定に使うと着地判定が毎フレームのように誤爆してしまう。
-        // 「最後に接触してからの経過時間」が猶予時間以内であれば接地扱いとすることで安定させる
+        // 坂道や動く床の上では、押し戻しの結果次のフレームで一瞬だけ接触が途切れることがある。
+        // 「最後に接触してからの経過時間」が猶予時間以内であれば接地扱いとして安定させる
         if (hasGroundContact) {
             airborneTime = 0.0f;
         } else {
             airborneTime += dt;
         }
 
-        // 接地中の床の速度を実測する（動く床への追従・離床後の慣性の両方に使う）。
-        // 猶予期間中で今フレーム接触が無い場合は、前回接触時に測定した値をそのまま使い続ける
         if (hasGroundContact && dt > 0.0f) {
             surfaceVelocity = rawGroundDelta.LengthSquared()<=4 ? rawGroundDelta / dt : Vector3();
         }
@@ -71,12 +82,14 @@ class PlayerMovement {
         const bool grounded = (airborneTime <= owner.groundedGraceTime);
         const PlayerGroundState newState = !grounded
             ? PlayerGroundState::Airborne
-            : ((isOnSteepSlopeContact && transformation.CanSlide()) ? PlayerGroundState::Sliding : PlayerGroundState::Grounded);
+            : (isOnSteepSlopeContact ? PlayerGroundState::Sliding : PlayerGroundState::Grounded);
 
-        // 落下中（velocity.y <= 0）に接地した場合のみ着地として扱う
-        // （猶予時間で接地状態が安定しているため、坂道・動く床での瞬断では再発火しない）
         if (grounded && !wasGrounded && velocity.y <= 0.0f) {
             PlayLandingFeedback();
+        }
+        if (grounded) {
+            airDashUsed = false;
+            airJumpUsed = false;
         }
 
         state = newState;
@@ -102,7 +115,51 @@ class PlayerMovement {
         }
     }
 
+    // しゃがみの開始・解除。下入力中かつ接地中にしゃがみ、頭上が空いていれば立ち上がる。
+    // しゃがんで静止し続けると超ジャンプの溜めが完了する（解放済みの場合のみ）。
+    void UpdateCrouch(float dt, bool crouchHeld, float moveDirection) {
+        bool want = crouchHeld && IsGrounded() && !IsDashing();
+        if (want && !body.crouching) body.Apply(true);
+        else if (!want && body.crouching && body.CanStand()) body.Apply(false);
+
+        if (body.crouching && IsGrounded() && Abs(moveDirection) < 0.01f && owner.SuperJumpUnlocked()) {
+            crouchChargeTime += dt;
+        } else {
+            crouchChargeTime = 0.0f;
+        }
+        superJumpReady = crouchChargeTime >= owner.superJumpChargeTime;
+    }
+
+    // ダッシュ入力の受付と、ダッシュ中の速度維持。空中では着地まで1回だけ使える。
+    void UpdateDash(float dt, bool dashTriggered, float moveDirection, float facing) {
+        if (dashCooldownTimer > 0.0f) dashCooldownTimer -= dt;
+        if (dashTimer > 0.0f) {
+            dashTimer -= dt;
+            velocity.x = dashDirection * owner.dashSpeed;
+            velocity.y = 0.0f;
+            if (dashTimer <= 0.0f) {
+                // ダッシュ後は通常の最高速度へ戻す（勢いは少しだけ残す）
+                velocity.x = dashDirection * owner.maxVelocity.x * 0.75f;
+            }
+            return;
+        }
+        if (!dashTriggered || dashCooldownTimer > 0.0f || owner.IsCarrying()) return;
+        if (!IsGrounded()) {
+            if (airDashUsed) return;
+            airDashUsed = true;
+        }
+        if (body.crouching && !body.CanStand()) return;
+        body.Apply(false);
+        dashDirection = Abs(moveDirection) > 0.01f ? (moveDirection < 0.0f ? -1.0f : 1.0f) : facing;
+        dashTimer = owner.dashDuration;
+        dashCooldownTimer = owner.dashCooldown;
+        slideVelocity = Vector3(0.0f, 0.0f, 0.0f);
+        velocity.x = dashDirection * owner.dashSpeed;
+        velocity.y = 0.0f;
+    }
+
     void LateralMovement(float moveDirection) {
+        if (IsDashing()) return;
         // 移動時の法線方向を計算する
         Vector3 targetNormal;
         if (IsGrounded()) {
@@ -111,11 +168,10 @@ class PlayerMovement {
         } else {
             targetNormal = Vector3(1.0f, 0.0f, 0.0f);
         }
+        float limit = body.crouching ? owner.maxVelocity.x * owner.crouchSpeedRate : owner.maxVelocity.x;
+        if (owner.IsCarrying()) limit *= owner.carrySpeedRate;
 
-        // 左右移動
-        // velocityがminとmaxの範囲内であれば加速
-        if ((moveDirection != 0.0f)
-        && (velocity.x > owner.minVelocity.x && velocity.x < owner.maxVelocity.x)) {
+        if ((moveDirection != 0.0f) && (velocity.x * moveDirection < limit)) {
             velocity += targetNormal * owner.moveSpeed * moveDirection;
         } else {
             velocity.x = Easing::Lerp(velocity.x, 0.0f, owner.lateralDeceleration);
@@ -123,21 +179,21 @@ class PlayerMovement {
                 velocity.y = Easing::Lerp(velocity.y, 0.0f, owner.lateralDeceleration);
             }
         }
+        if (Abs(velocity.x) > limit && Abs(velocity.x) <= owner.maxVelocity.x + 0.01f) {
+            velocity.x = Easing::Lerp(velocity.x, Sign(velocity.x) * limit, 0.3f);
+        }
     }
 
     void UpdateSlideVelocity(float dt, float moveDirection) {
         if (state == PlayerGroundState::Sliding && !isJumping) {
-            // 重力を斜面へ投影した方向（法線の向きに関わらず必ず「下り」方向になる）へ加速する
+            // 重力を斜面へ投影した方向（必ず「下り」方向になる）へ加速する
             Vector3 gravityDir(0.0f, -1.0f, 0.0f);
             Vector3 downhill = gravityDir - groundHitNormal * gravityDir.Dot(groundHitNormal);
             downhill.z = 0.0f;
             if (downhill.LengthSquared() > 0.0001f) {
-                // 投影ベクトルの長さはちょうど sin(斜面角度) になる（平地で0、垂直壁で1）ため、
-                // これを使って「急な斜面ほど強く加速する」ようにする
                 float steepness = downhill.Length();
                 float acceleration = owner.slideAcceleration + steepness * owner.slideAngleAcceleration;
                 slideVelocity += downhill.Normalize() * acceleration * dt * 60.0f;
-                // 滑り速度は最大速度でクランプする
                 if (slideVelocity.Length() > owner.maxSlideSpeed) {
                     slideVelocity = slideVelocity.Normalize() * owner.maxSlideSpeed;
                 }
@@ -145,36 +201,46 @@ class PlayerMovement {
         } else if (state == PlayerGroundState::Grounded ||
                   (moveDirection < 0.0f && slideVelocity.x > 0.0f) ||
                   (moveDirection > 0.0f && slideVelocity.x < 0.0f)) {
-            // 傾斜でない地面に接地しているか、プレイヤーの移動入力があるとき（滑る方向に対して反対の入力があるとき）だけ減速する。
-            // ジャンプ中や空中（地面に接していない）ときはリセットせず、滑り速度をそのまま保持する
             slideVelocity = Math::Lerp(slideVelocity, Vector3(0.0f, 0.0f, 0.0f), owner.lateralDeceleration);
         }
     }
 
     // isCollidingWithEnemy/enemyHitNormal は PlayerCombat が同フレームで検知した敵接触情報
     void UpdateVerticalMotion(float dt, bool isCollidingWithEnemy, const Vector3 &in enemyHitNormal, bool forceEnemyBounce) {
-        // 通常の上からの踏みつけ、またはConeでの敵への突進ならジャンプ状態にする
         bool bouncedOnEnemy = isCollidingWithEnemy &&
             (enemyHitNormal.y > owner.enemyCollisionThreshold || forceEnemyBounce);
         if (bouncedOnEnemy) {
             isJumping = true;
-            // 敵へのバウンドはジャンプ入力の前フレーム状態に依存させず、必ず同じ強さで跳ねる。
-            // Coneがジャンプ中に敵へ突進した場合でも、ここで確実に上向き速度へ上書きする。
             velocity.y = owner.jumpPower;
             airborneTime = owner.groundedGraceTime + 1.0f;
             state = PlayerGroundState::Airborne;
+            airJumpUsed = false;
+            airDashUsed = false;
         }
 
-        // 重力は「実際に接触していないフレーム」で適用する。猶予時間中（接地扱い）でも
-        // 接触が切れている間は重力で地面へ押し戻されるため、坂道・動く床でもすぐ接触が復帰する
-        if (!(hasGroundContact || isCollidingWithEnemy)) {
+        // ダッシュ中は重力を止めて水平に突進する
+        if (!(hasGroundContact || isCollidingWithEnemy) && !IsDashing()) {
             velocity.y -= owner.gravity * dt * 60.0f;
         }
-        if (!bouncedOnEnemy && (IsGrounded() || isCollidingWithEnemy) && isJumping && !wasJumping) {
-            velocity.y = owner.jumpPower;
-            // ジャンプ直後は接地の猶予を打ち切り、離陸直後の再着地誤爆を防ぐ
-            airborneTime = owner.groundedGraceTime + 1.0f;
-            state = PlayerGroundState::Airborne;
+        bool jumpPressed = isJumping && !wasJumping;
+        if (!bouncedOnEnemy && jumpPressed && !IsDashing()) {
+            if (IsGrounded() || isCollidingWithEnemy) {
+                // しゃがみ中は立ち上がれる場所でだけ跳べる（低い隙間の中では跳ばない）
+                if (!body.crouching || body.CanStand()) {
+                    float power = owner.jumpPower;
+                    if (superJumpReady) power *= owner.superJumpMultiplier;
+                    body.Apply(false);
+                    velocity.y = power;
+                    airborneTime = owner.groundedGraceTime + 1.0f;
+                    state = PlayerGroundState::Airborne;
+                    crouchChargeTime = 0.0f;
+                    superJumpReady = false;
+                }
+            } else if (owner.AirJumpUnlocked() && !airJumpUsed) {
+                // 空中ジャンプ：着地まで1回
+                airJumpUsed = true;
+                velocity.y = owner.jumpPower * owner.airJumpMultiplier;
+            }
         }
         wasJumping = isJumping;
     }
@@ -182,20 +248,26 @@ class PlayerMovement {
     void ApplyVelocity(float dt) {
         Transform@ tf = GetTransform();
         if (tf is null) return;
-        // 速度の適用
-        velocity.x = Clamp(velocity.x, owner.minVelocity.x, owner.maxVelocity.x);
+        float horizontalLimit = IsDashing() ? owner.dashSpeed : owner.maxVelocity.x;
+        velocity.x = Clamp(velocity.x, -horizontalLimit, horizontalLimit);
         velocity.y = Clamp(velocity.y, owner.minVelocity.y, owner.maxVelocity.y);
         // 接地中は接地面の法線と逆方向へ押し付けて、下り坂や動く床から離れないようにする
-        // （法線と垂直方向なので、斜面に沿った滑り成分は生まれない）
         Vector3 stick(0.0f, 0.0f, 0.0f);
-        if (IsGrounded() && !isJumping && velocity.y <= 0.0f) {
+        if (IsGrounded() && !isJumping && velocity.y <= 0.0f && !IsDashing()) {
             stick = groundHitNormal * (-owner.groundStickSpeed);
             stick.z = 0.0f;
         }
         Vector3 motion=(velocity+surfaceVelocity+slideVelocity+stick)*Min(dt,.1f);
-        if(owner.useClassicForms || transformation.form!=PlayerForm::Sphere){tf.SetTranslate(tf.GetTranslate()+motion);return;}
         int steps=int(Ceil(motion.Length()/.10f));if(steps<1)steps=1;if(steps>256)steps=256;
-        Vector3 increment=motion/float(steps);for(int step=0;step<steps;++step){Vector3 before=tf.GetTranslate();tf.SetTranslate(before+increment);if(!ResolveMovementOverlap()){tf.SetTranslate(before);if(Abs(increment.x)>.00001f){increment.x=0;velocity.x=0;slideVelocity.x=0;surfaceVelocity.x=0;}else{increment.y=0;velocity.y=0;}}}
+        Vector3 increment=motion/float(steps);
+        for(int step=0;step<steps;++step){
+            Vector3 before=tf.GetTranslate();tf.SetTranslate(before+increment);
+            if(!ResolveMovementOverlap()){
+                tf.SetTranslate(before);
+                if(Abs(increment.x)>.00001f){increment.x=0;velocity.x=0;slideVelocity.x=0;surfaceVelocity.x=0;if(IsDashing())dashTimer=0;}
+                else{increment.y=0;velocity.y=0;}
+            }
+        }
     }
 
     // カメラ等の追従先を配置するための水平速度（自機速度・滑り・床速度を合算し、Y成分を除いたもの）
@@ -205,59 +277,17 @@ class PlayerMovement {
         return horizontalVelocity;
     }
 
-    // Boxのローカル+Y軸を接地面の法線へ、少し遅れて追従させる。
-    // 接地していない間は上向きへ戻すため、空中へ飛び出した後も傾きが残り続けない。
-    void UpdateBoxGroundTilt(float dt) {
-        if (!transformation.IsBox()) return;
-
-        Vector3 targetNormal = hasGroundContact ? groundHitNormal : Vector3(0.0f, 1.0f, 0.0f);
-        targetNormal.z = 0.0f;
-        if (targetNormal.LengthSquared() <= 0.0001f) return;
-        targetNormal = targetNormal.Normalize();
-
-        // 行ベクトル規約でローカル+Yを法線へ向けるZ軸回転。
-        float targetAngle = Atan2(-targetNormal.x, targetNormal.y);
-        Transform@ tf = GetTransform();
-        if (tf is null) return;
-
-        float currentAngle = tf.GetRotate().z;
-        float angleDifference = targetAngle - currentAngle;
-        const float pi = GetPI();
-        while (angleDifference > pi) angleDifference -= pi * 2.0f;
-        while (angleDifference < -pi) angleDifference += pi * 2.0f;
-
-        // dt依存の追従率にして、フレームレートにかかわらず同じ感触に近づける。
-        float follow = Clamp(owner.boxGroundTiltFollowSpeed * dt, 0.0f, 1.0f);
-        tf.SetRotate(Vector3(0.0f, 0.0f, currentAngle + angleDifference * follow));
-    }
-
-    // Coneの先端（プリミティブメッシュのローカル+Y軸）を、自機自身の移動方向へ向ける。
-    // 動く床から受け取るsurfaceVelocityは意図的に含めないため、床に運ばれるだけでは回転しない。
-    void UpdateConeFacing() {
-        if (!transformation.CanEmbedOnImpact()) return;
-
-        Vector3 selfVelocity = velocity + slideVelocity;
-        selfVelocity.z = 0.0f;
-        if (selfVelocity.LengthSquared() <= 0.0001f) return;
-
-        // Z軸回転でローカル+YをselfVelocityの方向へ合わせる。
-        // 行ベクトル規約では+Yを(x, y)へ向ける角度は atan2(-x, y) となる。
-        float angle = Atan2(-selfVelocity.x, selfVelocity.y);
-        Transform@ tf = GetTransform();
-        if (tf !is null) {
-            tf.SetRotate(Vector3(0.0f, 0.0f, angle));
-        }
-    }
-
     // 死亡・リスポーン時に移動関連の速度を全てリセットする
     void ResetVelocities() {
         rawGroundDelta=Vector3();hasGroundContact=false;isOnSteepSlopeContact=false;groundHitNormal=Vector3(0,1,0);airborneTime=1000;state=PlayerGroundState::Airborne;wasGrounded=false;isJumping=false;wasJumping=false;
         velocity = Vector3(0.0f, 0.0f, 0.0f);
         slideVelocity = Vector3(0.0f, 0.0f, 0.0f);
         surfaceVelocity = Vector3(0.0f, 0.0f, 0.0f);
+        dashTimer = 0.0f; dashCooldownTimer = 0.0f; airDashUsed = false; airJumpUsed = false;
+        crouchChargeTime = 0.0f; superJumpReady = false;
     }
 
-    // Cone形態の刺さり解除など、外部要因で速度を強制的に上書きして空中状態へ遷移させる
+    // 外部要因（バネ・踏み台など）で速度を強制的に上書きして空中状態へ遷移させる
     void ApplyExternalVelocity(const Vector3 &in newVelocity) {
         ResetVelocities();
         velocity = newVelocity;
@@ -267,8 +297,6 @@ class PlayerMovement {
     }
 
     // 速度ベクトルvから、surfaceNormal方向へ侵入する成分だけを取り除いたものを返す
-    // （壁・天井への衝突時、各velocity系フィールドをこれへ通すことで、そのフィールドが
-    // 何であっても侵入方向の成分だけを一律に打ち消せる）
     Vector3 CancelIntoSurface(const Vector3 &in v, const Vector3 &in surfaceNormal) const {
         float intoSurface = v.Dot(surfaceNormal);
         return (intoSurface < 0.0f) ? (v - surfaceNormal * intoSurface) : v;
@@ -279,7 +307,7 @@ class PlayerMovement {
         Vector3 size=box.GetSize(),scale=tf.GetScale();shape.type=CollisionShapeType3D::Box;shape.center=tf.GetWorldPosition()+box.GetCenter();shape.halfExtents=Vector3(Abs(size.x*scale.x),Abs(size.y*scale.y),Abs(size.z*scale.z))*.5f;return true;
     }
     void ProbeGround(){
-        if(transformation.form!=PlayerForm::Sphere||hasGroundContact||velocity.y>0||isJumping)return;CollisionShape3D shape;if(!QueryPlayerBox(shape))return;shape.center.y-=.035f;shape.halfExtents.x*=.97f;
+        if(hasGroundContact||velocity.y>0||isJumping)return;CollisionShape3D shape;if(!QueryPlayerBox(shape))return;shape.center.y-=.035f;shape.halfExtents.x*=.97f;
         array<CollisionHit@>@ hits=QueryCollision3D(shape,false,GetOwnerObject());
         for(uint i=0;i<hits.length();++i){CollisionHit@ h=hits[i];if(h.otherCollider is null||h.otherCollider.GetTag()!=groundColliderTag||h.normal.y<=owner.groundedThreshold)continue;
             hasGroundContact=true;groundHitNormal=h.normal;isOnSteepSlopeContact=h.normal.y<owner.slideThreshold;rawGroundDelta=Vector3();Transform@ surface;PreTransform@ previous;
@@ -295,10 +323,22 @@ class PlayerMovement {
             for(uint i=0;i<hits.length();++i)if(hits[i].otherCollider !is null&&hits[i].otherCollider.GetTag()==groundColliderTag&&hits[i].penetration>deepest){best=int(i);deepest=hits[i].penetration;}
             if(best<0)return true;CollisionHit@ hit=hits[uint(best)];Vector3 n=hit.normal;n.z=0;if(n.LengthSquared()<.01f)return false;
             if(Abs(n.x)>.5f&&Abs(n.y)<.2f&&TryQueryStep(shape))continue;
-            Vector3 correction=n*(hit.penetration+.0005f);if(n.y>owner.groundedThreshold){correction=Vector3(0,(hit.penetration+.0005f)/n.y,0);hasGroundContact=true;groundHitNormal=n;}
+            Vector3 correction=n*(hit.penetration+.0005f);
+            if(n.y>owner.groundedThreshold){
+                correction=Vector3(0,(hit.penetration+.0005f)/n.y,0);
+                // ProbeGroundより先にここで接地した場合も、乗っている床の移動量を測って動く床に追従させる
+                if(!hasGroundContact)rawGroundDelta=MeasureSurfaceDelta(hit.otherObject);
+                hasGroundContact=true;groundHitNormal=n;isOnSteepSlopeContact=n.y<owner.slideThreshold;
+            }
             GetTransform().SetTranslate(GetTransform().GetTranslate()+correction);velocity=CancelIntoSurface(velocity,n);slideVelocity=CancelIntoSurface(slideVelocity,n);
         }
         CollisionShape3D remaining;if(!QueryPlayerBox(remaining))return true;return !GroundOverlap(remaining);
+    }
+    // 床オブジェクトの前フレームからのワールド移動量（親子関係で動く床も含む）
+    Vector3 MeasureSurfaceDelta(Object@ surfaceObject){
+        Transform@ surface;PreTransform@ previous;
+        if(surfaceObject is null||!surfaceObject.GetComponent(@surface)||!surfaceObject.GetComponent(@previous))return Vector3();
+        return surface.GetWorldPosition()-previous.GetPreviousWorldPosition();
     }
     bool GroundOverlap(const CollisionShape3D &in shape) {
         array<CollisionHit@>@ hits=QueryCollision3D(shape,false,GetOwnerObject());
@@ -307,91 +347,13 @@ class PlayerMovement {
         return false;
     }
 
-    // 床に押し込まれたボックスは、次の床の上面との接触通知が届く前に、
-    // 露出した側面に当たることがある。乗り越えられるのは、上方に余裕がある小さな段差だけ。
-    // 通常の高さの壁や、上方に障害物がある場合は引き続き移動を止める。
-    bool ResolveFloorSeam(const HitInfo &in hit) {
-        if(transformation.form!=PlayerForm::Sphere||Abs(hit.normal.x)<.5f||Abs(hit.normal.y)>.2f)return false;
-        if(!(hasGroundContact||IsGrounded())||velocity.y>0||isJumping)return false;
-        BoxCollider@ box;Transform@ tf=GetTransform();
-        if(tf is null||!GetComponent(@box)||!box.IsActive())return false;
-        Vector3 rotation=tf.GetWorldRotate();
-        if(rotation.LengthSquared()>.0001f)return false;
-        Vector3 size=box.GetSize(),scale=tf.GetScale();
-        CollisionShape3D shape;shape.type=CollisionShapeType3D::Box;
-        shape.center=tf.GetWorldPosition()+box.GetCenter();
-        shape.halfExtents=Vector3(Abs(size.x*scale.x),Abs(size.y*scale.y),Abs(size.z*scale.z))*.5f;
-        const float limit=.078f,skin=.002f; // 補正量は合計で最大 8 cm。
-        Vector3 center=shape.center;shape.center.y=center.y+limit;
-        if(GroundOverlap(shape))return false;
-        float low=0,high=limit;
-        for(uint i=0;i<5;++i){float middle=(low+high)*.5f;shape.center.y=center.y+middle;if(GroundOverlap(shape))low=middle;else high=middle;}
-        shape.center.y=center.y+high+skin;
-        if(GroundOverlap(shape))return false;
-        tf.SetTranslate(tf.GetTranslate()+Vector3(0,high+skin,0));
-        return true;
-    }
-
     void HandleCollisionStay(const HitInfo &in hit) {
         if (hit.otherObject is null || hit.otherCollider is null) return;
         // トリガーのコライダーは接触の通知だけを受け取り、接地判定も押し戻しも行わない（すり抜ける）
-        if (hit.otherCollider !is null && hit.otherCollider.IsTrigger()) return;
+        if (hit.otherCollider.IsTrigger()) return;
         if (hit.otherCollider.GetTag() != groundColliderTag) return;
-
         // 一括で届くコールバックには、先行する接触補正やテレポートより前の位置が含まれることがある。
-        // 人型キャラクターの衝突は現在のトランスフォームから解決し、
-        // 補正前の古いめり込みベクトルを合算しない。
-        if(!owner.useClassicForms && transformation.form==PlayerForm::Sphere){ResolveMovementOverlap();return;}
-
-        // 法線が上向きなら地面に接触しているとみなす
-        bool seam=ResolveFloorSeam(hit);
-        Vector3 contactNormal=seam?Vector3(0,1,0):hit.normal;
-        bool grounded = contactNormal.y > owner.groundedThreshold;
-        if (!hasGroundContact && grounded) {
-            hasGroundContact = true;
-            groundHitNormal = contactNormal;
-            // 接地面が閾値より急な斜面なら滑り状態にする
-            isOnSteepSlopeContact = contactNormal.y < owner.slideThreshold;
-        } else if (!grounded) {
-            // 壁・天井との接触。侵入方向（法線と逆向き）へ進もうとしている速度成分だけを
-            // 打ち消して、壁に張り付いたまま速度が蓄積し続けたり、天井に頭をぶつけても
-            // 上昇速度がそのまま残ってしまったりしないようにする
-            // （法線に沿った成分だけを除去するので、壁に沿った方向の成分はそのまま残る）。
-            // velocity/slideVelocityのどちらも壁へ侵入し得るため、両方をこの共通処理へ通す
-            // （新しい速度ベクトルが増えた場合も、ここへ1行追加するだけで打ち消しが効くようにする）
-            Vector3 wallNormal = hit.normal;
-            wallNormal.z = 0.0f;
-            velocity = CancelIntoSurface(velocity, wallNormal);
-            slideVelocity = CancelIntoSurface(slideVelocity, wallNormal);
-            // 床から引き継いだ慣性は、別の壁面へ衝突した時点で終了する
-            surfaceVelocity = Vector3(0.0f, 0.0f, 0.0f);
-        }
-
-        // 動く床への追従。地面のTransformとPreTransform（前フレームの値）との差分から
-        // 実際の移動量を求めておき、UpdateGroundState()側でsurfaceVelocityへ変換する
-        // （velocity本体に加算すると接地中に蓄積し続けてしまうため）。Velocityコンポーネントを
-        // 見る方式と違い、地面がどんな方法で動いていても（スクリプトで直接Transformを
-        // 書き換えていても）追従できる
-        if (grounded) {
-            Transform@ groundTransform;
-            PreTransform@ groundPreTransform;
-            if (hit.otherObject.GetComponent(@groundTransform) && hit.otherObject.GetComponent(@groundPreTransform)) {
-                rawGroundDelta = groundTransform.GetTranslate() - groundPreTransform.GetPreviousTranslate();
-            } else {
-                rawGroundDelta = Vector3(0.0f, 0.0f, 0.0f);
-            }
-        }
-
-        // 衝突判定から押し戻しベクトルを計算してプレイヤーを押し戻す
-        Transform@ tf = GetTransform();
-        if (tf !is null) {
-            Vector3 pushBack = seam?Vector3():hit.normal * hit.penetration;
-            pushBack.z = 0.0f;
-            // 着地判定がある場合はY方向だけ押し戻す
-            if (grounded) {
-                pushBack.x = 0.0f;pushBack.y=hit.penetration/Max(hit.normal.y,.001f);
-            }
-            tf.SetTranslate(tf.GetTranslate() + pushBack);
-        }
+        // 衝突は現在のトランスフォームから解決し、補正前の古いめり込みベクトルを合算しない。
+        ResolveMovementOverlap();
     }
 }

@@ -12,10 +12,13 @@ class PlayerAnimation {
     float facing=1;
     bool wasAttacking=false;
     string clip,attackClip="UAL_Punch_Cross";
+    Vector3 baseTranslate;Vector3 baseScale;bool baseCaptured=false;
+    float crouchBlend=0;
     PlayerAnimation(Player@ player){@owner=player;}
     void Initialize(){
         @visual=owner.humanoidVisual;
         if(visual is null)return;
+        if(!baseCaptured){baseTranslate=visual.GetTransform().GetTranslate();baseScale=visual.GetTransform().GetScale();baseCaptured=true;}
         visual.GetComponent(@animator);visual.GetComponent(@skin);
         // Awake時には参照先のコンポーネントが未生成の場合がある。初回Updateでも解決する。
         if(animator is null||skin is null)return;
@@ -26,17 +29,17 @@ class PlayerAnimation {
         if(clip!=name){animator.SetClipName(name);clip=name;}
         animator.SetLoop(loop);animator.SetPlaybackSpeed(speed);animator.Play();
     }
-    void Update(){
+    void Update(float dt){
         if(visual is null||animator is null||skin is null)Initialize();
         if(visual is null||animator is null||skin is null)return;
-        bool humanoid=owner.transformation.form==PlayerForm::Sphere;
-        GetScene().SetVariable("Player.Humanoid",humanoid);
-        visual.SetActive(humanoid);
-        if(!humanoid){animator.Stop();wasAttacking=false;return;}
+        GetScene().SetVariable("Player.Humanoid",true);
         float horizontal=owner.movement.velocity.x;
         bool attacking=owner.attack.Active();
         if(!attacking&&Abs(owner.input.moveDirection)>.01f)facing=owner.input.moveDirection<0?-1.0f:1.0f;
-        if(attacking){
+        if(owner.movement.IsDashing()){
+            facing=owner.movement.dashDirection;
+            Select("Dash",true,1.6f);
+        }else if(attacking){
             facing=owner.attack.swingFacing;
             if(!wasAttacking){bool harvest=false;GetScene().GetVariable("Player.HarvestTarget",harvest);attackClip=harvest?"UAL_Sword_Attack":"UAL_Punch_Cross";}
             Select(attackClip,false,(attackClip=="UAL_Sword_Attack"?1.5f:1.0f)/.3f);
@@ -47,10 +50,18 @@ class PlayerAnimation {
         }
         wasAttacking=attacking;
         GetScene().SetVariable("Player.WeaponSwing",attacking&&attackClip=="UAL_Sword_Attack");
+        // しゃがみ用のクリップが無いため、表示を縦に潰して足元の高さを保つ
+        crouchBlend=Easing::Lerp(crouchBlend,owner.movement.IsCrouching()?1.0f:0.0f,Clamp(dt*18,0,1));
+        float squash=1-crouchBlend*.45f;
+        visual.GetTransform().SetScale(Vector3(baseScale.x*(1+crouchBlend*.12f),baseScale.y*squash,baseScale.z));
+        visual.GetTransform().SetTranslate(baseTranslate);
         // glTFの前方+Zは左手系への読み込みで-Zになる。
         visual.GetTransform().SetRotate(Vector3(0,facing>0?-1.5707963f:1.5707963f,0));
         bool flash=owner.damageFlash.flashTimer>0&&int(owner.damageFlash.flashTimer/owner.damageFlashInterval)%2==0;
-        skin.SetInstanceColor(flash?owner.damageFlashColor:Vector4(1,1,1,1));skin.SetInstanceColorBlendMode(flash?0:1);
+        // 超ジャンプの溜めが完了したら水色に光らせる
+        bool charged=owner.movement.superJumpReady;
+        Vector4 tint=flash?owner.damageFlashColor:(charged?Vector4(.45f,.9f,1,1):Vector4(1,1,1,1));
+        skin.SetInstanceColor(tint);skin.SetInstanceColorBlendMode(flash?0:1);
         GetScene().SetVariable("Player.AnimationClip",clip);
     }
 }

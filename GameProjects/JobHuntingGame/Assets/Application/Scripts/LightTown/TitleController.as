@@ -55,7 +55,8 @@ class TitleController : ScriptComponentBehavior {
             if (!state.Initialize(GetScene())) { notice.SetText(TownTr("ゲーム設定を読み込めません。", "Unable to load game rules.")); return; }
             state.NewGame();
             if (!state.Save()) { notice.SetText(TownTr("セーブできません。\n保存先を確認してください。", "Unable to save.\nCheck the save location.")); return; }
-            Go();
+            // 最初はアクションのチュートリアルから始めて、遊び方を把握してもらう
+            Go("ActionTutorialScene");
         }
         if (click == 1 && canContinue) {
             Json@ saved = LoadJsonFile("SaveData/LightTown.json");
@@ -65,11 +66,14 @@ class TitleController : ScriptComponentBehavior {
             GetScene().SetGlobalVariable("LightTown.State", saved.ToString());
             GetScene().SetGlobalVariable("LightTown.LastRealTime", GetMonotonicSeconds());
             GetScene().SetGlobalVariable("LightTown.TransformationUnlocked", saved.GetBool("transformationUnlocked"));
-            Go();
+            GetScene().SetGlobalVariable("LightTown.SuperJumpUnlocked", saved.GetBool("superJumpUnlocked"));
+            GetScene().SetGlobalVariable("LightTown.AirJumpUnlocked", saved.GetBool("airJumpUnlocked"));
+            // チュートリアル未クリアのセーブはチュートリアルから再開する
+            Go(saved.GetBool("actionTutorialCleared", true) ? "CityScene" : "ActionTutorialScene");
         }
     }
-    void Go() {
-        GetScene().SetNextSceneName("CityScene"); leaving = transition.Begin("CityScene");
+    void Go(const string &in target = "CityScene") {
+        GetScene().SetNextSceneName(target); leaving = transition.Begin(target);
         if (!leaving) notice.SetText(TownTr("街へ移動できませんでした。", "Unable to open the town."));
     }
 }

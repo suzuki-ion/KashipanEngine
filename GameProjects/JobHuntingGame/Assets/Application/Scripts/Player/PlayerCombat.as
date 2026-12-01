@@ -1,48 +1,35 @@
-// 他オブジェクトのEnemy.asへ撃破を要求する（ScriptComponent.SetVariableでrequestDefeatを
-// 立てるだけの共通処理。Box形態の踏みつけとCone形態の敵への突進で使用する）
-void RequestEnemyDefeat(Object@ enemyObject) {
-    ScriptComponent@ enemyScript;
-    if (!enemyObject.GetComponent(@enemyScript)) return;
-    bool value = true;
-    enemyScript.SetVariable("requestDefeat", value);
-}
-
-// 敵接触の検知、被ダメージ、ノックバック、死亡コライダーを担当する
+// 敵接触の検知、被ダメージ、ノックバック、死亡コライダー、ギミックからのダメージ要求を担当する
 class PlayerCombat {
     Player@ owner;
     PlayerMovement@ movement;
     PlayerDamageFlash@ damageFlash;
-    PlayerTransformation@ transformation;
 
     bool isCollidingWithEnemy = false;
     bool enemyBounceRequested = false;
     Vector3 enemyHitNormal = Vector3(0.0f, 0.0f, 0.0f);
-    // isCollidingWithEnemyと同時に更新する、接触相手の敵オブジェクト（Box形態の踏みつけ撃破用）
     Object@ collidingEnemyObject;
     float damageCooldownTimer = 0.0f;
+    // ギミック（トゲ・大砲の弾など）は別スクリプトから「Player.HazardSequence」を増やして通知する
+    int lastHazardSequence = 0;
 
     Tag enemyColliderTag = Tag("EnemySphere");
     Tag deathLineColliderTag = Tag("DeathLine");
     Tag legacyDeathColliderTag = Tag("Death");
 
-    PlayerCombat(Player@ inOwner, PlayerMovement@ inMovement, PlayerDamageFlash@ inDamageFlash, PlayerTransformation@ inTransformation) {
+    PlayerCombat(Player@ inOwner, PlayerMovement@ inMovement, PlayerDamageFlash@ inDamageFlash) {
         @owner = inOwner;
         @movement = inMovement;
         @damageFlash = inDamageFlash;
-        @transformation = inTransformation;
+        GetScene().GetVariable("Player.HazardSequence", lastHazardSequence);
     }
 
     void HandleCollisionEnter(const HitInfo &in hit) {
-        if (hit.otherObject is null) return;
+        if (hit.otherObject is null || hit.otherCollider is null) return;
         if (hit.otherCollider.GetTag() == enemyColliderTag) {
             if (!isCollidingWithEnemy) {
                 isCollidingWithEnemy = true;
                 enemyHitNormal = hit.normal;
                 @collidingEnemyObject = hit.otherObject;
-                if (transformation.CanImpactDefeatEnemy()) {
-                    RequestEnemyDefeat(collidingEnemyObject);
-                    enemyBounceRequested = true;
-                }
             }
         } else if (hit.otherCollider.GetTag() == deathLineColliderTag ||
                    hit.otherCollider.GetTag() == legacyDeathColliderTag) {
@@ -57,23 +44,30 @@ class PlayerCombat {
         }
     }
 
-    // 敵の上以外から触れた場合にダメージを受ける（上から踏んだ場合はPlayerMovement::UpdateVerticalMotion()のバウンド処理に任せる）
+    bool IsInvulnerable() const {
+        return damageCooldownTimer > 0.0f || movement.IsDashing();
+    }
+
+    // 敵の上以外から触れた場合にダメージを受ける（上から踏んだ場合はバウンド処理に任せる）
     void CheckEnemyDamage(float moveDirection) {
         if (!isCollidingWithEnemy) return;
-
-        if (enemyHitNormal.y > owner.enemyCollisionThreshold) {
-            // 上からの接触＝踏みつけ。Box形態はここで敵を撃破する。
-            // Sphere/ConeはPlayerSphereタグを使うため、敵自身の踏まれ判定で撃破される。
-            if (transformation.CanStompDefeatEnemy() && collidingEnemyObject !is null) {
-                RequestEnemyDefeat(collidingEnemyObject);
-            }
-            return; // 踏みつけ自体では自分はダメージを受けない
-        }
-
-        if (!transformation.TakesContactDamage()) return;
-        if (damageCooldownTimer > 0.0f) return;
-
+        if (enemyHitNormal.y > owner.enemyCollisionThreshold) return; // 踏みつけ自体では自分はダメージを受けない
+        if (IsInvulnerable()) return;
         TakeDamage(owner.damageAmount, enemyHitNormal, moveDirection);
+    }
+
+    // トゲや弾などのギミックからのダメージ要求を処理する（ダッシュ中・無敵時間中は無効）
+    void CheckHazards(float moveDirection) {
+        int sequence = lastHazardSequence;
+        GetScene().GetVariable("Player.HazardSequence", sequence);
+        if (sequence == lastHazardSequence) return;
+        lastHazardSequence = sequence;
+        if (IsInvulnerable()) return;
+        float sourceX = GetTransform().GetTranslate().x;
+        GetScene().GetVariable("Player.HazardSourceX", sourceX);
+        float dx = GetTransform().GetTranslate().x - sourceX;
+        Vector3 normal = Vector3(Abs(dx) < 0.05f ? 0.0f : Sign(dx), 0.5f, 0.0f);
+        TakeDamage(owner.damageAmount, normal, moveDirection);
     }
 
     void TakeDamage(int amount, const Vector3 &in hitNormal, float moveDirection) {

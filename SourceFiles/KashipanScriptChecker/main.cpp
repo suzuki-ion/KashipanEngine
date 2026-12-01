@@ -46,6 +46,44 @@ int ResolveIncludePath(const char *include, const char *from, CScriptBuilder *bu
     return builder->AddSectionFromFile(includePath.c_str());
 }
 
+/// @brief ScriptComponent::ValidateGCValueDeclarationsと同じ規則で、エンジンのローダーが拒否する宣言を検出する
+/// @details GC管理対象の型（array<T>・dictionary等）やスクリプトクラス型を、ハンドル（@）無しで
+///          グローバル変数・クラスのメンバ変数として宣言するとビルドが中止されるため、ここでもエラーにする。
+bool CheckGCValueDeclarations(asIScriptModule *module, asIScriptEngine *engine, const std::string &path) {
+    if (!module || !engine) return true;
+    const auto isUnsafeValueType = [engine](int typeId) {
+        if (typeId & asTYPEID_OBJHANDLE) return false;
+        asITypeInfo *type = engine->GetTypeInfoById(typeId);
+        if (!type) return false;
+        const asQWORD flags = type->GetFlags();
+        return (flags & asOBJ_GC) != 0 || (flags & asOBJ_SCRIPT_OBJECT) != 0;
+    };
+    bool ok = true;
+    for (asUINT i = 0; i < module->GetGlobalVarCount(); ++i) {
+        const char *name = nullptr;
+        int typeId = 0;
+        if (module->GetGlobalVar(i, &name, nullptr, &typeId) < 0 || !name) continue;
+        if (isUnsafeValueType(typeId)) {
+            std::fprintf(stderr, "[Error] %s: global '%s' must be declared as a handle (@)\n", path.c_str(), name);
+            ok = false;
+        }
+    }
+    for (asUINT t = 0; t < module->GetObjectTypeCount(); ++t) {
+        asITypeInfo *classType = module->GetObjectTypeByIndex(t);
+        if (!classType || !(classType->GetFlags() & asOBJ_SCRIPT_OBJECT)) continue;
+        for (asUINT p = 0; p < classType->GetPropertyCount(); ++p) {
+            const char *propName = nullptr;
+            int propTypeId = 0;
+            if (classType->GetProperty(p, &propName, &propTypeId) < 0 || !propName) continue;
+            if (isUnsafeValueType(propTypeId)) {
+                std::fprintf(stderr, "[Error] %s: field '%s::%s' must be declared as a handle (@)\n", path.c_str(), classType->GetName(), propName);
+                ok = false;
+            }
+        }
+    }
+    return ok;
+}
+
 } // namespace
 
 /// @brief KashipanEngineを起動せずAngelScriptのコンパイルチェックだけを行うCLIツール
@@ -92,6 +130,8 @@ int main(int argc, char **argv) {
             allOk = false;
         } else if (!built || gHadError) {
             std::fprintf(stderr, "[Error] build failed: %s\n", path.c_str());
+            allOk = false;
+        } else if (!CheckGCValueDeclarations(builder.GetModule(), engine, path)) {
             allOk = false;
         } else {
             std::fprintf(stdout, "[OK] %s\n", path.c_str());

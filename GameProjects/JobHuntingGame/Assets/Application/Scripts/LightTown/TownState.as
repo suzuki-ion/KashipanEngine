@@ -84,6 +84,7 @@ class TownState {
         data.SetFloat("dispatchRemaining", 0); data.SetBool("dispatchActive", false);
         data.SetInt("guildDispatchVersion",1);
         data.SetBool("transformationUnlocked", false); data.SetBool("cleared", false);
+        data.SetBool("superJumpUnlocked", false); data.SetBool("airJumpUnlocked", false); data.SetBool("actionTutorialCleared", false); data.SetInt("actionStagesCleared", 0);
         data.SetBool("clearAcknowledged", false);
         data.SetInt("expedition", 0);
         data.SetString("selectedStage", "forest");
@@ -95,6 +96,8 @@ class TownState {
         // この時計は実行中のセッションに属するため、ディスクには残り時間だけを保存する。
         scene.SetGlobalVariable("LightTown.LastRealTime", lastRealTime);
         scene.SetGlobalVariable("LightTown.TransformationUnlocked", data.GetBool("transformationUnlocked"));
+        scene.SetGlobalVariable("LightTown.SuperJumpUnlocked", data.GetBool("superJumpUnlocked"));
+        scene.SetGlobalVariable("LightTown.AirJumpUnlocked", data.GetBool("airJumpUnlocked"));
     }
     bool Save() {
         Publish();
@@ -282,13 +285,16 @@ class TownState {
         string problem=DeleteProblem(x,z);if(problem!=""){message=problem;return false;}
         Json@ list=Buildings();Json@ next=Json();next.Parse("[]");for(uint i=0;i<list.Size();++i){Json@ b=list.At(i);if(b.GetInt("x")!=x||b.GetInt("z")!=z)next.PushJson(b);}SetBuildings(next);infrastructureDirty=true;EnsureInfrastructure();ReconcilePollution();SyncDispatchSummary();message=TownTr("施設を削除しました。建築資材の返金はありません。","Facility removed. Construction materials are not refunded.");if(persist)Save();return true;
     }
+    // ショップで買える能力。行動名 → 保存データのキー
+    string AbilityKey(const string &in action){return action=="superJump"?"superJumpUnlocked":(action=="airJump"?"airJumpUnlocked":"");}
+    bool ProductOwned(Json@ item){if(item is null)return false;string key=AbilityKey(item.GetString("action"));return key!=""&&data.GetBool(key);}
     string ProductProblem(uint index) {
         Json@ items=rules.GetJson("shopItems");Json@ item=items is null?null:items.At(index);
         if(item is null)return TownTr("商品がありません。","Product not found.");
         if(item.GetString("action")=="transformation"&&!TownTransformationsEnabled())return TownTr("変身機能は現在利用できません。","Transformation is currently unavailable.");
         if(WorkingCount(3)==0)return TownTr("道路に隣接し街灯に照らされたショップが必要です。","A road-connected, illuminated shop is required.");
-        if(item.GetString("action")!="transformation")return TownTr("この商品は準備中です。","This product is not available yet.");
-        if(data.GetBool("transformationUnlocked"))return TownTr("購入済みです。","Already purchased.");
+        if(AbilityKey(item.GetString("action"))=="")return TownTr("この商品は準備中です。","This product is not available yet.");
+        if(ProductOwned(item))return TownTr("購入済みです。","Already purchased.");
         if(data.GetInt("wood")<item.GetInt("wood")||data.GetInt("stone")<item.GetInt("stone")||data.GetInt("crystal")<item.GetInt("crystal"))return TownTr("購入に必要な資材が足りません。","Not enough resources.");
         return "";
     }
@@ -296,8 +302,10 @@ class TownState {
         string problem=ProductProblem(index);if(problem!=""){message=problem;return false;}
         Json@ item=rules.GetJson("shopItems").At(index);
         AddResources(-int(item.GetInt("wood")),-int(item.GetInt("stone")),-int(item.GetInt("crystal")));
-        data.SetBool("transformationUnlocked",true);
-        message=TownTr("変身を解放しました！遠征中にEで切り替えられます。","Transformation unlocked! Press E during expeditions.");Save();return true;
+        string action=item.GetString("action");
+        data.SetBool(AbilityKey(action),true);
+        message=action=="superJump"?TownTr("超ジャンプを解放！しゃがんで溜めてからジャンプ。","Super Jump unlocked! Crouch to charge, then jump."):TownTr("空中ジャンプを解放！空中でもう一度ジャンプできる。","Air Jump unlocked! Jump again in mid-air.");
+        Save();return true;
     }
     void BuyTransformation() { BuyProduct(0); }
     bool DispatchAt(int x,int z,bool persist=true){

@@ -43,7 +43,6 @@
                 "data": {
                     "customData": {
                         "fields": {
-                            "useClassicForms": true,
                             "boxGroundTiltFollowSpeed": 8.0,
                             "coneWallReleaseUpwardPower": 16.0,
                             "currentHp": 3,
@@ -124,7 +123,7 @@
                             true
                         ]
                     },
-                    "isActive": true,
+                    "isActive": false,
                     "priority": 1,
                     "tag": "PlayerSphere"
                 },
@@ -138,12 +137,12 @@
                             "y": 0.0,
                             "z": 0.0
                         },
-                        "continuousDetection": false,
+                        "continuousDetection": true,
                         "isTrigger": false,
                         "size": {
-                            "x": 1.0,
-                            "y": 1.0,
-                            "z": 1.0
+                            "x": 1,
+                            "y": 2,
+                            "z": 1
                         },
                         "syncPosition": [
                             true,
@@ -157,7 +156,7 @@
                             true
                         ]
                     },
-                    "isActive": false,
+                    "isActive": true,
                     "priority": 1,
                     "tag": "GroundBox"
                 },

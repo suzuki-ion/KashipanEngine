@@ -11,8 +11,8 @@ class EnemyShadow {
     Object@ owner;
     MeshRenderer@ bodyRenderer;
     Object@ glow;                       // プレハブ子の点光源。暗闇では消す
-    array<Object@> eyes;
-    array<MeshRenderer@> eyeRenderers;
+    array<Object@>@ eyes = array<Object@>();
+    array<MeshRenderer@>@ eyeRenderers = array<MeshRenderer@>();
     array<Object@>@ zones;
 
     // 調整値

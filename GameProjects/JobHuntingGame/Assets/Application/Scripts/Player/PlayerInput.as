@@ -2,8 +2,9 @@
 class PlayerInput {
     float moveDirection = 0.0f;
     bool jumpTriggered = false;
-    bool transformationTriggered = false;
     bool attackTriggered = false;
+    bool dashTriggered = false;
+    bool crouchHeld = false;
 
     void Update() {
         // 左右移動入力
@@ -16,8 +17,9 @@ class PlayerInput {
         }
         // ジャンプ入力
         jumpTriggered = IsCommandTriggered("PlayerJump");
-        // 変身入力
-        transformationTriggered = IsCommandTriggered("PlayerTransformation");
         attackTriggered = IsCommandTriggered("PlayerAttack");
+        dashTriggered = IsCommandTriggered("PlayerDash");
+        // しゃがみは下入力を押している間
+        crouchHeld = IsCommandTriggered("PlayerMoveDown");
     }
 }

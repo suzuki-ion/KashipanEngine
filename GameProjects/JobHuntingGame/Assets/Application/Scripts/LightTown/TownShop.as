@@ -28,7 +28,7 @@ class TownShopMenu {
         if(clicked>=0&&clicked<int(shown))Purchase(page*5+uint(clicked));
         wallet.SetText(TownTr("所持 木 ","Owned: Wood ")+state.data.GetInt("wood")+TownTr(" / 石 "," / Stone ")+state.data.GetInt("stone")+TownTr(" / 光結晶 "," / Crystals ")+state.data.GetInt("crystal"));status.SetText(state.message);
         for(int i=int(deltas.length())-1;i>=0;--i)if(TownAdvanceBurst(scene,deltas[uint(i)],GetDeltaTime()))deltas.removeAt(uint(i));
-        for(uint i=0;i<shown;++i){Json@ item=state.rules.GetJson("shopItems").At(page*5+i);bool owned=item.GetString("action")=="transformation"&&state.data.GetBool("transformationUnlocked");ui.buttonTexts[i].SetText(owned?TownTr("購入済み","Purchased"):TownTr("購入","Buy"));}
+        for(uint i=0;i<shown;++i){Json@ item=state.rules.GetJson("shopItems").At(page*5+i);bool owned=state.ProductOwned(item);ui.buttonTexts[i].SetText(owned?TownTr("購入済み","Purchased"):TownTr("購入","Buy"));}
         if(clicked==int(shown)&&page>0){--page;Rebuild();}
         if(clicked==int(shown)+1&&(page+1)*5<state.rules.GetJson("shopItems").Size()){++page;Rebuild();}
         if(clicked==int(shown)+2||IsCommandTriggered("Cancel"))Show(false);

@@ -9,6 +9,10 @@
             "name": "CityScene"
         },
         {
+            "filePath": "Assets/Scenes/ActionTutorialScene.scene",
+            "name": "ActionTutorialScene"
+        },
+        {
             "filePath": "Assets/Scenes/ExpeditionScene.scene",
             "name": "ExpeditionScene"
         },

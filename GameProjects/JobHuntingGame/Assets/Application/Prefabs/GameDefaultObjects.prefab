@@ -1918,6 +1918,7 @@
             "object": {
                 "name": "PlayerHumanoid",
                 "objectID": "d3a0e6ea-30ee-5859-90d0-6d1f705363b0",
+                "prefabNodeID": "9ef7e0a5-e9fd-5a6a-a368-3bc2eb5f3ae6",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2008,6 +2009,7 @@
             "object": {
                 "name": "Bone_Torso_Lower_Pelvis",
                 "objectID": "6c0c2caa-503b-5478-8329-2c4140ca048a",
+                "prefabNodeID": "41df373f-13b3-59a6-9c63-44ba258584f5",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2046,6 +2048,7 @@
             "object": {
                 "name": "Bone_L_Thigh",
                 "objectID": "c3f39bd9-6efe-54f1-99b7-1683448a6b8e",
+                "prefabNodeID": "44667dd0-0583-5e6d-bc2f-381018887835",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2084,6 +2087,7 @@
             "object": {
                 "name": "Bone_L_Knee",
                 "objectID": "d886c9f8-a931-5b4c-90ec-dea1e3ef54e6",
+                "prefabNodeID": "bda519ab-6393-56ed-ab5c-408074a3e5af",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2122,6 +2126,7 @@
             "object": {
                 "name": "Bone_L_Shin",
                 "objectID": "e14fe2aa-1f48-5754-a63f-05e4de1ffbd7",
+                "prefabNodeID": "a3ac2512-8fcb-5a65-8b0e-b2ba8408d038",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2160,6 +2165,7 @@
             "object": {
                 "name": "Bone_L_Foot",
                 "objectID": "b47585ce-7c60-5fab-9e57-29d73d21c313",
+                "prefabNodeID": "57929985-5bab-5034-ae82-780fc4997c3b",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2198,6 +2204,7 @@
             "object": {
                 "name": "Bone_R_Thigh",
                 "objectID": "3485b63e-5a1e-5a49-b650-e8a5329d8278",
+                "prefabNodeID": "bb029436-3d60-59ae-81cb-edcb66832368",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2236,6 +2243,7 @@
             "object": {
                 "name": "Bone_R_Knee",
                 "objectID": "3cdc03f0-cbc6-5435-8027-3239f8212116",
+                "prefabNodeID": "beeafabb-599f-506b-b3d3-cdc5370d6082",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2274,6 +2282,7 @@
             "object": {
                 "name": "Bone_R_Shin",
                 "objectID": "9bbdb203-b33c-5cb3-9194-3cf592f06fc6",
+                "prefabNodeID": "9b64a94a-f2b3-56fa-a6a0-a45a7778db1c",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2312,6 +2321,7 @@
             "object": {
                 "name": "Bone_R_Foot",
                 "objectID": "a00100a7-c9ea-5281-8def-43b4af91d2e4",
+                "prefabNodeID": "e3bcff47-5cff-57e3-a802-dc736e567a50",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2350,6 +2360,7 @@
             "object": {
                 "name": "Bone_Torso_Middle",
                 "objectID": "f9c0f18a-f608-5fb9-8712-6f3043449af7",
+                "prefabNodeID": "e620fdd5-a66a-5e63-8d64-94869f795d7b",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2388,6 +2399,7 @@
             "object": {
                 "name": "Bone_Torso_Upper",
                 "objectID": "748ebf5e-72ce-56a5-8359-6b8d26b16b77",
+                "prefabNodeID": "3be771b6-fbc6-569c-8bc3-18c587859232",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2426,6 +2438,7 @@
             "object": {
                 "name": "Bone_L_Shoulder",
                 "objectID": "172f56b0-6419-582d-a703-fee523808b97",
+                "prefabNodeID": "94acee7f-5fc4-5c11-a412-66f236a0c034",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2464,6 +2477,7 @@
             "object": {
                 "name": "Bone_L_UpperArm",
                 "objectID": "96abf989-7cb3-576a-bd7c-418e0a622f83",
+                "prefabNodeID": "bb705630-47db-5d64-ac2f-e4c76b0ee6eb",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2502,6 +2516,7 @@
             "object": {
                 "name": "Bone_L_Elbow",
                 "objectID": "61225fa8-aecb-5d57-9f3b-f42b2d9ff956",
+                "prefabNodeID": "00428bc3-7d66-5c97-a2bc-0b0ee01db327",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2540,6 +2555,7 @@
             "object": {
                 "name": "Bone_L_Forearm",
                 "objectID": "3965101f-0ccd-5fea-98ca-0d4b6507ad4a",
+                "prefabNodeID": "e9b0196f-78a4-57b5-b21d-7331e68e91e4",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2578,6 +2594,7 @@
             "object": {
                 "name": "Bone_L_Wrist",
                 "objectID": "0a5020df-e7e8-51df-9827-c24d6fc52189",
+                "prefabNodeID": "918a6311-d0dc-5097-adf8-4061889f7f8d",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2616,6 +2633,7 @@
             "object": {
                 "name": "Bone_L_Palm",
                 "objectID": "a95456d2-0f07-5266-8734-0cfeab04c3f4",
+                "prefabNodeID": "ca5dc97e-4111-54f4-881c-db8868d7e23b",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2654,6 +2672,7 @@
             "object": {
                 "name": "Bone_L_Fingers_IndexToLittle",
                 "objectID": "b3d558a2-2b4c-5a7c-a73e-a326bed1da2f",
+                "prefabNodeID": "2cc753cd-f33b-53ef-88fd-b59fda5c0a12",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2692,6 +2711,7 @@
             "object": {
                 "name": "Bone_L_Thumb",
                 "objectID": "07435828-c17d-591d-949e-402c445abcec",
+                "prefabNodeID": "6f0e10e9-8f4c-5abd-9fa8-ecfd3a3c1b68",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2730,6 +2750,7 @@
             "object": {
                 "name": "Bone_R_Shoulder",
                 "objectID": "d20ebca8-ed0f-5d14-824b-29cb13d000b3",
+                "prefabNodeID": "eb804188-0662-5b6c-8c3c-8d89716b8f66",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2768,6 +2789,7 @@
             "object": {
                 "name": "Bone_R_UpperArm",
                 "objectID": "e4c2d8d3-17f3-5c34-8ecb-2e4d985cf682",
+                "prefabNodeID": "78930cff-0cfe-59a0-a4bb-2c9576d9b67e",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2806,6 +2828,7 @@
             "object": {
                 "name": "Bone_R_Elbow",
                 "objectID": "e6cb4f01-310b-5c60-aa7d-e9266930cf76",
+                "prefabNodeID": "10a7c046-f9cb-5a00-93c7-8a172f1d8963",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2844,6 +2867,7 @@
             "object": {
                 "name": "Bone_R_Forearm",
                 "objectID": "ee1328a9-c1db-5f9e-b4f2-9739218b10ea",
+                "prefabNodeID": "5026b0ad-247f-5364-b998-49e48fd07223",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2882,6 +2906,7 @@
             "object": {
                 "name": "Bone_R_Wrist",
                 "objectID": "63b62f11-51b0-5bed-927e-ea4b3c9cf355",
+                "prefabNodeID": "01204efb-0eb0-5980-98a4-89a812d74b28",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2920,6 +2945,7 @@
             "object": {
                 "name": "Bone_R_Palm",
                 "objectID": "aa65c4a7-d893-5879-bbd8-d305f73967bb",
+                "prefabNodeID": "91dada60-d849-5228-944f-e95672be0607",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2958,6 +2984,7 @@
             "object": {
                 "name": "Bone_R_Fingers_IndexToLittle",
                 "objectID": "330a6a8b-5c67-5e7d-a798-0913ed1f8263",
+                "prefabNodeID": "6e824dc9-bf5c-512a-8da3-3719795d442f",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -2996,6 +3023,7 @@
             "object": {
                 "name": "Bone_R_Thumb",
                 "objectID": "c8089409-3e03-59bc-b9e7-9d4cd5b8b1df",
+                "prefabNodeID": "adc553bc-8068-58a6-a38b-526d99f71f0c",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -3034,6 +3062,7 @@
             "object": {
                 "name": "WeaponSocket_R",
                 "objectID": "b8869493-5b7b-5b99-9b1f-09bc18f9d256",
+                "prefabNodeID": "7f0104ce-b9c2-5300-8811-7fe48b031128",
                 "isActive": true,
                 "tag": "",
                 "components": [
@@ -3072,6 +3101,7 @@
             "object": {
                 "name": "Bone_Head",
                 "objectID": "eceeabc7-794b-55aa-89ab-8fb43cd10997",
+                "prefabNodeID": "1479f8b6-5967-50d8-9b1e-64514738c9ef",
                 "isActive": true,
                 "tag": "",
                 "components": [

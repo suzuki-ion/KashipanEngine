@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_L_Palm",
+        "objectID": "c5746a2f-640c-4fc2-ae47-7ee156669b95",
+        "prefabNodeID": "ca5dc97e-4111-54f4-881c-db8868d7e23b",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "02012ff4-42b6-435e-ae52-81cb1b815c3b",
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950017
+}

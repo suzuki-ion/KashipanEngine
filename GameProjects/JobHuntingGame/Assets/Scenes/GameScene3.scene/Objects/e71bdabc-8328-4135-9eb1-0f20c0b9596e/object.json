@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_R_Fingers_IndexToLittle",
+        "objectID": "e71bdabc-8328-4135-9eb1-0f20c0b9596e",
+        "prefabNodeID": "6e824dc9-bf5c-512a-8da3-3719795d442f",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "9b9799bd-fbef-42f5-8f43-363b01e4ef4b",
+                        "translate": {
+                            "x": -0.17919999999999991,
+                            "y": 0.0,
+                            "z": 0.01344
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950026
+}

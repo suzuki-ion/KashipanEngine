@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_R_Foot",
+        "objectID": "403b538d-0e20-4f8f-9229-5266cdcf889d",
+        "prefabNodeID": "e3bcff47-5cff-57e3-a802-dc736e567a50",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "fff2ce5a-d20e-43b5-b405-b13680d10409",
+                        "translate": {
+                            "x": 0.0,
+                            "y": -0.42000000000000004,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950009
+}

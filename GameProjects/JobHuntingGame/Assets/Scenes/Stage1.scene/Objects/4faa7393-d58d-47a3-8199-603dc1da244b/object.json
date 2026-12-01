@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_L_Foot",
+        "objectID": "4faa7393-d58d-47a3-8199-603dc1da244b",
+        "prefabNodeID": "57929985-5bab-5034-ae82-780fc4997c3b",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "30aa83aa-7d68-4c9d-af25-a1626f559589",
+                        "translate": {
+                            "x": 0.0,
+                            "y": -0.42000000000000004,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950005
+}

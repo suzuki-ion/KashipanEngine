@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_Torso_Upper",
+        "objectID": "7d94e8b2-9323-4753-97f5-679dd1aa5347",
+        "prefabNodeID": "3be771b6-fbc6-569c-8bc3-18c587859232",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "875dcf91-c2d7-49fa-9ba6-98f1650599a4",
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.1100000000000001,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950011
+}

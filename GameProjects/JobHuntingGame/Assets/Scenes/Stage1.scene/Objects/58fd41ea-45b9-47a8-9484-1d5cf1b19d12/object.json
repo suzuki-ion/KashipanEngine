@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_R_Thigh",
+        "objectID": "58fd41ea-45b9-47a8-9484-1d5cf1b19d12",
+        "prefabNodeID": "bb029436-3d60-59ae-81cb-edcb66832368",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "d8d7dbe7-ca73-4105-8477-8387b0d92421",
+                        "translate": {
+                            "x": -0.105,
+                            "y": -0.09000000000000008,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950006
+}

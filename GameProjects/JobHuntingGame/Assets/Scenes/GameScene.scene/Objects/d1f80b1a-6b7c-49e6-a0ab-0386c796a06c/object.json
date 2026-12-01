@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_L_Thumb",
+        "objectID": "d1f80b1a-6b7c-49e6-a0ab-0386c796a06c",
+        "prefabNodeID": "6f0e10e9-8f4c-5abd-9fa8-ecfd3a3c1b68",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "94fd1bb8-e32f-4170-9f1e-8017073757cd",
+                        "translate": {
+                            "x": 0.09519999999999984,
+                            "y": -0.036960000000000104,
+                            "z": -0.0728
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950019
+}

@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_R_UpperArm",
+        "objectID": "dce69750-c819-4ba2-b258-f289c8ffd2d9",
+        "prefabNodeID": "78930cff-0cfe-59a0-a4bb-2c9576d9b67e",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "87699384-b906-4edb-bc90-ad432dc7a0de",
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950021
+}

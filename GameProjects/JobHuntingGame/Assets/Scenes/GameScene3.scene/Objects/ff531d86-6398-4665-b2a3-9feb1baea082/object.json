@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_L_Thigh",
+        "objectID": "ff531d86-6398-4665-b2a3-9feb1baea082",
+        "prefabNodeID": "44667dd0-0583-5e6d-bc2f-381018887835",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "59c98549-c692-4892-9a88-33c8f7d1a9a3",
+                        "translate": {
+                            "x": 0.105,
+                            "y": -0.09000000000000008,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950002
+}

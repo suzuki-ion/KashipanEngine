@@ -1,0 +1,91 @@
+{
+    "object": {
+        "name": "PlayerHumanoid",
+        "objectID": "f16868c1-07dd-49f1-8900-7d81c770061b",
+        "prefabNodeID": "9ef7e0a5-e9fd-5a6a-a368-3bc2eb5f3ae6",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "70ae89eb-57fb-48ba-8043-f0b5bfd6229b",
+                        "translate": {
+                            "x": 0,
+                            "y": -0.5,
+                            "z": 0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": -0.7071067811865476,
+                            "z": 0,
+                            "w": 0.7071067811865476
+                        },
+                        "scale": {
+                            "x": 1.081081081081081,
+                            "y": 1.081081081081081,
+                            "z": 1.081081081081081
+                        }
+                    }
+                }
+            },
+            {
+                "type": "MeshFilter",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "meshAssetPath": "Application/Models/Player/box_humanoid_rigged.glb"
+                    }
+                }
+            },
+            {
+                "type": "Animator",
+                "data": {
+                    "isActive": true,
+                    "priority": 500,
+                    "tag": "",
+                    "customData": {
+                        "rootBoneObjectID": "f16868c1-07dd-49f1-8900-7d81c770061b",
+                        "clipName": "UAL_Idle_Loop",
+                        "animationSourceAssetPath": "Application/Models/Player/box_humanoid_rigged.glb",
+                        "playOnStart": true,
+                        "loop": true,
+                        "playbackSpeed": 1
+                    }
+                }
+            },
+            {
+                "type": "SkinnedMeshRenderer",
+                "data": {
+                    "isActive": true,
+                    "priority": 900,
+                    "tag": "",
+                    "customData": {
+                        "targetObjectID": "85df0137-8c99-4ccc-af31-59951bbae199",
+                        "pipelineName": "Object3D.Solid.BlendNormal",
+                        "materialName": "PlayerHumanoid",
+                        "materialNames": [
+                            "PlayerHumanoid"
+                        ],
+                        "castShadows": true,
+                        "renderPriority": 1,
+                        "instanceColor": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1,
+                            "w": 1
+                        },
+                        "allowInstancing": false
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950000
+}

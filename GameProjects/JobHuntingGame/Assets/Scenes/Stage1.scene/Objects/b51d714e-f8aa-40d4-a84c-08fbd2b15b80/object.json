@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_R_Thumb",
+        "objectID": "b51d714e-f8aa-40d4-a84c-08fbd2b15b80",
+        "prefabNodeID": "adc553bc-8068-58a6-a38b-526d99f71f0c",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "4963880e-2c1b-4c0e-8eb5-fc4e345337e8",
+                        "translate": {
+                            "x": -0.09519999999999984,
+                            "y": -0.036960000000000104,
+                            "z": -0.0728
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950027
+}

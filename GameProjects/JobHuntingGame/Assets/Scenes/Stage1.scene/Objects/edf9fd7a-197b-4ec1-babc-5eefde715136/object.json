@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_Head",
+        "objectID": "edf9fd7a-197b-4ec1-babc-5eefde715136",
+        "prefabNodeID": "1479f8b6-5967-50d8-9b1e-64514738c9ef",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "0c4ca235-59e7-42e2-b0cc-58d1b892fcbf",
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.2849999999999999,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950029
+}

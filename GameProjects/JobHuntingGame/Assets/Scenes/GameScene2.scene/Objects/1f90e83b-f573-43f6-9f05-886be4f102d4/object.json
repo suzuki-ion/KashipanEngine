@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_L_Shin",
+        "objectID": "1f90e83b-f573-43f6-9f05-886be4f102d4",
+        "prefabNodeID": "a3ac2512-8fcb-5a65-8b0e-b2ba8408d038",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "4482b10e-9d28-46b8-a2d0-67f324f8d04c",
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950004
+}

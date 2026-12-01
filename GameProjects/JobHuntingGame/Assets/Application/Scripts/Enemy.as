@@ -1,3 +1,5 @@
+#include "EnemyShadow.as"
+
 class Enemy : ScriptComponentBehavior {
     [SerializeField, Tooltip("プレイヤーとの衝突判定閾値")]
     float playerCollisionThreshold = 0.4f;
@@ -22,6 +24,13 @@ class Enemy : ScriptComponentBehavior {
     // 撃破処理が実行される）
     [SerializeField]
     bool requestDefeat = false;
+
+    [SerializeField, Tooltip("影ぼうしとして動作する（暗闇では無敵で目だけ見え、LightZoneの中でだけ倒せる。EnemyShadow.as）")]
+    bool shadowMode = false;
+
+    // trueの間は踏みつけ・requestDefeatによる撃破を受け付けない（影ぼうしの暗闇状態で使用）
+    [SerializeField, Tooltip("実行時の状態。trueの間は撃破されない")]
+    bool invulnerable = false;
 
     [SerializeField, Tooltip("倒された瞬間に再生するパーティクル（ParticleSystem3Dを持つオブジェクト）")]
     Object@ defeatParticleObject;
@@ -60,6 +69,11 @@ class Enemy : ScriptComponentBehavior {
     bool hasEdgeSensorLeftContact = false;
     // 進行方向側のエッジセンサーが地面を検知できていない状態が続いている時間（秒）
     float edgeSensorMissTimer = 0.0f;
+    // 床の端で引き返してからの残り時間と、引き返す前に向かっていた方向（追跡する敵が端で震えないようにするため）
+    float edgeTurnTimer = 0.0f;
+    float edgeBlockedDirection = 0.0f;
+
+    EnemyShadow@ shadow;
 
     Tag groundColliderTag = Tag("GroundBox");
     Tag playerColliderTag = Tag("PlayerSphere");
@@ -76,10 +90,19 @@ class Enemy : ScriptComponentBehavior {
         if (!isAlive) return;
         const float dt = GetDeltaTime() * GetGameSpeed();
 
+        // 生成後にSetVariableでshadowModeを立てる使い方もあるため、Start()ではなく初回更新で構築する
+        if (shadowMode && shadow is null) @shadow = EnemyShadow(this, GetOwnerObject());
+        if (shadow !is null) shadow.Update(dt);
+        if (edgeTurnTimer > 0.0f) edgeTurnTimer -= dt;
+
         if (requestDefeat) {
             requestDefeat = false;
-            Defeat();
-            return;
+            if (invulnerable) {
+                Guard();
+            } else {
+                Defeat();
+                return;
+            }
         }
 
         // ConsumePlayerCollision() 相当（このフレームだけ有効なパルスとして消費する）
@@ -92,8 +115,13 @@ class Enemy : ScriptComponentBehavior {
         // 横からの接触は法線Yがほぼ0になるため、閾値は負の値と比較しないと横からの
         // 接触まで踏み判定に含まれてしまう）
         if (playerContact && playerHitNormal.y < -playerCollisionThreshold) {
-            Defeat();
-            return;
+            if (invulnerable) {
+                // 撃破せず弾くだけ（プレイヤー側の踏みつけバウンドはそのまま発生する）
+                Guard();
+            } else {
+                Defeat();
+                return;
+            }
         }
 
         UpdateGroundEdgeTurn(dt);
@@ -105,8 +133,18 @@ class Enemy : ScriptComponentBehavior {
         hasEdgeSensorLeftContact = false;
     }
 
+    // 撃破を弾いたときの反応（外部からはCallMethodで撃破可否を確認する: IsGuarded）
+    void Guard() {
+        if (shadow !is null) shadow.OnGuard();
+    }
+
+    bool IsGuarded() {
+        return invulnerable;
+    }
+
     void Defeat() {
         isAlive = false;
+        invulnerable = false;
         Log(GetOwnerObject().GetName() + " defeated!");
 
         // TransformとこのScriptComponent自身以外の全コンポーネント（レンダラー・コライダー・
@@ -156,6 +194,8 @@ class Enemy : ScriptComponentBehavior {
             } else {
                 edgeSensorMissTimer += dt;
                 if (edgeSensorMissTimer >= edgeSensorMissTolerance) {
+                    edgeBlockedDirection = Sign(moveDirection);
+                    edgeTurnTimer = 1.0f;
                     moveDirection = -moveDirection;
                     edgeSensorMissTimer = 0.0f;
                     turned = true;
@@ -165,6 +205,8 @@ class Enemy : ScriptComponentBehavior {
             edgeSensorMissTimer = 0.0f;
         }
         if (!turned && wasGroundContact && !hasGroundContact) {
+            edgeBlockedDirection = Sign(moveDirection);
+            edgeTurnTimer = 1.0f;
             moveDirection = -moveDirection;
         }
         wasGroundContact = hasGroundContact;

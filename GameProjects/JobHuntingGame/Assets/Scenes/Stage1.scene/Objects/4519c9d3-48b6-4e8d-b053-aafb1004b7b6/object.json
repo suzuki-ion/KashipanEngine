@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_Torso_Middle",
+        "objectID": "4519c9d3-48b6-4e8d-b053-aafb1004b7b6",
+        "prefabNodeID": "e620fdd5-a66a-5e63-8d64-94869f795d7b",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "d8d7dbe7-ca73-4105-8477-8387b0d92421",
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.08999999999999986,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950010
+}

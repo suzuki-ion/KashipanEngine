@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_L_Wrist",
+        "objectID": "23133c3c-e4a5-455c-b7ff-05902453f6eb",
+        "prefabNodeID": "918a6311-d0dc-5097-adf8-4061889f7f8d",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "a9c0b458-4ac6-4825-af60-842af63538dd",
+                        "translate": {
+                            "x": 0.33000000000000007,
+                            "y": 0.0,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950016
+}

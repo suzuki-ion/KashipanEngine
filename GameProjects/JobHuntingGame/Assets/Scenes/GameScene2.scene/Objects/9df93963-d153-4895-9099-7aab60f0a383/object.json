@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_R_Elbow",
+        "objectID": "9df93963-d153-4895-9099-7aab60f0a383",
+        "prefabNodeID": "10a7c046-f9cb-5a00-93c7-8a172f1d8963",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "0bae2d3e-bf53-4500-98d6-7710ebbe3770",
+                        "translate": {
+                            "x": -0.37,
+                            "y": 0.0,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950022
+}

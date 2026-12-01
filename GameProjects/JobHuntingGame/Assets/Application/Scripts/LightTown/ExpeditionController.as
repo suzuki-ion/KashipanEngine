@@ -119,10 +119,18 @@ class ExpeditionController : ScriptComponentBehavior {
         TownMesh(GetScene(), "ReturnGateRight", "PrimitiveMesh-Box", goalPosition + Vector3(0.9f, 0, 0), Vector3(0.2f, 2.6f, 0.4f), Vector4(0.3f, 0.9f, 1, 1));
         TownMesh(GetScene(), "ReturnGateTop", "PrimitiveMesh-Box", goalPosition + Vector3(0, 1.3f, 0), Vector3(2, 0.2f, 0.4f), Vector4(0.3f, 0.9f, 1, 1));
         TownLight(GetScene(), goalPosition + Vector3(0, 0.7f, -1), Vector4(0.3f, 0.9f, 1, 1), 8);
+        ExpeditionLightZone(GetScene(), goalPosition + Vector3(0, 1, 0), 3);
     }
     void GenerateRoom(uint index) {
         ExpeditionRoom@ room = generator.rooms[index];
-        theme.Room(room,index);
+        bool shadowRoom=IsShadowRoom(index);
+        theme.Room(room,index,shadowRoom);
+        if(shadowRoom){
+            // 影ぼうしは部屋の左側から現れ、部屋の右寄りにある光だまりへ誘い込むと倒せる。
+            float poolX=float(room.left)+float(room.width)*.65f,enemyX=float(room.left)+2;
+            ExpeditionLightPool(GetScene(),Vector3(poolX,FloorBelow(poolX,float(room.bottom)),0),2.8f);
+            ExpeditionShadowEnemy(GetScene(),Vector3(enemyX,FloorBelow(enemyX,float(room.bottom))+.6f,0));
+        }
         Vector3 anchor = generator.RoomAnchor(index);
         // 各行き先には、すべての素材について採取部屋を少なくとも 1 つずつ残す。
         int resource = stages.ResourceKind(stage,index);
@@ -137,6 +145,17 @@ class ExpeditionController : ScriptComponentBehavior {
             else ExpeditionRotatingFloor(GetScene(),Vector3(room.CenterX()+2,float(room.bottom)+6,0),.65f);
         }
         if (theme.name=="quarry"&&index % 6 == 0) ExpeditionStreetlight(GetScene(), Vector3(float(room.left + room.width) - 1, float(room.bottom) + 0.5f, 2.5f), false);
+    }
+    // 影ぼうしの部屋：開始・ゴール・近道・通常の敵・チェックポイントの部屋を避ける（16部屋で2〜3部屋）。
+    bool IsShadowRoom(uint index){
+        if(index==generator.startRoom||index==generator.goalRoom||index==generator.ShortcutEntrance()||index==generator.ShortcutExit())return false;
+        if(index%3==0&&index%4!=0)return false;
+        if(index%4==0)return false;
+        return index%5==1||index%5==3;
+    }
+    // 部屋の床面（斜面・段差を含む地形の上面）を、部屋の底から少し上を起点に下方向へ探す。
+    float FloorBelow(float x,float bottom){
+        int y=int(bottom)+3;while(y>0&&!generator.IsSolid(int(Floor(x)),y-1))--y;return float(y);
     }
     void AddResource(int kind,const Vector3 &in floor,int specialRoom=-1){
         ExpeditionResource@ node=ExpeditionResource();node.specialRoom=specialRoom;
@@ -189,7 +208,27 @@ class ExpeditionController : ScriptComponentBehavior {
         }
         return best;
     }
+    // ツルハシで敵を叩く。暗闇の影ぼうしには効かない（Enemy.asのinvulnerableで弾かれる）。
+    bool StrikeEnemy(const Vector3 &in origin,float facing){
+        array<string> names={"GeneratedEnemy","GeneratedShadowEnemy"};
+        for(uint n=0;n<names.length();++n){
+            array<Object@>@ enemies=GetScene().GetObjects(names[n]);
+            for(uint i=0;i<enemies.length();++i){Object@ enemy=enemies[i];
+                // 撃破済みの敵はコライダーが無効になっている
+                SphereCollider@ body;ScriptComponent@ script;
+                if(!enemy.GetComponent(@body)||!body.IsActive()||!enemy.GetComponent(@script))continue;
+                Vector3 target=enemy.GetTransform().GetTranslate();
+                if(!ExpeditionAttackRange(origin,target,facing)||!ClearHarvestRay(origin,target))continue;
+                bool guarded=false;if(script.CallMethod("IsGuarded"))script.GetLastReturnValue(guarded);
+                bool request=true;script.SetVariable("requestDefeat",request);
+                state.message=guarded?TownTr("影ぼうしに攻撃が効かない！光の中へ誘い込もう。","The shadow shrugs it off! Lure it into the light."):TownTr("敵を倒した！","Enemy defeated!");
+                return true;
+            }
+        }
+        return false;
+    }
     bool Strike(const Vector3 &in origin,float facing){
+        if(StrikeEnemy(origin,facing))return true;
         int best=HarvestTarget(origin,facing);if(best<0)return false;ExpeditionResource@ n=harvestNodes[uint(best)];bool broken=n.Damage();
         if(broken){int k=n.kind;state.AddResources(k==0?16:0,k==1?16:0,k==2?12:0);++collected;@pickups[uint(best)]=null;state.Save();
             state.message=ExpeditionResourceName(k)+" +"+(k==2?12:16);

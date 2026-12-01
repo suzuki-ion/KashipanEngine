@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_L_UpperArm",
+        "objectID": "200fa891-1e90-40b6-8818-2eaa6b2d767c",
+        "prefabNodeID": "bb705630-47db-5d64-ac2f-e4c76b0ee6eb",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "2ec3cba8-cf6d-4dad-bf59-18f89cd54f5b",
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950013
+}

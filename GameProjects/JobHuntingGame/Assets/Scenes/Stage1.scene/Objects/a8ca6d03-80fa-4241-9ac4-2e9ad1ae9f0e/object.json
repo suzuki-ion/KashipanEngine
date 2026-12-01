@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_R_Knee",
+        "objectID": "a8ca6d03-80fa-4241-9ac4-2e9ad1ae9f0e",
+        "prefabNodeID": "beeafabb-599f-506b-b3d3-cdc5370d6082",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "58fd41ea-45b9-47a8-9484-1d5cf1b19d12",
+                        "translate": {
+                            "x": 0.0,
+                            "y": -0.45999999999999996,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950007
+}

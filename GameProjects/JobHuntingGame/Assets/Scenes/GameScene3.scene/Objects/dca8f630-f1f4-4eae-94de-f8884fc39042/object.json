@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_L_Elbow",
+        "objectID": "dca8f630-f1f4-4eae-94de-f8884fc39042",
+        "prefabNodeID": "00428bc3-7d66-5c97-a2bc-0b0ee01db327",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "6dfaf6e5-df53-4e43-aba5-952514a9914d",
+                        "translate": {
+                            "x": 0.37,
+                            "y": 0.0,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950014
+}

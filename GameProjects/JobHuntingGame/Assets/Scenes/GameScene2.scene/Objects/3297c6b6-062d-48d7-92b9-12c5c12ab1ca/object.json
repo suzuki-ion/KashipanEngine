@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_R_Forearm",
+        "objectID": "3297c6b6-062d-48d7-92b9-12c5c12ab1ca",
+        "prefabNodeID": "5026b0ad-247f-5364-b998-49e48fd07223",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "9df93963-d153-4895-9099-7aab60f0a383",
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950023
+}

@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "WeaponSocket_R",
+        "objectID": "ee7ca8c3-7d96-4636-94e5-be852dd74870",
+        "prefabNodeID": "7f0104ce-b9c2-5300-8811-7fe48b031128",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "9b9799bd-fbef-42f5-8f43-363b01e4ef4b",
+                        "translate": {
+                            "x": -0.112,
+                            "y": 0,
+                            "z": 0
+                        },
+                        "rotate": {
+                            "x": -0.0,
+                            "y": -0.0,
+                            "z": -0.7071067811865476,
+                            "w": 0.7071067811865476
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950028
+}

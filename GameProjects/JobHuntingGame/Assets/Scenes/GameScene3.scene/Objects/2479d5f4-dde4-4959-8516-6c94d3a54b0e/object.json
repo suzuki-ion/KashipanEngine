@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_R_Shoulder",
+        "objectID": "2479d5f4-dde4-4959-8516-6c94d3a54b0e",
+        "prefabNodeID": "eb804188-0662-5b6c-8c3c-8d89716b8f66",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "7d94e8b2-9323-4753-97f5-679dd1aa5347",
+                        "translate": {
+                            "x": -0.23,
+                            "y": 0.20500000000000007,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950020
+}

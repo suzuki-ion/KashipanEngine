@@ -50,6 +50,7 @@ void ExpeditionCheckpoint(Scene@ scene, const Vector3 &in pos, int priority) {
     Object@ light = ExpeditionPart(scene, obj, "PrefabCheckpointPart2");
     script.SetVariable("priority", priority);
     script.SetVariable("rotatingObject", @rotating); script.SetVariable("lightObject", @light);
+    ExpeditionLightZone(scene, pos + Vector3(0, 1, 0), 2.5f);
 }
 void ExpeditionTeleport(Scene@ scene, const Vector3 &in pos, const Vector3 &in destination) {
     Object@ root = ExpeditionPrefab(scene, "Teleport", "GeneratedTeleporter", pos);
@@ -65,6 +66,32 @@ void ExpeditionTeleport(Scene@ scene, const Vector3 &in pos, const Vector3 &in d
 }
 void ExpeditionEnemy(Scene@ scene, const Vector3 &in pos) {
     ExpeditionPrefab(scene, "Enemy", "GeneratedEnemy", pos);
+}
+// 影ぼうしが姿を現す光の範囲。位置が中心、Scale.xが半径（EnemyShadow.asが参照する）。
+Object@ ExpeditionLightZone(Scene@ scene, const Vector3 &in center, float radius) {
+    Object@ zone = scene.CreateObject("LightZone");
+    zone.GetTransform().SetTranslate(center);
+    zone.GetTransform().SetScale(Vector3(radius, radius, radius));
+    return zone;
+}
+// 通常の敵プレハブを複製し、Enemy.asの影ぼうしモードを有効にする。
+void ExpeditionShadowEnemy(Scene@ scene, const Vector3 &in pos) {
+    Object@ obj = ExpeditionPrefab(scene, "Enemy", "GeneratedShadowEnemy", pos);
+    ScriptComponent@ script;
+    if (obj is null || !obj.GetComponent(@script)) return;
+    bool on = true;
+    script.SetVariable("shadowMode", on);
+}
+// 暗い部屋に置く光だまり。街灯・床の光の輪・点光源と、同じ半径のLightZoneをまとめて置く。
+void ExpeditionLightPool(Scene@ scene, const Vector3 &in floor, float radius) {
+    ExpeditionLightZone(scene, floor + Vector3(0, 1, 0), radius);
+    Object@ disc = TownMesh(scene, "LightPoolFloor", "PrimitiveMesh-Cylinder-Closed", floor + Vector3(0, .03f, 0),
+                            Vector3(radius * 2, .04f, 2.6f), Vector4(1, .78f, .4f, 1));
+    MeshRenderer@ renderer;
+    if (disc.GetComponent(@renderer)) { renderer.SetMaterialName("TownGridUnlit"); renderer.SetCastShadows(false); }
+    Light@ light = TownLight(scene, floor + Vector3(0, 3, -1), Vector4(1, .8f, .5f, 1), 3, "LightPoolLight");
+    light.SetRadius(radius + 2); light.SetCastShadows(false);
+    ExpeditionStreetlight(scene, floor + Vector3(0, .5f, 2.5f), false);
 }
 void ExpeditionStreetlight(Scene@ scene, const Vector3 &in pos, bool tall) {
     Object@ root = scene.CloneObject(scene.GetObject(tall ? "HistoricalStreetlight1Template" : "HistoricalStreetlight2Template"), "GeneratedStreetlight", true);

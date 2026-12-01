@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_R_Wrist",
+        "objectID": "de3a27c3-9b34-44cb-9897-00a6b5112dc0",
+        "prefabNodeID": "01204efb-0eb0-5980-98a4-89a812d74b28",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "34c28693-04da-48ee-9a3c-06d4d8d9171b",
+                        "translate": {
+                            "x": -0.33000000000000007,
+                            "y": 0.0,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950024
+}

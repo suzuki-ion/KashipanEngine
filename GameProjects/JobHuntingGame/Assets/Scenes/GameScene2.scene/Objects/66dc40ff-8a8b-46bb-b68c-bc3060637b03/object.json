@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_Torso_Lower_Pelvis",
+        "objectID": "66dc40ff-8a8b-46bb-b68c-bc3060637b03",
+        "prefabNodeID": "41df373f-13b3-59a6-9c63-44ba258584f5",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "da8be1e0-ca2f-4297-ad95-8d23079d4fcb",
+                        "translate": {
+                            "x": 0.0,
+                            "y": 1.08,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950001
+}

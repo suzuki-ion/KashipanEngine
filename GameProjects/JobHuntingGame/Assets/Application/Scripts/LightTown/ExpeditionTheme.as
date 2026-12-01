@@ -35,7 +35,8 @@ class ExpeditionTheme {
         }
         if(!distant)for(int side=-1;side<=1;side+=2){Object@ root=Decor("ButtressRoot","PrimitiveMesh-Box",Vector3(x+float(side)*.65f,y+.65f,z),Vector3(1.7f,.7f,1),Vector4(.38f,.23f,.11f,1));root.GetTransform().SetRotate(Vector3(0,0,float(side)*.7f));}
     }
-    void Room(ExpeditionRoom@ room,uint index){
+    // darkは影ぼうしの部屋。部屋全体の照明を置かず、光だまり（ExpeditionLightPool）だけで照らす。
+    void Room(ExpeditionRoom@ room,uint index,bool dark=false){
         float bottom=float(room.bottom),top=bottom+float(room.height),center=room.CenterX(),left=float(room.left),right=left+float(room.width);
         Vector4 wall=name=="forest"?definition.GetVector4("clearColor",background):background;
         if(name=="quarry")Decor("Wall","PrimitiveMesh-Box",Vector3(center,(bottom+top)*.5f,8),Vector3(float(room.width),float(room.height),.4f),wall,false);
@@ -51,9 +52,9 @@ class ExpeditionTheme {
                     Decor("HangingLeaves","PrimitiveMesh-UVSphere",Vector3(x,bottom-.2f,2.7f),Vector3(3.4f,1.7f,2),Vector4(.18f,.46f,.14f,1));
                 }
             }
-            Glow(Vector3(center,bottom+4,-1),Vector4(1,.85f,.55f,1),2,10);
+            if(!dark)Glow(Vector3(center,bottom+4,-1),Vector4(1,.85f,.55f,1),2,10);
         }else if(name=="quarry"){
-            if(terrain !is null&&terrain.CanPlaceFluorescent(room))ExpeditionFactoryLight(scene,Vector3(center,top-.5f,0),true);
+            if(!dark&&terrain !is null&&terrain.CanPlaceFluorescent(room))ExpeditionFactoryLight(scene,Vector3(center,top-.5f,0),true);
             Vector4 metal(.4f,.48f,.55f,1);
             for(int side=0;side<2;++side)Decor("Support","PrimitiveMesh-Box",Vector3(side==0?left+.4f:right-.4f,(bottom+top)*.5f,3),Vector3(.28f,float(room.height),.4f),metal);
             Decor("Beam","PrimitiveMesh-Box",Vector3(center,top-.7f,3),Vector3(float(room.width),.35f,.5f),metal);
@@ -68,7 +69,7 @@ class ExpeditionTheme {
                 Decor("Crystal","PrimitiveMesh-Octahedron",Vector3(crystalX,floor+.6f+float(i%2)*.35f,2.4f),Vector3(.4f,1.1f+float(i%2)*.8f,.4f),Vector4(.12f,.5f,.85f,1),true);
             }
             Decor("CaveRock","PrimitiveMesh-Octahedron",Vector3(left+.6f,bottom+1,4),Vector3(1.8f,2.2f,1),background);
-            Glow(Vector3(center,bottom+3,-1),Vector4(.25f,.6f,1,1),3.5f,9);
+            if(!dark)Glow(Vector3(center,bottom+3,-1),Vector4(.25f,.6f,1,1),3.5f,9);
         }
     }
     void Passage(ExpeditionLink@ link,ExpeditionRoom@ low,ExpeditionRoom@ high){

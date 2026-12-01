@@ -90,7 +90,8 @@
                             },
                             "slideAcceleration": 0.10000000149011612,
                             "slideAngleAcceleration": 0.20000000298023224,
-                            "slideThreshold": 1.0
+                            "slideThreshold": 1.0,
+                            "humanoidVisual": "f16868c1-07dd-49f1-8900-7d81c770061b"
                         },
                         "scriptPath": "Assets\\Application\\Scripts\\Player\\Player.as"
                     },
@@ -516,7 +517,7 @@
                         "renderPriority": 0,
                         "targetObjectID": "85df0137-8c99-4ccc-af31-59951bbae199"
                     },
-                    "isActive": true,
+                    "isActive": false,
                     "priority": 900,
                     "tag": ""
                 },

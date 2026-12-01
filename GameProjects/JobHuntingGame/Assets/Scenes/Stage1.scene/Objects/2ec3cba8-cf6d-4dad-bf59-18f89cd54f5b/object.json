@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_L_Shoulder",
+        "objectID": "2ec3cba8-cf6d-4dad-bf59-18f89cd54f5b",
+        "prefabNodeID": "94acee7f-5fc4-5c11-a412-66f236a0c034",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "0c4ca235-59e7-42e2-b0cc-58d1b892fcbf",
+                        "translate": {
+                            "x": 0.23,
+                            "y": 0.20500000000000007,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950012
+}

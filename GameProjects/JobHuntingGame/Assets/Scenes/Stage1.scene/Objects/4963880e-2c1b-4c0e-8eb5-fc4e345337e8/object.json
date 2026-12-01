@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_R_Palm",
+        "objectID": "4963880e-2c1b-4c0e-8eb5-fc4e345337e8",
+        "prefabNodeID": "91dada60-d849-5228-944f-e95672be0607",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "de3a27c3-9b34-44cb-9897-00a6b5112dc0",
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950025
+}

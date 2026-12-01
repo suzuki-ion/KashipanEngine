@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_R_Shin",
+        "objectID": "70683f7a-4e4f-4bcd-89c2-d981c0e9ec87",
+        "prefabNodeID": "9b64a94a-f2b3-56fa-a6a0-a45a7778db1c",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "fe0aaa41-e69b-4220-9bd7-ac1285bbb1f8",
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950008
+}

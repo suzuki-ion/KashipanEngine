@@ -1,0 +1,39 @@
+{
+    "object": {
+        "name": "Bone_L_Forearm",
+        "objectID": "e90d9bdc-fe85-4c22-b170-118758076fe6",
+        "prefabNodeID": "e9b0196f-78a4-57b5-b21d-7331e68e91e4",
+        "isActive": true,
+        "tag": "",
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "parent": "81324533-a746-40f8-8810-11e561892a81",
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": -0.0
+                        },
+                        "rotate": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                        },
+                        "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 950015
+}

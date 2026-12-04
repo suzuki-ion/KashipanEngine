@@ -254,7 +254,8 @@ class PlayerMovement {
         // 接地中は接地面の法線と逆方向へ押し付けて、下り坂や動く床から離れないようにする
         Vector3 stick(0.0f, 0.0f, 0.0f);
         if (IsGrounded() && !isJumping && velocity.y <= 0.0f && !IsDashing()) {
-            stick = groundHitNormal * (-owner.groundStickSpeed);
+            // 符号を誤って負にしても上へ押し上げないよう、常に地面へ向かう向きで使う（負だと着地後に上下に震える）
+            stick = groundHitNormal * (-Abs(owner.groundStickSpeed));
             stick.z = 0.0f;
         }
         Vector3 motion=(velocity+surfaceVelocity+slideVelocity+stick)*Min(dt,.1f);

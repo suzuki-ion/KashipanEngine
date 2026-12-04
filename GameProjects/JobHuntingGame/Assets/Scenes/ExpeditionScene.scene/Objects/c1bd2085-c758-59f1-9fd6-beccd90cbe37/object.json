@@ -56,7 +56,7 @@
                             "damageFlashInterval": 0.10000000149011612,
                             "enemyCollisionThreshold": 0.4000000059604645,
                             "gravity": 0.800000011920929,
-                            "groundStickSpeed": -1.0,
+                            "groundStickSpeed": 2.0,
                             "groundedGraceTime": 0.10000000149011612,
                             "groundedThreshold": 0.4000000059604645,
                             "jumpPower": 20.0,

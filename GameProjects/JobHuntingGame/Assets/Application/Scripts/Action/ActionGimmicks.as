@@ -339,41 +339,6 @@ class ActionPopWall {
 }
 
 // ---------------------------------------------------------------------------
-// シーソー：左右に載っている重さの差で傾く。プレイヤー（重さ1）だけでは少し傾くだけで、
-// 箱（重さ3）を片側に載せると大きく傾き、反対側が持ち上がって高い足場になる。
-// ---------------------------------------------------------------------------
-class ActionSeesaw {
-    Object@ plank; Object@ pivot;
-    Vector3 center;
-    float halfLength = 3.5f;
-    float angle = 0;
-    float maxAngle = .4f;
-    array<ActionBox@>@ boxes;
-    void Initialize(Scene@ scene, const Vector3 &in pivotTop) {
-        center = pivotTop;
-        @pivot = TownMesh(scene, "ActionSeesawPivot", "PrimitiveMesh-Cone", pivotTop + Vector3(0, -.55f, 0), Vector3(1.1f, 1.1f, 1.1f), Vector4(.4f, .35f, .3f, 1));
-        @plank = ActionBlock(scene, "ActionSeesawPlank", pivotTop, Vector3(halfLength * 2, .3f, 1.6f), Vector4(.7f, .5f, .28f, 1), true);
-    }
-    float SurfaceY(float x) {
-        return center.y + Sin(angle) * (x - center.x) / Max(Cos(angle), .2f) + .15f;
-    }
-    void Update(ActionContext@ ctx) {
-        float torque = 0;
-        float px = ctx.playerPos.x - center.x;
-        if (Abs(px) < halfLength && Abs(ctx.PlayerFeet() - SurfaceY(ctx.playerPos.x)) < .45f && ctx.velocityY <= .5f) torque += px * 1;
-        if (boxes !is null) for (uint i = 0; i < boxes.length(); ++i) {
-            ActionBox@ box = boxes[i];
-            float bx = box.position.x - center.x;
-            if (!box.carried && Abs(bx) < halfLength && Abs((box.position.y - box.half) - SurfaceY(box.position.x)) < .5f) torque += bx * box.weight;
-        }
-        // 右が重いと右が下がる（Z回転は反時計回りが正）
-        float target = Clamp(-torque * .05f, -maxAngle, maxAngle);
-        angle = Easing::Lerp(angle, target, Clamp(ctx.dt * 3, 0, 1));
-        plank.GetTransform().SetRotate(Vector3(0, 0, angle));
-    }
-}
-
-// ---------------------------------------------------------------------------
 // 動く床：2点間を往復する。親子関係でつなぐと、親の動きに子の動きが重なって複雑な軌道になる。
 // 信号名を指定すると、その信号がオンの間だけ動く。
 // ---------------------------------------------------------------------------

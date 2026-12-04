@@ -40,7 +40,7 @@ class TownCityHUD {
         for(uint i=0;i<3;++i){float x=240+float(i)*190;ui.Image("Application/UI/Resources/"+parameterIcons[i]+".png",x-18,64,23);parameterValues.insertLast(ui.Text("",x,53,17));forecastValues.insertLast(ui.Text("",x+45,73,12));}
         @stats=ui.Text("",810,53,16);
         ui.Rect(640,678,1260,76,Vector4(.025f,.06f,.08f,.75f));
-        array<string> buttons={TownTr("建築 [B]","Build [B]"),TownTr("遠征 [Tab]","Expedition [Tab]"),TownTr("ショップ","Shop"),TownTr("一括NPC派遣","Dispatch all"),TownTr("保存","Save"),TownTr("設定","Settings"),TownTr("初期化","New Game")};
+        array<string> buttons={TownTr("建築 [B]","Build [B]"),TownTr("ステージ [Tab]","Stages [Tab]"),TownTr("ショップ","Shop"),TownTr("一括NPC派遣","Dispatch all"),TownTr("保存","Save"),TownTr("設定","Settings"),TownTr("初期化","New Game")};
         array<float> x={22,200,390,550,760,890,1040};for(uint i=0;i<buttons.length();++i)ui.Button(buttons[i],x[i],664);
         @selection=ui.Text(TownTr("Bで建築 / 道路＋街灯で施設が稼働","B: build / Road adjacency + streetlight activates facilities"),22,610,17);
         @selectionObject=ui.objects[ui.objects.length()-1];
@@ -91,7 +91,7 @@ class TownCityHUD {
         for(uint i=0;i<4;++i)values[i].SetText(names[i]+(i==3?""+state.data.GetFloat("energy"):""+Resource(state,i)));
         array<string> refined={"planks","masonry","refinedCrystal"},refinedNames={TownTr("加工木材 ","Planks "),TownTr("加工石材 ","Masonry "),TownTr("加工光結晶 ","Refined ")};array<float>@ production=state.ProductionDeltas();for(uint i=0;i<3;++i){int value=int(state.data.GetInt(refined[i]));refinedValues[i].SetText(refinedNames[i]+value);float rate=production[7+i]/state.ProductionInterval();refinedRates[i].SetText(TownForecastNumber(rate)+TownTr("/秒","/s"));refinedRates[i].SetColor(TownForecastColor(rate));if(value!=previousRefined[i])bursts.insertLast(TownCreateBurst(scene,scene.GetObject("TownCanvas"),value-previousRefined[i],240+float(i)*300,110));previousRefined[i]=value;}
         parameterValues[0].SetText(TownTr("幸福 ","Happiness ")+int(state.data.GetFloat("happiness")));parameterValues[1].SetText(TownTr("治安 ","Safety ")+int(state.data.GetFloat("safety")));parameterValues[2].SetText(TownTr("繁栄 ","Prosperity ")+int(state.data.GetFloat("prosperity")));
-        stats.SetText(TownTr("稼働施設 ","Working ")+state.WorkingFacilities()+TownTr(" / 派遣中 "," / Away ")+dataDispatchCount(state));
+        stats.SetText(TownTr("稼働施設 ","Working ")+state.WorkingFacilities()+TownTr(" / 派遣中 "," / Away ")+dataDispatchCount(state)+TownTr(" / 開拓地 "," / Land ")+state.OwnedSize()+"×"+state.OwnedSize()+TownTr(" / 街灯 "," / Lamps ")+state.StreetlightCount());
         notice.SetText(state.saveFailed?TownTr("保存に失敗しました。保存ボタンで再試行できます。","Save failed. Retry with Save."):state.message);
         array<float>@ delta=state.ProductionDeltas();float interval=state.ProductionInterval();
         for(uint i=0;i<7;++i){float rate=delta[i]/interval;forecastValues[i].SetText(TownForecastNumber(rate)+TownTr("/秒","/s"));forecastValues[i].SetColor(TownForecastColor(rate));}

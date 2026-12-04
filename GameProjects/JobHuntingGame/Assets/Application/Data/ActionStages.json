@@ -1,0 +1,52 @@
+{
+    "stages": [
+        {
+            "id": "tutorial",
+            "name": "はじまりの小道",
+            "nameEn": "The First Path",
+            "description": "操作とギミックをひと通り教わるステージ。",
+            "descriptionEn": "Learn the controls and every kind of gimmick.",
+            "requiredStreetlights": 0,
+            "requiredLamps": 3,
+            "landReward": 1,
+            "x": -7, "z": -2,
+            "color": { "x": 0.45, "y": 0.8, "z": 1.0, "w": 1 }
+        },
+        {
+            "id": "warehouse",
+            "name": "からくり倉庫",
+            "nameEn": "Clockwork Warehouse",
+            "description": "箱・スイッチ・滑車のリフトを使い分けて進む倉庫街。",
+            "descriptionEn": "Boxes, switches and a pulley lift in an old warehouse district.",
+            "requiredStreetlights": 2,
+            "requiredLamps": 3,
+            "landReward": 1,
+            "x": -2.5, "z": 2.5,
+            "color": { "x": 0.85, "y": 0.6, "z": 0.3, "w": 1 }
+        },
+        {
+            "id": "battery",
+            "name": "砲台の尾根",
+            "nameEn": "Cannon Ridge",
+            "description": "大砲の弾をしゃがみ・ダッシュでかわし、浮遊する敵を踏み台に登る尾根。",
+            "descriptionEn": "Duck and dash past cannon fire, and bounce off flyers to climb the ridge.",
+            "requiredStreetlights": 4,
+            "requiredLamps": 3,
+            "landReward": 1,
+            "x": 2.5, "z": -2,
+            "color": { "x": 0.9, "y": 0.35, "z": 0.25, "w": 1 }
+        },
+        {
+            "id": "mine",
+            "name": "影の坑道",
+            "nameEn": "Shadow Mine",
+            "description": "ランタンだけが頼りの真っ暗な坑道。影ぼうしと見えないトゲが潜む。",
+            "descriptionEn": "A pitch-dark mine lit only by your lantern. Shadows and hidden spikes lurk inside.",
+            "requiredStreetlights": 6,
+            "requiredLamps": 3,
+            "landReward": 1,
+            "x": 7, "z": 2.5,
+            "color": { "x": 0.55, "y": 0.4, "z": 0.85, "w": 1 }
+        }
+    ]
+}

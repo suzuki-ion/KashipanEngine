@@ -13,6 +13,7 @@ class TownWorld {
     array<Object@>@ models = array<Object@>();
     array<Object@>@ roots=array<Object@>();
     array<Object@>@ grounds=array<Object@>();
+    array<MeshRenderer@>@ gridRenderers=array<MeshRenderer@>();array<int>@ gridCells=array<int>();
     float arrivalClock=0;bool arrivalDone=false;uint currentCell=0;
     bool Arriving(){return !arrivalDone;}
     Vector3 Cell(int x,int z) { float s=float(state.rules.GetFloat("cellSize",1.5f));float half=float(state.GridSize())*.5f;return Vector3((float(x)+.5f-half)*s,0,(float(z)+.5f-half)*s); }
@@ -37,13 +38,28 @@ class TownWorld {
             cell.GetTransform().SetParentObject(roots[uint(z*size+x)]);
         }
         for(int z=0;z<=size;++z)for(int x=0;x<=size;++x){int cx=x<size?x:size-1,cz=z<size?z:size-1;Object@ root=roots[uint(cz*size+cx)];
-            BindGrid("TownGridCorner_"+x+"_"+z,root);
-            if(x<size)BindGrid("TownGridRailX_"+x+"_"+z,root);
-            if(z<size)BindGrid("TownGridRailZ_"+x+"_"+z,root);
+            // 接するマス（左下・右上の角）を覚えておき、開拓状況に応じてライティングを切り替える
+            BindGrid("TownGridCorner_"+x+"_"+z,root,x-1,z-1,x,z);
+            if(x<size)BindGrid("TownGridRailX_"+x+"_"+z,root,x,z-1,x,z);
+            if(z<size)BindGrid("TownGridRailZ_"+x+"_"+z,root,x-1,z,x,z);
         }
         Rebuild();
     }
-    void BindGrid(const string &in name,Object@ root){Object@ o=scene.GetObject(name);if(o !is null)o.GetTransform().SetParentObject(root);}
+    void BindGrid(const string &in name,Object@ root,int x0,int z0,int x1,int z1){
+        Object@ o=scene.GetObject(name);if(o is null)return;
+        o.GetTransform().SetParentObject(root);
+        MeshRenderer@ r;if(!o.GetComponent(@r))return;
+        gridRenderers.insertLast(r);gridCells.insertLast(x0);gridCells.insertLast(z0);gridCells.insertLast(x1);gridCells.insertLast(z1);
+    }
+    // グリッド線は、開拓済みのマスに接する線は従来どおりライティング無し（常に明るい）、
+    // 未開拓のマスにしか接しない線はライティングを有効にして暗がりに沈め、開拓地の境界を見やすくする
+    void ApplyGridLighting(){
+        for(uint i=0;i<gridRenderers.length();++i){
+            int x0=gridCells[i*4],z0=gridCells[i*4+1],x1=gridCells[i*4+2],z1=gridCells[i*4+3];bool owned=false;
+            for(int z=z0;z<=z1&&!owned;++z)for(int x=x0;x<=x1;++x)if(state.InBounds(x,z)&&state.Owned(x,z)){owned=true;break;}
+            gridRenderers[i].SetMaterialName(owned?"TownGridUnlit":"TownGround");
+        }
+    }
     void Update(float dt){
         if(arrivalDone)return;arrivalClock+=dt;int size=state.GridSize();
         for(int z=0;z<size;++z)for(int x=0;x<size;++x)roots[uint(z*size+x)].GetTransform().SetTranslate(Vector3(0,TownCellRise(x,z,size,arrivalClock),0));
@@ -89,6 +105,9 @@ class TownWorld {
                 MeshRenderer@ diskRenderer;disk.GetComponent(@diskRenderer);diskRenderer.SetMaterialName("TownLitCell");diskRenderer.SetPipelineName("Town.Cells");diskRenderer.SetCastShadows(false);
             }
         }
-        int size=state.GridSize();for(int z=0;z<size;++z)for(int x=0;x<size;++x)cells[uint(z*size+x)].SetActive(state.IsLit(x,z));
+        int size=state.GridSize();for(int z=0;z<size;++z)for(int x=0;x<size;++x)cells[uint(z*size+x)].SetActive(state.IsLit(x,z)&&state.Owned(x,z));
+        // 未開拓の土地は暗く沈めて表示する（アクションステージをクリアすると外周から明るくなる）
+        for(int z=0;z<size;++z)for(int x=0;x<size;++x){MeshRenderer@ ground;grounds[uint(z*size+x)].GetComponent(@ground);ground.SetInstanceColor(state.Owned(x,z)?Vector4(.3f,.34f,.36f,1):Vector4(.05f,.06f,.08f,1));}
+        ApplyGridLighting();
     }
 }

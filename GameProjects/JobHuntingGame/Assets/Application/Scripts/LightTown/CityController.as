@@ -9,6 +9,7 @@
 #include "TownClearMenu.as"
 #include "TownFacilityIndicators.as"
 #include "TownPedestrians.as"
+#include "TownTutorial.as"
 class CityController : ScriptComponentBehavior {
     TownTransition@ transition=TownTransition();
     TownState@ state=TownState();TownWorld@ world=TownWorld();
@@ -17,6 +18,7 @@ class CityController : ScriptComponentBehavior {
     TownClearMenu@ clearMenu=TownClearMenu();
     TownFacilityIndicators@ indicators=TownFacilityIndicators();TownGuildMenu@ guildMenu=TownGuildMenu();
     TownPedestrians@ pedestrians=TownPedestrians();
+    TownTutorial@ tutorial=TownTutorial();   // 初回だけ出す街づくりのチュートリアル
     Object@ directionArrow;Object@ facilityPreview;int selectedOption=0,tier=0,recipe=0;int rotation=0,previewKind=-1,strokeX=-1,strokeZ=-1;bool strokeBlocked=false,strokeStarted=false,strokePainted=false,manualFacing=false;int facingX=-1,facingZ=-1,facingKind=-1;uint facingRevision=0xffffffff;
     Vector2 strokeMouse;
     Object@ preview;int selected=6,cellX=-1,cellZ=-1,pressedX=-1,pressedZ=-1,gridSize=16;
@@ -30,6 +32,7 @@ class CityController : ScriptComponentBehavior {
         clearMenu.Initialize(GetScene());
         indicators.Initialize(GetScene(),state,world);guildMenu.Initialize(GetScene(),state);
         pedestrians.Initialize(GetScene(),state,world);
+        tutorial.Initialize(GetScene(),state);
         @preview=TownMesh(GetScene(),"BuildPreview","PrimitiveMesh-Box",Vector3(),Vector3(spacing*.9f,.12f,spacing*.9f),Vector4(.2f,1,.5f,.3f));
         MeshRenderer@ cursor;preview.GetComponent(@cursor);cursor.SetMaterialName("TownCursor");cursor.SetPipelineName("Town.Cursor");cursor.SetCastShadows(false);HidePreview();
         @directionArrow=GetScene().CreateObject("TownBuildDirection");
@@ -74,7 +77,7 @@ class CityController : ScriptComponentBehavior {
         ScreenBufferViewport@ viewport;GetScene().GetObject("TownDisplayViewport").GetComponent(@viewport);Vector2 p;
         if(!viewport.TryGetOffscreenMousePosition(p)||!viewport.IsMouseOverOffscreen())return true;
         float x=p.x/1.5f,y=p.y/1.5f;
-        return clearMenu.visible||settings.visible||shop.visible||y<130||y>600||(guildMenu.visible&&x>=910&&x<=1260&&y>=145&&y<=guildMenu.Bottom())||(buildMenu.DetailsDisplayed()&&x>=910&&x<=1260&&y>=145&&y<=495)||buildMenu.ContainsMouse()||(hud.toasts.length()>0&&x>930&&y>=135&&y<445);
+        return clearMenu.visible||settings.visible||shop.visible||y<130||y>600||(guildMenu.visible&&x>=910&&x<=1260&&y>=145&&y<=guildMenu.Bottom())||(buildMenu.DetailsDisplayed()&&x>=910&&x<=1260&&y>=145&&y<=495)||buildMenu.ContainsMouse()||tutorial.Contains(x,y)||(hud.toasts.length()>0&&x>930&&y>=135&&y<445);
     }
     bool CheckClear() {
         if (!state.ClearPending()) return false;
@@ -144,6 +147,7 @@ class CityController : ScriptComponentBehavior {
         if(transition.Update(GetDeltaTime()))return;if(transition.failed){leaving=false;transition.failed=false;}
         if(!ready||leaving)return;
         if(!buildMenu.visible||settings.visible||shop.visible||clearMenu.visible){HidePreview();strokeStarted=false;}
+        tutorial.Show(!settings.visible&&!shop.visible&&!clearMenu.visible);
         world.Update(GetDeltaTime());
         buildMenu.Animate(GetDeltaTime(),!settings.visible&&!shop.visible&&!clearMenu.visible);
         if(CheckClear()){
@@ -157,6 +161,7 @@ class CityController : ScriptComponentBehavior {
         if(shop.visible){indicators.Update(0,true,false);cameraControls.Cancel();shop.Update();hud.Update(dt,state);fireflies.Update(dt,float(state.data.GetFloat("energy")));return;}
         if(IsCommandTriggered("Cancel")){if(guildMenu.visible){guildMenu.Show(false);return;}if(buildMenu.visible){ToggleBuild();return;}indicators.Update(0,true,false);settings.Open();return;}
         resetConfirm-=dt;cursorTime+=dt;
+        tutorial.Update(buildMenu.visible);
         int clicked=hud.ui.Clicked();
         if(clicked==0||IsCommandTriggered("TownBuildMenu"))ToggleBuild();
         if(clicked==1||IsCommandTriggered("TownExpedition")){Leave();return;}

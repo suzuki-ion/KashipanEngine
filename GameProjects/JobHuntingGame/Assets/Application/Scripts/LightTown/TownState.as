@@ -84,7 +84,7 @@ class TownState {
         data.SetFloat("dispatchRemaining", 0); data.SetBool("dispatchActive", false);
         data.SetInt("guildDispatchVersion",1);
         data.SetBool("transformationUnlocked", false); data.SetBool("cleared", false);
-        data.SetBool("superJumpUnlocked", false); data.SetBool("airJumpUnlocked", false); data.SetBool("actionTutorialCleared", false); data.SetInt("actionStagesCleared", 0);
+        data.SetBool("superJumpUnlocked", false); data.SetBool("airJumpUnlocked", false); data.SetBool("actionTutorialCleared", false); data.SetInt("actionStagesCleared", 0); data.SetInt("landLevel", 0); data.SetBool("townTutorialDone", false);
         data.SetBool("clearAcknowledged", false);
         data.SetInt("expedition", 0);
         data.SetString("selectedStage", "forest");
@@ -149,6 +149,16 @@ class TownState {
         return count;
     }
     int GridSize() { return int(rules.GetInt("gridSize",16)); }
+    // --- 開拓地（建築できる土地） ---
+    // 街の中央の startLandSize 四方から始まり、アクションステージを初めてクリアするごとに外周が1マスずつ広がる。
+    // 古いセーブ（landLevelが無い）は全域開拓済みとして扱う。
+    int StartLandSize(){return Min(Max(int(rules.GetInt("startLandSize",GridSize())),2),GridSize());}
+    int MaxLandLevel(){return (GridSize()-StartLandSize()+1)/2;}
+    int LandLevel(){return Min(Max(int(data.GetInt("landLevel",MaxLandLevel())),0),MaxLandLevel());}
+    int OwnedSize(){return Min(GridSize(),StartLandSize()+LandLevel()*2);}
+    bool Owned(int x,int z){int size=GridSize(),owned=OwnedSize(),low=(size-owned)/2;return x>=low&&z>=low&&x<low+owned&&z<low+owned;}
+    bool ExpandLand(){if(LandLevel()>=MaxLandLevel())return false;data.SetInt("landLevel",LandLevel()+1);return true;}
+    int StreetlightCount(){Json@ list=Buildings();int count=0;for(uint i=0;i<list.Size();++i)if(list.At(i).GetInt("kind")==0)++count;return count;}
     int AutoFacing(int x,int z,int preferred=0){
         preferred=TownFacing(preferred);if(FrontRoad(x,z,preferred))return preferred;
         float best=1e20f;int facing=preferred,size=GridSize();
@@ -242,12 +252,13 @@ class TownState {
     string BuildProblem(int kind, int x, int z,int tier=0,int recipe=0) {
         int size = int(rules.GetInt("gridSize", 16));
         if (x < 0 || z < 0 || x >= size || z >= size) return TownTr("建築可能エリアの外です。", "Outside the building area.");
+        if (!Owned(x, z)) return TownTr("未開拓の土地です。アクションステージをクリアすると開拓できます。", "Unclaimed land. Clear action stages to expand the town.");
         if (Occupied(x, z)) return TownTr("このマスには既に施設があります。", "This cell is occupied.");
         Json@ d = Definition(kind,tier,recipe);
         if (d is null) return TownTr("施設を選択してください。", "Select a building.");
         if (data.GetInt("wood") < d.GetInt("wood") || data.GetInt("stone") < d.GetInt("stone") ||
             data.GetInt("crystal") < d.GetInt("crystal")) return TownTr("素材が足りません。", "Not enough materials.");
-        int width=int(d.GetInt("size",1));for(int dz=0;dz<width;++dz)for(int dx=0;dx<width;++dx){if(!InBounds(x+dx,z+dz))return TownTr("敷地がマップ外です","Footprint outside map");if(Occupied(x+dx,z+dz))return TownTr("敷地に別の建物があります","Footprint occupied");}
+        int width=int(d.GetInt("size",1));for(int dz=0;dz<width;++dz)for(int dx=0;dx<width;++dx){if(!InBounds(x+dx,z+dz))return TownTr("敷地がマップ外です","Footprint outside map");if(!Owned(x+dx,z+dz))return TownTr("敷地が未開拓の土地にかかっています","Footprint reaches unclaimed land");if(Occupied(x+dx,z+dz))return TownTr("敷地に別の建物があります","Footprint occupied");}
         array<string> refined={"planks","masonry","refinedCrystal"};for(uint i=0;i<refined.length();++i)if(data.GetInt(refined[i])<d.GetInt(refined[i]))return TownTr("加工資材が足りません","Not enough processed materials");
         if (kind == 5) {
             if (data.GetBool("cleared")) return TownTr("光の塔は完成しています。", "The Tower of Light is already complete.");

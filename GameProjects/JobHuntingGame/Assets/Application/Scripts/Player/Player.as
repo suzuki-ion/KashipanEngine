@@ -68,7 +68,7 @@ class Player : ScriptComponentBehavior {
     float slideThreshold = 0.5f;
     [SerializeField, Tooltip("接地状態を維持する猶予時間（秒）。坂道や動く床で接触が瞬間的に途切れても着地判定が誤爆しないようにする")]
     float groundedGraceTime = 0.1f;
-    [SerializeField, Tooltip("接地中に地面へ押し付ける速度。下り坂や下降する床から離れないようにする")]
+    [SerializeField, Tooltip("接地中に地面へ押し付ける速度（正の値。符号は無視される）。下り坂や下降する床から離れないようにする")]
     float groundStickSpeed = 2.0f;
     [SerializeField, Tooltip("急斜面を滑り落ちる基本加速度（斜面の角度によらず常にかかる分）")]
     float slideAcceleration = 0.5f;

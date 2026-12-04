@@ -19,7 +19,17 @@
 void Check(bool passed, const string &in message) {
     if (!passed) throw(message);
 }
+// このテストは街の建築・派遣の挙動を固定値で検証する。分離した作業フォルダーのルールのコピーだけを書き換え、
+// 開拓地の制限（startLandSize）を無効にし、派遣報酬を検証時の値に固定する。
+void PinRegressionRules() {
+    Json@ rules = LoadJsonFile("Assets/Application/Data/LightTownRules.json");
+    if (rules is null) return;
+    rules.SetInt("startLandSize", rules.GetInt("gridSize", 16));
+    rules.SetInt("dispatchWood", 20); rules.SetInt("dispatchStone", 15); rules.SetInt("dispatchCrystal", 6);
+    SaveJsonFile("Assets/Application/Data/LightTownRules.json", rules);
+}
 void Run() {
+    PinRegressionRules();
     CheckFireflyGeometry();
     array<ExpeditionPlatform@> platforms;
     for(uint i=0;i<32;++i){ExpeditionPlatform@ p=ExpeditionPlatform();p.position=Vector3(float(i%8)*8, float(i/8)*8,0);p.size=Vector3(4,.5f,3);p.angle=float(i)*.19f;platforms.insertLast(p);}

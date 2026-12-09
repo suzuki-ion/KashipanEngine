@@ -1,0 +1,77 @@
+{
+    "object": {
+        "name": "Preview",
+        "objectID": "4f7d541c-13ed-5f57-b370-6dfc0d4cb750",
+        "prefabNodeID": "ae6474b6-2ec1-53ed-a642-a0d3f7f375e8",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.5,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 0.8,
+                            "y": 1.0,
+                            "z": 0.8
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "78bd4b14-d84d-5685-a735-a581d0b1c02b"
+                    }
+                }
+            },
+            {
+                "type": "MeshFilter",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "meshAssetPath": "PrimitiveMesh-Box"
+                    }
+                }
+            },
+            {
+                "type": "MeshRenderer",
+                "data": {
+                    "isActive": true,
+                    "priority": 900,
+                    "tag": "",
+                    "customData": {
+                        "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                        "pipelineName": "Object3D.Solid.BlendNormal",
+                        "materialName": "TownGridUnlit",
+                        "materialNames": [
+                            "TownGridUnlit"
+                        ],
+                        "allowInstancing": false,
+                        "castShadows": false,
+                        "instanceColor": {
+                            "x": 0.7,
+                            "y": 0.6,
+                            "z": 0.4,
+                            "w": 1.0
+                        },
+                        "instanceColorBlendMode": 1
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000208
+}

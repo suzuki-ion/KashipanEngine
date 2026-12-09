@@ -1,0 +1,77 @@
+{
+    "object": {
+        "name": "Bar2",
+        "objectID": "549345fb-1356-530f-84bd-6a7a80f6b27a",
+        "prefabNodeID": "2c42712e-ee5a-5439-b1b1-3e025fe5f64f",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 0.5,
+                            "y": 1.3,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 0.08,
+                            "y": 2.6,
+                            "z": 0.08
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "606cdace-4c53-59ff-978e-4c46da482960"
+                    }
+                }
+            },
+            {
+                "type": "MeshFilter",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "meshAssetPath": "PrimitiveMesh-Box"
+                    }
+                }
+            },
+            {
+                "type": "MeshRenderer",
+                "data": {
+                    "isActive": true,
+                    "priority": 900,
+                    "tag": "",
+                    "customData": {
+                        "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                        "pipelineName": "Object3D.Solid.BlendNormal",
+                        "materialName": "Default",
+                        "materialNames": [
+                            "Default"
+                        ],
+                        "allowInstancing": true,
+                        "castShadows": true,
+                        "instanceColor": {
+                            "x": 0.25,
+                            "y": 0.28,
+                            "z": 0.32,
+                            "w": 1.0
+                        },
+                        "instanceColorBlendMode": 1
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000265
+}

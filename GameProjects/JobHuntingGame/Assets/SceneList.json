@@ -13,6 +13,18 @@
             "name": "ActionTutorialScene"
         },
         {
+            "filePath": "Assets/Scenes/ActionWarehouseScene.scene",
+            "name": "ActionWarehouseScene"
+        },
+        {
+            "filePath": "Assets/Scenes/ActionBatteryScene.scene",
+            "name": "ActionBatteryScene"
+        },
+        {
+            "filePath": "Assets/Scenes/ActionMineScene.scene",
+            "name": "ActionMineScene"
+        },
+        {
             "filePath": "Assets/Scenes/ExpeditionScene.scene",
             "name": "ExpeditionScene"
         },

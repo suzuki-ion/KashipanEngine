@@ -1,0 +1,218 @@
+{
+    "name": "ActionHitSwitch",
+    "objects": [
+        {
+            "object": {
+                "name": "ActionHitSwitch",
+                "objectID": "27b363f8-a94a-5acd-8ebd-11be997ebb0e",
+                "prefabNodeID": "f8e06b51-d869-5104-ade6-2a22581a366e",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0
+                                },
+                                "scale": {
+                                    "x": 1.0,
+                                    "y": 1.0,
+                                    "z": 1.0
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ScriptComponent",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionSwitch.as",
+                                "fields": {
+                                    "signal": "A",
+                                    "attackToActivate": true,
+                                    "mode": 1,
+                                    "duration": 6.0
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": -1
+        },
+        {
+            "object": {
+                "name": "Post",
+                "objectID": "02684cec-25fc-574d-9dcf-8df51c43cb82",
+                "prefabNodeID": "8c22aed2-63a3-5be5-83ac-cfd4d97090be",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 0.6,
+                                    "z": 0.3
+                                },
+                                "scale": {
+                                    "x": 0.3,
+                                    "y": 1.2,
+                                    "z": 0.3
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                },
+                                "parent": "27b363f8-a94a-5acd-8ebd-11be997ebb0e"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshFilter",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "meshAssetPath": "PrimitiveMesh-Box"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshRenderer",
+                        "data": {
+                            "isActive": true,
+                            "priority": 900,
+                            "tag": "",
+                            "customData": {
+                                "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                                "pipelineName": "Object3D.Solid.BlendNormal",
+                                "materialName": "Default",
+                                "materialNames": [
+                                    "Default"
+                                ],
+                                "allowInstancing": true,
+                                "castShadows": true,
+                                "instanceColor": {
+                                    "x": 0.35,
+                                    "y": 0.4,
+                                    "z": 0.45,
+                                    "w": 1.0
+                                },
+                                "instanceColorBlendMode": 1
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": 0
+        },
+        {
+            "object": {
+                "name": "Top",
+                "objectID": "222d133b-56fc-5a0f-8f5b-d791e79aa6a5",
+                "prefabNodeID": "f6fa06ad-5b1c-50ed-9ebd-29ca88d8061e",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 1.45,
+                                    "z": 0.3
+                                },
+                                "scale": {
+                                    "x": 0.55,
+                                    "y": 0.55,
+                                    "z": 0.55
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                },
+                                "parent": "27b363f8-a94a-5acd-8ebd-11be997ebb0e"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshFilter",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "meshAssetPath": "PrimitiveMesh-UVSphere"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshRenderer",
+                        "data": {
+                            "isActive": true,
+                            "priority": 900,
+                            "tag": "",
+                            "customData": {
+                                "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                                "pipelineName": "Object3D.Solid.BlendNormal",
+                                "materialName": "TownGridUnlit",
+                                "materialNames": [
+                                    "TownGridUnlit"
+                                ],
+                                "allowInstancing": false,
+                                "castShadows": false,
+                                "instanceColor": {
+                                    "x": 0.2,
+                                    "y": 0.5,
+                                    "z": 1.0,
+                                    "w": 1.0
+                                },
+                                "instanceColorBlendMode": 1
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": 0
+        }
+    ],
+    "prefab": true,
+    "prefabID": "dffa8524-5cdf-5aac-86ef-600b2f6c8a37"
+}

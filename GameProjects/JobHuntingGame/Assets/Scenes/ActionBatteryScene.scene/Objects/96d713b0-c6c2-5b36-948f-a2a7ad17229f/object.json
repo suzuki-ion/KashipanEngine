@@ -1,0 +1,77 @@
+{
+    "object": {
+        "name": "WingR",
+        "objectID": "96d713b0-c6c2-5b36-948f-a2a7ad17229f",
+        "prefabNodeID": "a8f722d5-aaa8-5031-bdcf-1e5f9374d2e2",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 0.7,
+                            "y": 0.15,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 0.55,
+                            "y": 0.12,
+                            "z": 0.5
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "bd1acb2e-a6d3-55c7-b54b-fccc1b148b20"
+                    }
+                }
+            },
+            {
+                "type": "MeshFilter",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "meshAssetPath": "PrimitiveMesh-Box"
+                    }
+                }
+            },
+            {
+                "type": "MeshRenderer",
+                "data": {
+                    "isActive": true,
+                    "priority": 900,
+                    "tag": "",
+                    "customData": {
+                        "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                        "pipelineName": "Object3D.Solid.BlendNormal",
+                        "materialName": "Default",
+                        "materialNames": [
+                            "Default"
+                        ],
+                        "allowInstancing": true,
+                        "castShadows": true,
+                        "instanceColor": {
+                            "x": 0.85,
+                            "y": 0.8,
+                            "z": 1.0,
+                            "w": 1.0
+                        },
+                        "instanceColorBlendMode": 1
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000184
+}

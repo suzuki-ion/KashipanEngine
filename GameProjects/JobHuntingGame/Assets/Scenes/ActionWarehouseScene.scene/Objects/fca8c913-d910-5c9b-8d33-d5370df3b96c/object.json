@@ -1,0 +1,146 @@
+{
+    "object": {
+        "name": "ActionPopWall",
+        "objectID": "fca8c913-d910-5c9b-8d33-d5370df3b96c",
+        "prefabNodeID": "19137e16-6e5b-5717-b4fb-769009ed7b36",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 157.5,
+                            "y": 7.75,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 5.0,
+                            "y": 0.5,
+                            "z": 3.0
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "f5404838-c51f-5ed4-a511-b96edfa5fb4e"
+                    }
+                }
+            },
+            {
+                "type": "MeshFilter",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "meshAssetPath": "PrimitiveMesh-Box"
+                    }
+                }
+            },
+            {
+                "type": "BoxCollider",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "GroundBox",
+                    "customData": {
+                        "size": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "center": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "syncScale": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "syncPosition": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "syncRotation": true,
+                        "isTrigger": false
+                    }
+                }
+            },
+            {
+                "type": "PreTransform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {}
+                }
+            },
+            {
+                "type": "MeshRenderer",
+                "data": {
+                    "isActive": true,
+                    "priority": 900,
+                    "tag": "",
+                    "customData": {
+                        "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                        "pipelineName": "Object3D.Solid.BlendNormal",
+                        "materialName": "Default",
+                        "materialNames": [
+                            "Default"
+                        ],
+                        "allowInstancing": true,
+                        "castShadows": true,
+                        "instanceColor": {
+                            "x": 0.45,
+                            "y": 0.75,
+                            "z": 0.9,
+                            "w": 1.0
+                        },
+                        "instanceColorBlendMode": 1
+                    }
+                }
+            },
+            {
+                "type": "ScriptComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionPopWall.as",
+                        "fields": {
+                            "signal": "b1",
+                            "inverted": false,
+                            "depth": 6.0,
+                            "speed": 2.2
+                        }
+                    }
+                }
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "9c88ed31-2895-5e76-8505-c86a0cd0a026"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000205
+}

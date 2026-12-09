@@ -1,0 +1,52 @@
+{
+    "object": {
+        "components": [
+            {
+                "data": {
+                    "customData": {
+                        "rotate": {
+                            "w": 1.0,
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "translate": {
+                            "x": 64.0,
+                            "y": 2.0,
+                            "z": 3.0
+                        },
+                        "parent": "4306ab53-98fe-5958-aaf5-14e976c7b290"
+                    },
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": ""
+                },
+                "type": "Transform"
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "10d8312e-1d64-4c06-9869-321cef519ae2"
+                    }
+                }
+            }
+        ],
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "isActive": true,
+        "name": "Signboard",
+        "objectID": "f178ff93-339b-53cd-b8df-842dfeeb7053",
+        "prefabNodeID": "50ad4401-2930-48cd-9537-62ca89d6bbef",
+        "tag": ""
+    },
+    "siblingIndex": 1000168
+}

@@ -1,0 +1,67 @@
+{
+    "object": {
+        "name": "ActionSpikes",
+        "objectID": "5e2eb443-2348-517d-9713-392273592fe4",
+        "prefabNodeID": "292a3490-6025-52c5-ba13-a7a8599078f0",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 188.0,
+                            "y": 11.0,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "1a2fdaac-2ef1-5202-a60b-421bcccc3c0e"
+                    }
+                }
+            },
+            {
+                "type": "ScriptComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionSpikes.as",
+                        "fields": {
+                            "count": 6,
+                            "hiddenInDark": false
+                        }
+                    }
+                }
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "bc5e5542-137e-590f-98f6-d47506a2909b"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000248
+}

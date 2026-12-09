@@ -1,0 +1,66 @@
+{
+    "object": {
+        "name": "ActionResource",
+        "objectID": "67e269a8-fd1e-5994-8d5d-16f329add423",
+        "prefabNodeID": "562e09eb-ab29-5789-ad2f-ca181fe7d27c",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 70.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "1a2fdaac-2ef1-5202-a60b-421bcccc3c0e"
+                    }
+                }
+            },
+            {
+                "type": "ScriptComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionResource.as",
+                        "fields": {
+                            "kind": 0
+                        }
+                    }
+                }
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "de72af1f-ec2f-5465-94dc-eab318005e2c"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000209
+}

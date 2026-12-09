@@ -1,0 +1,118 @@
+{
+    "object": {
+        "name": "ActionMover",
+        "objectID": "38f1f96d-a764-5495-9fc2-1f89e34c5bac",
+        "prefabNodeID": "3e0eec3c-7aaa-598a-a2cd-a578dd36780f",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 165.0,
+                            "y": 7.75,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "485bb75f-c2ed-5843-a8d0-ab6ed898d2d8"
+                    }
+                }
+            },
+            {
+                "type": "BoxCollider",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "GroundBox",
+                    "customData": {
+                        "size": {
+                            "x": 3.0,
+                            "y": 0.5,
+                            "z": 3.0
+                        },
+                        "center": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "syncScale": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "syncPosition": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "syncRotation": true,
+                        "isTrigger": false
+                    }
+                }
+            },
+            {
+                "type": "PreTransform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {}
+                }
+            },
+            {
+                "type": "ScriptComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionMover.as",
+                        "fields": {
+                            "travel": {
+                                "x": 0.0,
+                                "y": 2.5,
+                                "z": 0.0
+                            },
+                            "period": 3.2,
+                            "size": {
+                                "x": 2.0,
+                                "y": 0.5,
+                                "z": 3.0
+                            },
+                            "signal": ""
+                        }
+                    }
+                }
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "3ffb54ef-bac0-5759-b59c-44a395969cb3"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000199
+}

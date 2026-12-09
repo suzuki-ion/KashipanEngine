@@ -1,0 +1,77 @@
+{
+    "object": {
+        "name": "Body",
+        "objectID": "71d72b3a-df4b-5eae-b7d1-5824de01846f",
+        "prefabNodeID": "ccc6b956-83e3-5a5e-8641-1095b6a7a428",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 0.5,
+                            "y": 0.6,
+                            "z": 0.5
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "1ce97514-c9e7-574b-9f5f-8a1753e432b3"
+                    }
+                }
+            },
+            {
+                "type": "MeshFilter",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "meshAssetPath": "PrimitiveMesh-UVSphere"
+                    }
+                }
+            },
+            {
+                "type": "MeshRenderer",
+                "data": {
+                    "isActive": true,
+                    "priority": 900,
+                    "tag": "",
+                    "customData": {
+                        "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                        "pipelineName": "Object3D.Solid.BlendNormal",
+                        "materialName": "TownGridUnlit",
+                        "materialNames": [
+                            "TownGridUnlit"
+                        ],
+                        "allowInstancing": false,
+                        "castShadows": false,
+                        "instanceColor": {
+                            "x": 1.0,
+                            "y": 0.85,
+                            "z": 0.45,
+                            "w": 1.0
+                        },
+                        "instanceColorBlendMode": 1
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000243
+}

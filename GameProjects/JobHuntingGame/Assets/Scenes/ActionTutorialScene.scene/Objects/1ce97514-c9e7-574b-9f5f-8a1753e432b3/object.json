@@ -1,0 +1,66 @@
+{
+    "object": {
+        "name": "ActionLantern",
+        "objectID": "1ce97514-c9e7-574b-9f5f-8a1753e432b3",
+        "prefabNodeID": "171d1864-22cd-5858-8a0f-c11fdf2ae020",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 178.0,
+                            "y": 11.45,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "1a2fdaac-2ef1-5202-a60b-421bcccc3c0e"
+                    }
+                }
+            },
+            {
+                "type": "ScriptComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionLantern.as",
+                        "fields": {
+                            "intensity": 4.0
+                        }
+                    }
+                }
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "10ccce59-75f1-5ba3-a7e1-09551ce50b42"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000242
+}

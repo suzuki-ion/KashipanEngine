@@ -1,0 +1,41 @@
+{
+    "object": {
+        "name": "LightZone",
+        "objectID": "50ff4e23-87c9-59ec-b8e4-fb2e70edd04b",
+        "prefabNodeID": "47aea6f9-ffaf-5b94-8a6f-607f734689aa",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 0.0,
+                            "y": 1.2,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 3.2,
+                            "y": 3.2,
+                            "z": 3.2
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "20db05e8-8164-5cfd-a655-a79d7dafb2f9"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000166
+}

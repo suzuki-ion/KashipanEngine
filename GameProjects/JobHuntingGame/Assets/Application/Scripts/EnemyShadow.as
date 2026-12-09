@@ -85,8 +85,9 @@ class EnemyShadow {
         for (uint i = 0; i < zones.length(); ++i) {
             Object@ zone = zones[i];
             if (zone is null || !zone.IsActive()) continue;
-            Vector3 c = zone.GetTransform().GetTranslate();
-            float r = zone.GetTransform().GetScale().x;
+            // 光の範囲はプレハブ（街灯・ランタン）の子として置かれることがあるため、ワールド座標で見る
+            Vector3 c = zone.GetTransform().GetWorldPosition();
+            float r = zone.GetTransform().GetWorldScale().x;
             float dx = p.x - c.x, dy = p.y - c.y;
             if (dx * dx + dy * dy <= r * r) return true;
         }

@@ -1,0 +1,71 @@
+{
+    "object": {
+        "name": "ActionCannon",
+        "objectID": "e7d6505c-1f97-58da-bf11-28bce93f2bfe",
+        "prefabNodeID": "d6bdcdd7-9be8-54aa-8835-80c02f12d93d",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.25,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "38f1f96d-a764-5495-9fc2-1f89e34c5bac"
+                    }
+                }
+            },
+            {
+                "type": "ScriptComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionCannon.as",
+                        "fields": {
+                            "facing": -1.0,
+                            "interval": 3.0,
+                            "telegraph": 0.7,
+                            "firstDelay": 1.5,
+                            "bulletSpeed": 6.5,
+                            "hp": 3
+                        }
+                    }
+                }
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "550e3fd8-b850-5c66-8eae-d1f07e5b1a39"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000201
+}

@@ -1,0 +1,140 @@
+{
+    "name": "ActionTutorialZone",
+    "objects": [
+        {
+            "object": {
+                "name": "ActionTutorialZone",
+                "objectID": "a0a0aed2-9417-5341-884e-abae6194c6c0",
+                "prefabNodeID": "bddf7700-2b65-5025-83cc-8e3b5c98a213",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0
+                                },
+                                "scale": {
+                                    "x": 1.0,
+                                    "y": 1.0,
+                                    "z": 1.0
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ScriptComponent",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionTutorialZone.as",
+                                "fields": {
+                                    "width": 8.0,
+                                    "text": "",
+                                    "textEn": ""
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": -1
+        },
+        {
+            "object": {
+                "name": "Area",
+                "objectID": "d826fcaf-cbac-57ef-9007-2369302c6c50",
+                "prefabNodeID": "fef59a30-930a-5bd9-928e-905e83ad0bb9",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 4.0,
+                                    "y": 0.03,
+                                    "z": -2.0
+                                },
+                                "scale": {
+                                    "x": 8.0,
+                                    "y": 0.04,
+                                    "z": 0.3
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                },
+                                "parent": "a0a0aed2-9417-5341-884e-abae6194c6c0"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshFilter",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "meshAssetPath": "PrimitiveMesh-Box"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshRenderer",
+                        "data": {
+                            "isActive": true,
+                            "priority": 900,
+                            "tag": "",
+                            "customData": {
+                                "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                                "pipelineName": "Object3D.Solid.BlendNormal",
+                                "materialName": "TownGridUnlit",
+                                "materialNames": [
+                                    "TownGridUnlit"
+                                ],
+                                "allowInstancing": false,
+                                "castShadows": false,
+                                "instanceColor": {
+                                    "x": 0.3,
+                                    "y": 0.8,
+                                    "z": 1.0,
+                                    "w": 1.0
+                                },
+                                "instanceColorBlendMode": 1
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": 0
+        }
+    ],
+    "prefab": true,
+    "prefabID": "ae356795-89b6-5134-9339-69ba617d9fe2"
+}

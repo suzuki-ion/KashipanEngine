@@ -1,0 +1,342 @@
+{
+    "name": "ActionLamp",
+    "objects": [
+        {
+            "object": {
+                "name": "ActionLamp",
+                "objectID": "9b05336a-84a7-59c2-93a8-f143b7ebd49e",
+                "prefabNodeID": "e03019bd-b0f9-5d63-ac5a-a61aae7f526e",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0
+                                },
+                                "scale": {
+                                    "x": 1.0,
+                                    "y": 1.0,
+                                    "z": 1.0
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ScriptComponent",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionLamp.as",
+                                "fields": {
+                                    "intensity": 6.0
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": -1
+        },
+        {
+            "object": {
+                "name": "Pole",
+                "objectID": "0cdbb38a-fdd8-5712-9f0f-6ba39d528536",
+                "prefabNodeID": "d6fb8d03-ee49-5b18-b53c-bcfa02886d57",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 1.3,
+                                    "z": 0.6
+                                },
+                                "scale": {
+                                    "x": 0.16,
+                                    "y": 2.6,
+                                    "z": 0.16
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                },
+                                "parent": "9b05336a-84a7-59c2-93a8-f143b7ebd49e"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshFilter",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "meshAssetPath": "PrimitiveMesh-Box"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshRenderer",
+                        "data": {
+                            "isActive": true,
+                            "priority": 900,
+                            "tag": "",
+                            "customData": {
+                                "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                                "pipelineName": "Object3D.Solid.BlendNormal",
+                                "materialName": "Default",
+                                "materialNames": [
+                                    "Default"
+                                ],
+                                "allowInstancing": true,
+                                "castShadows": true,
+                                "instanceColor": {
+                                    "x": 0.2,
+                                    "y": 0.22,
+                                    "z": 0.26,
+                                    "w": 1.0
+                                },
+                                "instanceColorBlendMode": 1
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": 0
+        },
+        {
+            "object": {
+                "name": "Bulb",
+                "objectID": "a1e9851f-485a-5ed0-bf4a-10691e16b934",
+                "prefabNodeID": "87830eec-fd63-5144-a3e6-489c8367baf9",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 2.75,
+                                    "z": 0.6
+                                },
+                                "scale": {
+                                    "x": 0.55,
+                                    "y": 0.55,
+                                    "z": 0.55
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                },
+                                "parent": "9b05336a-84a7-59c2-93a8-f143b7ebd49e"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshFilter",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "meshAssetPath": "PrimitiveMesh-UVSphere"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshRenderer",
+                        "data": {
+                            "isActive": true,
+                            "priority": 900,
+                            "tag": "",
+                            "customData": {
+                                "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                                "pipelineName": "Object3D.Solid.BlendNormal",
+                                "materialName": "TownGridUnlit",
+                                "materialNames": [
+                                    "TownGridUnlit"
+                                ],
+                                "allowInstancing": false,
+                                "castShadows": false,
+                                "instanceColor": {
+                                    "x": 0.25,
+                                    "y": 0.25,
+                                    "z": 0.3,
+                                    "w": 1.0
+                                },
+                                "instanceColorBlendMode": 1
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": 0
+        },
+        {
+            "object": {
+                "name": "Light",
+                "objectID": "6e3ac5b4-8b35-5934-bfa2-22b72ba63a83",
+                "prefabNodeID": "04511a43-d8fe-5d5e-a91d-3edbac61419d",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 2.6,
+                                    "z": -0.6
+                                },
+                                "scale": {
+                                    "x": 1.0,
+                                    "y": 1.0,
+                                    "z": 1.0
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                },
+                                "parent": "9b05336a-84a7-59c2-93a8-f143b7ebd49e"
+                            }
+                        }
+                    },
+                    {
+                        "type": "Light",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "castShadows": false,
+                                "color": {
+                                    "x": 1.0,
+                                    "y": 0.82,
+                                    "z": 0.5,
+                                    "w": 1.0
+                                },
+                                "decay": 2.0,
+                                "distance": 10.0,
+                                "innerAngle": 0.35,
+                                "intensity": 0.0,
+                                "outerAngle": 0.6,
+                                "radius": 7.0,
+                                "shadowBias": 1.0,
+                                "shadowDistance": 100.0,
+                                "shadowMapResolution": 512,
+                                "shadowSoftness": 0.0,
+                                "sourceDepth": 1.0,
+                                "sourceHeight": 1.0,
+                                "sourceLength": 1.0,
+                                "sourceRadius": 0.5,
+                                "sourceWidth": 1.0,
+                                "type": 1
+                            }
+                        }
+                    },
+                    {
+                        "type": "LightRenderer",
+                        "data": {
+                            "isActive": true,
+                            "priority": 950,
+                            "tag": "",
+                            "customData": {
+                                "pipelineName": "Object3D.Solid.BlendNormal",
+                                "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a"
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": 0
+        },
+        {
+            "object": {
+                "name": "LightZone",
+                "objectID": "e0cbc8bc-bb4c-50ff-af22-47fe9f32d521",
+                "prefabNodeID": "47aea6f9-ffaf-5b94-8a6f-607f734689aa",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 1.2,
+                                    "z": 0.0
+                                },
+                                "scale": {
+                                    "x": 3.2,
+                                    "y": 3.2,
+                                    "z": 3.2
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                },
+                                "parent": "9b05336a-84a7-59c2-93a8-f143b7ebd49e"
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": 0
+        }
+    ],
+    "prefab": true,
+    "prefabID": "c38801c5-aa0f-5354-bdcb-3fe5ad86142c"
+}

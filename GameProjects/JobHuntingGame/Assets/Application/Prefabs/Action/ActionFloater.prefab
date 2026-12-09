@@ -1,0 +1,334 @@
+{
+    "name": "ActionFloater",
+    "objects": [
+        {
+            "object": {
+                "name": "ActionFloater",
+                "objectID": "400d7dfa-74c9-501a-a454-471fcdd13332",
+                "prefabNodeID": "4c418b0b-3042-5ee4-a462-0119cb12e4b6",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0
+                                },
+                                "scale": {
+                                    "x": 1.1,
+                                    "y": 0.9,
+                                    "z": 1.1
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshFilter",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "meshAssetPath": "PrimitiveMesh-UVSphere"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshRenderer",
+                        "data": {
+                            "isActive": true,
+                            "priority": 900,
+                            "tag": "",
+                            "customData": {
+                                "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                                "pipelineName": "Object3D.Solid.BlendNormal",
+                                "materialName": "Default",
+                                "materialNames": [
+                                    "Default"
+                                ],
+                                "allowInstancing": true,
+                                "castShadows": true,
+                                "instanceColor": {
+                                    "x": 0.55,
+                                    "y": 0.35,
+                                    "z": 0.85,
+                                    "w": 1.0
+                                },
+                                "instanceColorBlendMode": 1
+                            }
+                        }
+                    },
+                    {
+                        "type": "ScriptComponent",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionFloater.as",
+                                "fields": {
+                                    "travel": {
+                                        "x": 10.0,
+                                        "y": 0.0,
+                                        "z": 0.0
+                                    },
+                                    "period": 4.5,
+                                    "bouncePower": 1.3
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": -1
+        },
+        {
+            "object": {
+                "name": "WingL",
+                "objectID": "a38b689b-9608-5f62-9787-8ece20ed9785",
+                "prefabNodeID": "54c447f4-87af-593c-80ee-949d457f7ca2",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": -0.7,
+                                    "y": 0.15,
+                                    "z": 0.0
+                                },
+                                "scale": {
+                                    "x": 0.55,
+                                    "y": 0.12,
+                                    "z": 0.5
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                },
+                                "parent": "400d7dfa-74c9-501a-a454-471fcdd13332"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshFilter",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "meshAssetPath": "PrimitiveMesh-Box"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshRenderer",
+                        "data": {
+                            "isActive": true,
+                            "priority": 900,
+                            "tag": "",
+                            "customData": {
+                                "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                                "pipelineName": "Object3D.Solid.BlendNormal",
+                                "materialName": "Default",
+                                "materialNames": [
+                                    "Default"
+                                ],
+                                "allowInstancing": true,
+                                "castShadows": true,
+                                "instanceColor": {
+                                    "x": 0.85,
+                                    "y": 0.8,
+                                    "z": 1.0,
+                                    "w": 1.0
+                                },
+                                "instanceColorBlendMode": 1
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": 0
+        },
+        {
+            "object": {
+                "name": "WingR",
+                "objectID": "f30871d8-55ea-56b9-ad0c-3c62e0d1f503",
+                "prefabNodeID": "a8f722d5-aaa8-5031-bdcf-1e5f9374d2e2",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.7,
+                                    "y": 0.15,
+                                    "z": 0.0
+                                },
+                                "scale": {
+                                    "x": 0.55,
+                                    "y": 0.12,
+                                    "z": 0.5
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                },
+                                "parent": "400d7dfa-74c9-501a-a454-471fcdd13332"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshFilter",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "meshAssetPath": "PrimitiveMesh-Box"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshRenderer",
+                        "data": {
+                            "isActive": true,
+                            "priority": 900,
+                            "tag": "",
+                            "customData": {
+                                "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                                "pipelineName": "Object3D.Solid.BlendNormal",
+                                "materialName": "Default",
+                                "materialNames": [
+                                    "Default"
+                                ],
+                                "allowInstancing": true,
+                                "castShadows": true,
+                                "instanceColor": {
+                                    "x": 0.85,
+                                    "y": 0.8,
+                                    "z": 1.0,
+                                    "w": 1.0
+                                },
+                                "instanceColorBlendMode": 1
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": 0
+        },
+        {
+            "object": {
+                "name": "Eye",
+                "objectID": "38b37f6b-0b17-501c-a692-c45df7b74fb8",
+                "prefabNodeID": "549cca8a-24df-5627-be5f-1c09f78b6bb0",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 0.1,
+                                    "z": -0.45
+                                },
+                                "scale": {
+                                    "x": 0.35,
+                                    "y": 0.35,
+                                    "z": 0.1
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                },
+                                "parent": "400d7dfa-74c9-501a-a454-471fcdd13332"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshFilter",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "meshAssetPath": "PrimitiveMesh-UVSphere"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshRenderer",
+                        "data": {
+                            "isActive": true,
+                            "priority": 900,
+                            "tag": "",
+                            "customData": {
+                                "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                                "pipelineName": "Object3D.Solid.BlendNormal",
+                                "materialName": "TownGridUnlit",
+                                "materialNames": [
+                                    "TownGridUnlit"
+                                ],
+                                "allowInstancing": false,
+                                "castShadows": false,
+                                "instanceColor": {
+                                    "x": 1.0,
+                                    "y": 0.95,
+                                    "z": 0.5,
+                                    "w": 1.0
+                                },
+                                "instanceColorBlendMode": 1
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": 0
+        }
+    ],
+    "prefab": true,
+    "prefabID": "8655d63a-ec3d-5829-9116-efaee5f2f56c"
+}

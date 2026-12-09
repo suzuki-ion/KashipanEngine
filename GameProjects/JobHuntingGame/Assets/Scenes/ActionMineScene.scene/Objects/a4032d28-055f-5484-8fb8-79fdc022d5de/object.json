@@ -1,0 +1,86 @@
+{
+    "object": {
+        "name": "Light",
+        "objectID": "a4032d28-055f-5484-8fb8-79fdc022d5de",
+        "prefabNodeID": "2c93b3b1-3998-53ed-9098-7138c0a30a81",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.3,
+                            "z": -0.8
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "a1f98ce1-d887-5a91-b5d8-2901dca075da"
+                    }
+                }
+            },
+            {
+                "type": "Light",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "castShadows": false,
+                        "color": {
+                            "x": 1.0,
+                            "y": 0.8,
+                            "z": 0.5,
+                            "w": 1.0
+                        },
+                        "decay": 1.5,
+                        "distance": 10.0,
+                        "innerAngle": 0.35,
+                        "intensity": 4.0,
+                        "outerAngle": 0.6,
+                        "radius": 6.0,
+                        "shadowBias": 1.0,
+                        "shadowDistance": 100.0,
+                        "shadowMapResolution": 512,
+                        "shadowSoftness": 0.0,
+                        "sourceDepth": 1.0,
+                        "sourceHeight": 1.0,
+                        "sourceLength": 1.0,
+                        "sourceRadius": 0.5,
+                        "sourceWidth": 1.0,
+                        "type": 1
+                    }
+                }
+            },
+            {
+                "type": "LightRenderer",
+                "data": {
+                    "isActive": true,
+                    "priority": 950,
+                    "tag": "",
+                    "customData": {
+                        "pipelineName": "Object3D.Solid.BlendNormal",
+                        "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000065
+}

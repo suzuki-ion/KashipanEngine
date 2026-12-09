@@ -1,0 +1,73 @@
+{
+    "object": {
+        "name": "ActionDarkZone",
+        "objectID": "439c1d09-b11e-5b0f-8a33-66eaaa53c1e3",
+        "prefabNodeID": "d2b1e2ea-496c-5f68-983f-4258857b34d5",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 202.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "46f2ae6e-471f-5ab2-9741-62b040a9d3a3"
+                    }
+                }
+            },
+            {
+                "type": "ScriptComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionDarkZone.as",
+                        "fields": {
+                            "size": {
+                                "x": 12.0,
+                                "y": 12.0,
+                                "z": 0.0
+                            },
+                            "strength": 1.0,
+                            "spacing": 4.5,
+                            "groundDepth": 8.0
+                        }
+                    }
+                }
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "0715bb74-cba2-54e1-8f40-458b799f2a74"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000073
+}

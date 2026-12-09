@@ -1,0 +1,77 @@
+{
+    "object": {
+        "name": "Bulb",
+        "objectID": "7e6ee65a-fc00-56c1-8280-8559b0ed6464",
+        "prefabNodeID": "87830eec-fd63-5144-a3e6-489c8367baf9",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 0.0,
+                            "y": 2.75,
+                            "z": 0.6
+                        },
+                        "scale": {
+                            "x": 0.55,
+                            "y": 0.55,
+                            "z": 0.55
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "a933cd32-c057-54c7-aa4d-94f61158c03c"
+                    }
+                }
+            },
+            {
+                "type": "MeshFilter",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "meshAssetPath": "PrimitiveMesh-UVSphere"
+                    }
+                }
+            },
+            {
+                "type": "MeshRenderer",
+                "data": {
+                    "isActive": true,
+                    "priority": 900,
+                    "tag": "",
+                    "customData": {
+                        "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                        "pipelineName": "Object3D.Solid.BlendNormal",
+                        "materialName": "TownGridUnlit",
+                        "materialNames": [
+                            "TownGridUnlit"
+                        ],
+                        "allowInstancing": false,
+                        "castShadows": false,
+                        "instanceColor": {
+                            "x": 0.25,
+                            "y": 0.25,
+                            "z": 0.3,
+                            "w": 1.0
+                        },
+                        "instanceColorBlendMode": 1
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000198
+}

@@ -1,0 +1,66 @@
+{
+    "object": {
+        "name": "ActionLamp",
+        "objectID": "389f3c57-8dbd-548d-8d29-628b8a985a65",
+        "prefabNodeID": "e03019bd-b0f9-5d63-ac5a-a61aae7f526e",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 185.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "46f2ae6e-471f-5ab2-9741-62b040a9d3a3"
+                    }
+                }
+            },
+            {
+                "type": "ScriptComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionLamp.as",
+                        "fields": {
+                            "intensity": 6.0
+                        }
+                    }
+                }
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "c38801c5-aa0f-5354-bdcb-3fe5ad86142c"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000121
+}

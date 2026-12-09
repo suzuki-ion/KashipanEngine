@@ -1,0 +1,69 @@
+{
+    "object": {
+        "name": "ActionStepSwitch",
+        "objectID": "d50d0b4d-6743-589b-b33a-e2739516f896",
+        "prefabNodeID": "ed01242f-24ce-5244-ae89-a6cc9554f6b9",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 85.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "1a2fdaac-2ef1-5202-a60b-421bcccc3c0e"
+                    }
+                }
+            },
+            {
+                "type": "ScriptComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionSwitch.as",
+                        "fields": {
+                            "signal": "stepA",
+                            "attackToActivate": false,
+                            "mode": 0,
+                            "duration": 6.0
+                        }
+                    }
+                }
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "0563baae-98ef-5096-8d6d-0ed63b500f65"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000219
+}

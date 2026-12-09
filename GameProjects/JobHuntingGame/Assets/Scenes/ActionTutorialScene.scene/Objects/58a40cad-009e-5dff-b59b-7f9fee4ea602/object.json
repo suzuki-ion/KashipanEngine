@@ -1,0 +1,108 @@
+{
+    "object": {
+        "name": "ActionFloater",
+        "objectID": "58a40cad-009e-5dff-b59b-7f9fee4ea602",
+        "prefabNodeID": "4c418b0b-3042-5ee4-a462-0119cb12e4b6",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 133.0,
+                            "y": 4.3,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.1,
+                            "y": 0.9,
+                            "z": 1.1
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "1a2fdaac-2ef1-5202-a60b-421bcccc3c0e"
+                    }
+                }
+            },
+            {
+                "type": "MeshFilter",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "meshAssetPath": "PrimitiveMesh-UVSphere"
+                    }
+                }
+            },
+            {
+                "type": "MeshRenderer",
+                "data": {
+                    "isActive": true,
+                    "priority": 900,
+                    "tag": "",
+                    "customData": {
+                        "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                        "pipelineName": "Object3D.Solid.BlendNormal",
+                        "materialName": "Default",
+                        "materialNames": [
+                            "Default"
+                        ],
+                        "allowInstancing": true,
+                        "castShadows": true,
+                        "instanceColor": {
+                            "x": 0.55,
+                            "y": 0.35,
+                            "z": 0.85,
+                            "w": 1.0
+                        },
+                        "instanceColorBlendMode": 1
+                    }
+                }
+            },
+            {
+                "type": "ScriptComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionFloater.as",
+                        "fields": {
+                            "travel": {
+                                "x": 10.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "period": 5.0,
+                            "bouncePower": 1.3
+                        }
+                    }
+                }
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "8655d63a-ec3d-5829-9116-efaee5f2f56c"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000231
+}

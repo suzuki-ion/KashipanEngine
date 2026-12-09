@@ -1,0 +1,40 @@
+{
+    "object": {
+        "components": [
+            {
+                "data": {
+                    "customData": {
+                        "rotate": {
+                            "w": 1.0,
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "translate": {
+                            "x": 265.0,
+                            "y": 14.5,
+                            "z": 2.5
+                        },
+                        "parent": "3aaf0fd9-8656-5154-9f2e-c97ce7678580"
+                    },
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": ""
+                },
+                "type": "Transform"
+            }
+        ],
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "isActive": true,
+        "name": "Streetlight",
+        "objectID": "e9cdda6f-16e0-5c7d-9c68-5a0ab3723e04",
+        "tag": ""
+    },
+    "siblingIndex": 1000105
+}

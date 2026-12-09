@@ -1,0 +1,41 @@
+{
+    "object": {
+        "components": [
+            {
+                "data": {
+                    "customData": {
+                        "parent": "97bc4109-5395-572e-8448-ec8507a5bf43",
+                        "rotate": {
+                            "w": 1.0,
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "translate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        }
+                    },
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": ""
+                },
+                "type": "Transform"
+            }
+        ],
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "isActive": true,
+        "name": "Light",
+        "objectID": "7ccaa27d-0f2e-50c4-8ecd-50db11cfbc5e",
+        "prefabNodeID": "d9791bb7-5f85-48a5-9599-08867d08f86b",
+        "tag": ""
+    },
+    "siblingIndex": 1000144
+}

@@ -1,0 +1,64 @@
+{
+    "object": {
+        "name": "ActionGoal",
+        "objectID": "e07f13d4-67ce-5ba7-a38f-f34303b7acb7",
+        "prefabNodeID": "28c3b476-98cb-5d47-ba9d-a2ea800ded00",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 234.0,
+                            "y": 10.5,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "46f2ae6e-471f-5ab2-9741-62b040a9d3a3"
+                    }
+                }
+            },
+            {
+                "type": "ScriptComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionGoal.as",
+                        "fields": {}
+                    }
+                }
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "7fd3d323-3e7d-5521-97ed-33535c94446a"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000132
+}

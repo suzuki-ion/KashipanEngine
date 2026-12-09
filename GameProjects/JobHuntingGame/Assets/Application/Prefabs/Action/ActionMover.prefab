@@ -1,0 +1,190 @@
+{
+    "name": "ActionMover",
+    "objects": [
+        {
+            "object": {
+                "name": "ActionMover",
+                "objectID": "e21c4961-acc1-5dd8-9b34-7d22239fc85f",
+                "prefabNodeID": "3e0eec3c-7aaa-598a-a2cd-a578dd36780f",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0
+                                },
+                                "scale": {
+                                    "x": 1.0,
+                                    "y": 1.0,
+                                    "z": 1.0
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "BoxCollider",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "GroundBox",
+                            "customData": {
+                                "size": {
+                                    "x": 3.0,
+                                    "y": 0.5,
+                                    "z": 3.0
+                                },
+                                "center": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0
+                                },
+                                "syncScale": [
+                                    false,
+                                    false,
+                                    false
+                                ],
+                                "syncPosition": [
+                                    true,
+                                    true,
+                                    true
+                                ],
+                                "syncRotation": true,
+                                "isTrigger": false
+                            }
+                        }
+                    },
+                    {
+                        "type": "PreTransform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {}
+                        }
+                    },
+                    {
+                        "type": "ScriptComponent",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "scriptPath": "Assets/Application/Scripts/Action/Gimmicks/ActionMover.as",
+                                "fields": {
+                                    "travel": {
+                                        "x": 0.0,
+                                        "y": 2.5,
+                                        "z": 0.0
+                                    },
+                                    "period": 4.0,
+                                    "size": {
+                                        "x": 3.0,
+                                        "y": 0.5,
+                                        "z": 3.0
+                                    },
+                                    "signal": ""
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": -1
+        },
+        {
+            "object": {
+                "name": "Visual",
+                "objectID": "b7c5c7b1-7a35-562e-9203-f9982bbb1d51",
+                "prefabNodeID": "33bf784f-c2a0-5987-9690-3cad1d25cdf3",
+                "isActive": true,
+                "tag": "",
+                "editorOnly": false,
+                "hiddenFromEditorTarget": false,
+                "components": [
+                    {
+                        "type": "Transform",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "translate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0
+                                },
+                                "scale": {
+                                    "x": 3.0,
+                                    "y": 0.5,
+                                    "z": 3.0
+                                },
+                                "rotate": {
+                                    "x": 0.0,
+                                    "y": 0.0,
+                                    "z": 0.0,
+                                    "w": 1.0
+                                },
+                                "parent": "e21c4961-acc1-5dd8-9b34-7d22239fc85f"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshFilter",
+                        "data": {
+                            "isActive": true,
+                            "priority": 1,
+                            "tag": "",
+                            "customData": {
+                                "meshAssetPath": "PrimitiveMesh-Box"
+                            }
+                        }
+                    },
+                    {
+                        "type": "MeshRenderer",
+                        "data": {
+                            "isActive": true,
+                            "priority": 900,
+                            "tag": "",
+                            "customData": {
+                                "targetObjectID": "5f29d508-c15d-51a0-b052-6c34eca2032a",
+                                "pipelineName": "Object3D.Solid.BlendNormal",
+                                "materialName": "Default",
+                                "materialNames": [
+                                    "Default"
+                                ],
+                                "allowInstancing": true,
+                                "castShadows": true,
+                                "instanceColor": {
+                                    "x": 0.55,
+                                    "y": 0.8,
+                                    "z": 0.55,
+                                    "w": 1.0
+                                },
+                                "instanceColorBlendMode": 1
+                            }
+                        }
+                    }
+                ]
+            },
+            "parentIndex": 0
+        }
+    ],
+    "prefab": true,
+    "prefabID": "3ffb54ef-bac0-5759-b59c-44a395969cb3"
+}

@@ -1,0 +1,88 @@
+{
+    "object": {
+        "name": "PulleyLift",
+        "objectID": "902679bd-e632-527b-b6f3-fc9ab906c905",
+        "prefabNodeID": "596a4748-3395-5baa-a422-c18679dd64f5",
+        "isActive": true,
+        "tag": "",
+        "editorOnly": false,
+        "hiddenFromEditorTarget": false,
+        "components": [
+            {
+                "type": "Transform",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "translate": {
+                            "x": 112.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "parent": "f5404838-c51f-5ed4-a511-b96edfa5fb4e"
+                    }
+                }
+            },
+            {
+                "type": "ScriptComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "scriptPath": "Assets/Application/Scripts/PulleyLift.as",
+                        "fields": {
+                            "leftWheel": {
+                                "x": -3.0,
+                                "y": 10.0,
+                                "z": 0.0
+                            },
+                            "rightWheel": {
+                                "x": 3.0,
+                                "y": 10.0,
+                                "z": 0.0
+                            },
+                            "ropeLength": 10.0,
+                            "platformSize": {
+                                "x": 2.2,
+                                "y": 0.3,
+                                "z": 2.0
+                            },
+                            "maxTravel": 5.0,
+                            "travelPerWeight": 2.0,
+                            "speed": 1.6,
+                            "playerWeight": 0.5,
+                            "heavyObjectName": "ActionBox",
+                            "heavyObjectWeight": 3.0,
+                            "showFrame": true
+                        }
+                    }
+                }
+            },
+            {
+                "type": "PrefabInstanceComponent",
+                "data": {
+                    "isActive": true,
+                    "priority": 1,
+                    "tag": "",
+                    "customData": {
+                        "prefabID": "353e6f2d-e1c0-513e-ba79-41cefc735304"
+                    }
+                }
+            }
+        ]
+    },
+    "siblingIndex": 1000191
+}

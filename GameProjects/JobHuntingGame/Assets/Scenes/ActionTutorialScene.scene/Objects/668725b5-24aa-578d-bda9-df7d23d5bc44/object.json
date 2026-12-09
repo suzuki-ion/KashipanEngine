@@ -41,7 +41,9 @@
                     "tag": "",
                     "customData": {
                         "scriptPath": "Assets/Application/Scripts/Action/ActionStageController.as",
-                        "fields": {}
+                        "fields": {
+                            "stageId": "tutorial"
+                        }
                     }
                 }
             }

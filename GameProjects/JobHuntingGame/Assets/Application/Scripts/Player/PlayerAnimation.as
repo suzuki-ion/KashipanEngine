@@ -18,7 +18,6 @@ class PlayerAnimation {
     void Initialize(){
         @visual=owner.humanoidVisual;
         if(visual is null)return;
-        if(!baseCaptured){baseTranslate=visual.GetTransform().GetTranslate();baseScale=visual.GetTransform().GetScale();baseCaptured=true;}
         visual.GetComponent(@animator);visual.GetComponent(@skin);
         // Awake時には参照先のコンポーネントが未生成の場合がある。初回Updateでも解決する。
         if(animator is null||skin is null)return;
@@ -32,6 +31,10 @@ class PlayerAnimation {
     void Update(float dt){
         if(visual is null||animator is null||skin is null)Initialize();
         if(visual is null||animator is null||skin is null)return;
+        // 表示用の子オブジェクトの位置（足元を判定の下端へ合わせる-1）と拡大率は、Awake時点では
+        // シーンの保存値がまだ反映されておらず0/1になっている。初回Updateで読み取らないと
+        // 毎フレーム0で上書きしてしまい、人型が1m浮いて見える。
+        if(!baseCaptured){baseTranslate=visual.GetTransform().GetTranslate();baseScale=visual.GetTransform().GetScale();baseCaptured=true;}
         GetScene().SetVariable("Player.Humanoid",true);
         float horizontal=owner.movement.velocity.x;
         bool attacking=owner.attack.Active();

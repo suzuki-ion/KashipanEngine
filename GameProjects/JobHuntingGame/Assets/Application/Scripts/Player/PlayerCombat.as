@@ -20,7 +20,7 @@ class PlayerCombat {
         @owner = inOwner;
         @movement = inMovement;
         @damageFlash = inDamageFlash;
-        GetScene().GetVariable("Player.HazardSequence", lastHazardSequence);
+        lastHazardSequence = SceneValue("Player.HazardSequence", 0);
     }
 
     void HandleCollisionEnter(const HitInfo &in hit) {
@@ -59,12 +59,12 @@ class PlayerCombat {
     // トゲや弾などのギミックからのダメージ要求を処理する（ダッシュ中・無敵時間中は無効）
     void CheckHazards(float moveDirection) {
         int sequence = lastHazardSequence;
-        GetScene().GetVariable("Player.HazardSequence", sequence);
+        sequence = SceneValue("Player.HazardSequence", sequence);
         if (sequence == lastHazardSequence) return;
         lastHazardSequence = sequence;
         if (IsInvulnerable()) return;
         float sourceX = GetTransform().GetTranslate().x;
-        GetScene().GetVariable("Player.HazardSourceX", sourceX);
+        sourceX = SceneValue("Player.HazardSourceX", sourceX);
         float dx = GetTransform().GetTranslate().x - sourceX;
         Vector3 normal = Vector3(Abs(dx) < 0.05f ? 0.0f : Sign(dx), 0.5f, 0.0f);
         TakeDamage(owner.damageAmount, normal, moveDirection);

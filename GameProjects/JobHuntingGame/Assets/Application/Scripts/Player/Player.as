@@ -1,3 +1,4 @@
+#include "../SceneValues.as"
 #include "PlayerInput.as"
 #include "PlayerBody.as"
 #include "PlayerMovement.as"
@@ -124,20 +125,20 @@ class Player : ScriptComponentBehavior {
     // 能力の解放状態。街のショップでの購入（グローバル変数）か、ステージのお試し（シーン変数）で有効になる
     bool SuperJumpUnlocked() {
         bool unlocked = false, trial = false;
-        GetScene().GetGlobalVariable("LightTown.SuperJumpUnlocked", unlocked);
-        GetScene().GetVariable("Stage.AbilityTrial", trial);
+        unlocked = GlobalValue("LightTown.SuperJumpUnlocked", unlocked);
+        trial = SceneValue("Stage.AbilityTrial", trial);
         return unlocked || trial;
     }
     bool AirJumpUnlocked() {
         bool unlocked = false, trial = false;
-        GetScene().GetGlobalVariable("LightTown.AirJumpUnlocked", unlocked);
-        GetScene().GetVariable("Stage.AbilityTrial", trial);
+        unlocked = GlobalValue("LightTown.AirJumpUnlocked", unlocked);
+        trial = SceneValue("Stage.AbilityTrial", trial);
         return unlocked || trial;
     }
     // 箱やランタンを持っている間は攻撃・ダッシュができない（ステージ側がシーン変数で通知する）
     bool IsCarrying() {
         bool carrying = false;
-        GetScene().GetVariable("Player.Carrying", carrying);
+        carrying = SceneValue("Player.Carrying", carrying);
         return carrying;
     }
 
@@ -218,7 +219,7 @@ class Player : ScriptComponentBehavior {
         attack.Reset();
         attackActive=false;attackAge=1;
         int respawns = 0;
-        scene.GetVariable("Player.RespawnCount", respawns);
+        respawns = SceneValue("Player.RespawnCount", respawns);
         scene.SetVariable("Player.RespawnCount", respawns + 1);
     }
 

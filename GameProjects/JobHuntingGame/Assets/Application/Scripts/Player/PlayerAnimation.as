@@ -44,7 +44,7 @@ class PlayerAnimation {
             Select("Dash",true,1.6f);
         }else if(attacking){
             facing=owner.attack.swingFacing;
-            if(!wasAttacking){bool harvest=false;GetScene().GetVariable("Player.HarvestTarget",harvest);attackClip=harvest?"UAL_Sword_Attack":"UAL_Punch_Cross";}
+            if(!wasAttacking){bool harvest=SceneValue("Player.HarvestTarget",false);attackClip=harvest?"UAL_Sword_Attack":"UAL_Punch_Cross";}
             Select(attackClip,false,(attackClip=="UAL_Sword_Attack"?1.5f:1.0f)/.3f);
         }else{
             string next=PlayerLocomotionClip(horizontal,owner.movement.IsGrounded(),owner.movement.velocity.y);

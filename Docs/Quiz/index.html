@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KashipanEngine 問題集</title>
+<style>
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --text: #1c2330;
+  --muted: #5a6474;
+  --border: #d9dee6;
+  --accent: #3550c8;
+  --accent-soft: #e6ebff;
+  --ok: #23803a;
+  --ok-soft: #e4f3e8;
+  --ng: #c22d2d;
+  --ng-soft: #fbe9e9;
+  --sel: #fff4d6;
+  --sel-border: #d9a21b;
+  --code-bg: #111821;
+  --code-text: #e3e9f0;
+  --code-line: #5d6b7c;
+  --hl-kw: #ff8f86;
+  --hl-type: #d7b2ff;
+  --hl-str: #a8d8ff;
+  --hl-num: #8cc8ff;
+  --hl-com: #8a96a3;
+  --hl-pp: #ffb46b;
+  --shadow: 0 1px 2px rgba(20, 30, 50, .06), 0 2px 8px rgba(20, 30, 50, .05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1318;
+    --surface: #171c23;
+    --surface-2: #1f262f;
+    --text: #e4e8ee;
+    --muted: #9aa5b4;
+    --border: #2c3540;
+    --accent: #8aa2ff;
+    --accent-soft: #232c4a;
+    --ok: #5cc97a;
+    --ok-soft: #173023;
+    --ng: #ff7a7a;
+    --ng-soft: #3a1c1f;
+    --sel: #3a3220;
+    --sel-border: #d9a21b;
+    --code-bg: #0b1016;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1318;
+  --surface: #171c23;
+  --surface-2: #1f262f;
+  --text: #e4e8ee;
+  --muted: #9aa5b4;
+  --border: #2c3540;
+  --accent: #8aa2ff;
+  --accent-soft: #232c4a;
+  --ok: #5cc97a;
+  --ok-soft: #173023;
+  --ng: #ff7a7a;
+  --ng-soft: #3a1c1f;
+  --sel: #3a3220;
+  --sel-border: #d9a21b;
+  --code-bg: #0b1016;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+}
+code, pre, .mono { font-family: "Cascadia Code", "Consolas", "BIZ UDGothic", ui-monospace, monospace; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--accent); }
+
+/* ---------- header ---------- */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.top-inner {
+  max-width: 1280px; margin: 0 auto; padding: 10px 16px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.brand { display: flex; flex-direction: column; min-width: 0; }
+.brand h1 { font-size: 17px; margin: 0; line-height: 1.3; letter-spacing: .01em; }
+.brand span { font-size: 12px; color: var(--muted); }
+.stats { display: flex; gap: 14px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.stat b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.stat small { font-size: 11px; color: var(--muted); }
+.progress { width: 100%; height: 4px; background: var(--surface-2); }
+.progress > div { height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+.icon-btn {
+  border: 1px solid var(--border); background: var(--surface); border-radius: 8px;
+  padding: 4px 10px; font-size: 13px;
+}
+.icon-btn:hover { border-color: var(--accent); }
+
+/* ---------- layout ---------- */
+.layout {
+  max-width: 1280px; margin: 0 auto; padding: 16px;
+  display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: start;
+}
+.side {
+  position: sticky; top: 78px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px; box-shadow: var(--shadow);
+  max-height: calc(100vh - 96px); overflow: auto;
+}
+.side h2 { font-size: 12px; color: var(--muted); margin: 6px 8px 6px; font-weight: 600; letter-spacing: .05em; }
+.cat-btn {
+  display: flex; width: 100%; align-items: center; gap: 8px; text-align: left;
+  border: 0; background: transparent; border-radius: 8px; padding: 6px 8px; font-size: 13.5px;
+}
+.cat-btn:hover { background: var(--surface-2); }
+.cat-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.cat-btn .name { flex: 1; min-width: 0; }
+.cat-btn .cnt { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cat-btn .bar { display: block; height: 3px; border-radius: 2px; background: var(--surface-2); margin-top: 3px; overflow: hidden; }
+.cat-btn .bar i { display: block; height: 100%; background: var(--ok); }
+
+.main { min-width: 0; }
+.intro {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.intro h2 { margin: 0 0 4px; font-size: 18px; }
+.intro p { margin: 4px 0; color: var(--muted); font-size: 13.5px; }
+.filters {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 4px 10px; font-size: 13px; border-right: 1px solid var(--border); }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--accent); color: #fff; }
+.filters input[type=search] {
+  flex: 1; min-width: 160px; border: 1px solid var(--border); border-radius: 8px;
+  padding: 5px 10px; background: var(--surface); color: var(--text); font-size: 13.5px;
+}
+.filters .spacer { flex: 1; }
+.cat-select { display: none; }
+
+/* ---------- card ---------- */
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 18px 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+  scroll-margin-top: 90px;
+}
+.card.is-ok { border-left: 4px solid var(--ok); }
+.card.is-ng { border-left: 4px solid var(--ng); }
+.card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.qno { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.tag {
+  font-size: 11.5px; border-radius: 999px; padding: 1px 9px; border: 1px solid var(--border);
+  color: var(--muted); background: var(--surface-2); white-space: nowrap;
+}
+.tag.cat { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+.tag.lv1 { color: var(--ok); }
+.tag.lv2 { color: var(--sel-border); }
+.tag.lv3 { color: var(--ng); }
+.head-right { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.result-badge { font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; }
+.result-badge.ok { color: var(--ok); background: var(--ok-soft); }
+.result-badge.ng { color: var(--ng); background: var(--ng-soft); }
+.qtext { margin: 2px 0 10px; }
+.qtext p, .exp p { margin: 0 0 8px; }
+.qtext code, .exp code, .choice code, .model code {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px;
+  padding: 0 4px; font-size: .9em; word-break: break-word;
+}
+.exp ul, .model ul, .qtext ul { margin: 0 0 8px; padding-left: 1.3em; }
+.exp ol, .model ol, .qtext ol { margin: 0 0 8px; padding-left: 1.6em; }
+
+.code {
+  background: var(--code-bg); color: var(--code-text); border-radius: 10px;
+  margin: 8px 0 12px; overflow: hidden; border: 1px solid var(--border);
+}
+.code .code-file {
+  font-size: 11.5px; color: #9fb0c3; padding: 5px 12px; background: rgba(255,255,255,.04);
+  border-bottom: 1px solid rgba(255,255,255,.06); font-family: "Cascadia Code", Consolas, monospace;
+  white-space: normal; overflow-wrap: anywhere; line-height: 1.9;
+}
+.code .tag {
+  white-space: nowrap;
+  display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 4px; font-size: 11px;
+  font-family: system-ui, sans-serif; line-height: 1.6;
+}
+.code .tag.before { background: rgba(255,122,122,.18); color: #ffb0b0; }
+.code .tag.after { background: rgba(92,201,122,.18); color: #9fe0b2; }
+.code pre { margin: 0; padding: 10px 0; overflow-x: auto; font-size: 12.8px; line-height: 1.6; tab-size: 4; }
+.code .ln { display: inline-block; width: 3.4em; padding-right: .9em; text-align: right; color: var(--code-line); user-select: none; }
+.code .row { display: block; padding: 0 12px 0 0; white-space: pre; }
+.hl-kw { color: var(--hl-kw); }
+.hl-type { color: var(--hl-type); }
+.hl-str { color: var(--hl-str); }
+.hl-num { color: var(--hl-num); }
+.hl-com { color: var(--hl-com); font-style: italic; }
+.hl-pp { color: var(--hl-pp); }
+.code .row.revealed { background: rgba(255, 196, 0, .10); box-shadow: inset 3px 0 0 rgba(255, 196, 0, .65); }
+.code .tag.hidden-note { background: rgba(140, 160, 190, .18); color: #c3cfdf; }
+.code .tag.hidden-note.shown { background: rgba(255, 196, 0, .16); color: #f3d78a; }
+
+.choices { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 4px; }
+.choice {
+  display: flex; gap: 10px; align-items: flex-start; text-align: left; width: 100%;
+  border: 1px solid var(--border); background: var(--surface); border-radius: 10px;
+  padding: 9px 12px; line-height: 1.6; transition: border-color .15s, background .15s;
+}
+.choice:hover:not(:disabled) { border-color: var(--accent); }
+.choice .mark {
+  flex: none; width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center;
+  border: 1px solid var(--border); font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 1px;
+  background: var(--surface-2);
+}
+.choice.multi .mark { border-radius: 5px; }
+.choice.picked { background: var(--sel); border-color: var(--sel-border); }
+.choice.picked .mark { background: var(--sel-border); color: #fff; border-color: var(--sel-border); }
+.choice:disabled { cursor: default; }
+.choice.right { background: var(--ok-soft); border-color: var(--ok); }
+.choice.right .mark { background: var(--ok); color: #fff; border-color: var(--ok); }
+.choice.wrong { background: var(--ng-soft); border-color: var(--ng); }
+.choice.wrong .mark { background: var(--ng); color: #fff; border-color: var(--ng); }
+.choice .ctext { flex: 1; min-width: 0; }
+.choice .verdict { flex: none; font-size: 12px; font-weight: 700; margin-left: 6px; }
+.choice.right .verdict { color: var(--ok); }
+.choice.wrong .verdict { color: var(--ng); }
+
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+.btn {
+  border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 8px;
+  padding: 5px 14px; font-size: 13.5px; font-weight: 600;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.ok { background: var(--ok); border-color: var(--ok); }
+.btn.ng { background: var(--ng); border-color: var(--ng); }
+.hint { font-size: 12.5px; color: var(--muted); }
+textarea.open-answer {
+  width: 100%; min-height: 90px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); color: var(--text); padding: 8px 10px; font: inherit; font-size: 14px; resize: vertical;
+}
+
+.exp {
+  margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px;
+}
+.exp h3, .model h3 { font-size: 13px; margin: 0 0 6px; color: var(--muted); letter-spacing: .04em; }
+.model {
+  background: var(--surface-2); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+}
+.refs { margin-top: 10px; }
+.refs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.refs li {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  background: var(--surface-2); border-radius: 8px; padding: 5px 8px; font-size: 12.5px;
+}
+.refs .path { font-family: "Cascadia Code", Consolas, monospace; word-break: break-all; flex: 1 1 300px; min-width: 0; }
+.refs .desc { color: var(--muted); }
+.refs .copy, .refs .open {
+  border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: 0 8px; font-size: 12px;
+  text-decoration: none; color: var(--text);
+}
+.refs .copy.done { color: var(--ok); border-color: var(--ok); }
+
+.empty { text-align: center; color: var(--muted); padding: 40px 10px; }
+
+/* ---------- summary ---------- */
+.summary {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 18px; margin: 20px 0; box-shadow: var(--shadow);
+}
+.summary h2 { margin: 0 0 10px; font-size: 16px; }
+.sum-row { display: grid; grid-template-columns: 180px 1fr 90px; gap: 10px; align-items: center; font-size: 13px; padding: 4px 0; }
+.sum-bar { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; display: flex; }
+.sum-bar .ok { background: var(--ok); }
+.sum-bar .ng { background: var(--ng); }
+.sum-row .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; }
+  .side { display: none; }
+  .cat-select {
+    display: block; width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px;
+    background: var(--surface); color: var(--text); font-size: 14px;
+  }
+  .stats { gap: 10px; }
+  .sum-row { grid-template-columns: 110px 1fr 70px; }
+}
+@media (max-width: 520px) {
+  .brand span { display: none; }
+  .card { padding: 14px 13px 12px; }
+  .code pre { font-size: 12px; }
+  .code .ln { width: 2.6em; padding-right: .6em; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <h1>KashipanEngine ソースコード問題集</h1>
+      <span>エンジンの実装・処理の流れ・アルゴリズムを、実際のコードを根拠に確認する</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="st-done">0/0</b><small>回答済み</small></div>
+      <div class="stat"><b id="st-ok">0</b><small>正解</small></div>
+      <div class="stat"><b id="st-rate">-</b><small>正答率</small></div>
+      <button class="icon-btn" id="theme-btn" title="表示テーマを切り替え">テーマ: 自動</button>
+    </div>
+  </div>
+  <div class="progress"><div id="progress-bar"></div></div>
+</header>
+
+<div class="layout">
+  <nav class="side" id="side" aria-label="カテゴリ"></nav>
+  <main class="main">
+    <section class="intro">
+      <h2>使い方</h2>
+      <p>選択肢をクリックすると採点され、解説と参照箇所（リポジトリルートからのパスと行番号）が表示されます。複数選択の問題は、当てはまるものをすべて選んでから「回答する」を押してください。記述問題は自分の考えを書いてから解答例を表示し、自己採点します。</p>
+      <p>回答状況はこのブラウザに保存されます。行番号は問題作成時点（2026-12-08）のソースに基づくため、その後の変更でずれることがあります。</p>
+    </section>
+    <section class="filters" aria-label="絞り込み">
+      <select class="cat-select" id="cat-select" aria-label="カテゴリ"></select>
+      <div class="seg" id="lv-seg" role="group" aria-label="難易度">
+        <button data-v="0" class="on">全難易度</button><button data-v="1">基礎</button><button data-v="2">標準</button><button data-v="3">応用</button>
+      </div>
+      <div class="seg" id="st-seg" role="group" aria-label="回答状況">
+        <button data-v="all" class="on">すべて</button><button data-v="todo">未回答</button><button data-v="ng">不正解・要復習</button>
+      </div>
+      <input type="search" id="search" placeholder="キーワードで検索（例：フェンス、SAT、LIS）">
+      <button class="icon-btn" id="order-btn">出題順: 通常</button>
+      <button class="icon-btn" id="reset-btn">回答をリセット</button>
+    </section>
+    <div id="list"></div>
+    <section class="summary" id="summary"></section>
+  </main>
+</div>
+
+<script>
+// 問題データの登録口（questions/*.js から呼ばれる）
+const R = String.raw;
+const QUIZ = { items: [], add(list) { for (const q of list) this.items.push(q); } };
+</script>
+<script src="questions/01-core.js"></script>
+<script src="questions/02-dx12.js"></script>
+<script src="questions/03-gpures.js"></script>
+<script src="questions/04-pipeline.js"></script>
+<script src="questions/05-render.js"></script>
+<script src="questions/06-compute.js"></script>
+<script src="questions/07-ecs.js"></script>
+<script src="questions/08-collision.js"></script>
+<script src="questions/09-script.js"></script>
+<script src="questions/10-scene.js"></script>
+<script src="questions/11-math.js"></script>
+<script src="questions/12-input.js"></script>
+<script src="questions/13-debug.js"></script>
+<script src="questions/14-util.js"></script>
+<script src="questions/15-mystd.js"></script>
+<script src="questions/16-shader.js"></script>
+<script src="questions/17-asset.js"></script>
+<script src="questions/18-review.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const CATS = [
+    { id: 'core', name: '起動とメインループ' },
+    { id: 'dx12', name: 'DirectX 12 基盤' },
+    { id: 'gpures', name: 'GPUリソースとデスクリプタ' },
+    { id: 'pipeline', name: 'パイプラインとシェーダー' },
+    { id: 'render', name: '描画（影・ライト・バッチ）' },
+    { id: 'compute', name: 'コンピュートシェーダー' },
+    { id: 'ecs', name: 'オブジェクトとコンポーネント' },
+    { id: 'collision', name: '衝突判定と物理' },
+    { id: 'script', name: 'AngelScript 連携' },
+    { id: 'scene', name: 'シーン管理・保存・Undo' },
+    { id: 'math', name: '数学ライブラリ' },
+    { id: 'input', name: '入力' },
+    { id: 'debug', name: 'ログ・診断' },
+    { id: 'util', name: 'ユーティリティとアルゴリズム' },
+    { id: 'mystd', name: 'MyStd コンテナ' },
+    { id: 'shader', name: 'シェーダーとポストエフェクト' },
+    { id: 'asset', name: 'アセット（メッシュ・音声・フォント）' },
+    { id: 'review', name: 'コードレビュー' },
+  ];
+  const CAT_NAME = Object.fromEntries(CATS.map(c => [c.id, c.name]));
+  const LV_NAME = { 1: '基礎', 2: '標準', 3: '応用' };
+  const TYPE_NAME = { single: '単一選択', multi: '複数選択', open: '記述' };
+  const PATH_ALIAS = {
+    'KE/': 'SourceFiles/KashipanEngine/',
+    'MS/': 'SourceFiles/MyStd/',
+    'SH/': 'EngineData/AssetsTemplate/Default/KashipanEngine/Pipeline/Preset/Shader/',
+  };
+  const STORE_KEY = 'kashipan-source-quiz-v1';
+  const THEME_KEY = 'kashipan-source-quiz-theme';
+
+  // ---------- 永続化（使えない環境でも動作するよう全て try/catch） ----------
+  function load(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* 保存できない環境では無視 */ }
+  }
+
+  const items = QUIZ.items;
+  const byId = new Map(items.map(q => [q.id, q]));
+  let answers = load(STORE_KEY, {});
+  for (const id of Object.keys(answers)) if (!byId.has(id)) delete answers[id];
+  const view = { cat: 'all', lv: 0, st: 'all', text: '', random: false };
+  let randomOrder = null;
+
+  // ---------- 文字列整形 ----------
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function inline(s) {
+    return esc(s)
+      .replace(/⟦(.+?)⟧/g, '<code>$1</code>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  }
+  function fmt(text) {
+    if (!text) return '';
+    const paras = String(text).trim().split(/\n\s*\n/);
+    // 段落内の「- 」行は箇条書き、「1. 」行は番号付きリストにする。
+    // 「**見出し**」行の直後に（空行なしで）箇条書きが続く書き方にも対応する。
+    return paras.map(p => {
+      let html = '', textLines = [], listTag = null, items = [];
+      const flushText = () => {
+        if (textLines.length) html += '<p>' + textLines.map(inline).join('<br>') + '</p>';
+        textLines = [];
+      };
+      const flushList = () => {
+        if (listTag) html += '<' + listTag + '>' + items.map(s => '<li>' + inline(s) + '</li>').join('') + '</' + listTag + '>';
+        listTag = null;
+        items = [];
+      };
+      for (const line of p.split('\n')) {
+        const m = line.trim().match(/^(- |\d+\. )(.*)$/);
+        if (m) {
+          const tag = m[1] === '- ' ? 'ul' : 'ol';
+          flushText();
+          if (listTag !== tag) flushList();
+          listTag = tag;
+          items.push(m[2]);
+        } else {
+          flushList();
+          textLines.push(line);
+        }
+      }
+      flushList();
+      flushText();
+      return html;
+    }).join('');
+  }
+  function fullPath(p) {
+    for (const [k, v] of Object.entries(PATH_ALIAS)) if (p.startsWith(k)) return v + p.slice(k.length);
+    return p;
+  }
+
+  // ---------- 簡易シンタックスハイライト（C++ / HLSL / AngelScript） ----------
+  const KW = new Set(('alignas auto bool break case catch char class const constexpr continue default delete do double else enum explicit ' +
+    'extern false final float for friend if inline int long mutable namespace new noexcept nullptr operator override private protected ' +
+    'public return short signed sizeof static static_assert static_cast reinterpret_cast const_cast dynamic_cast struct switch template this ' +
+    'throw true try typedef typename union unsigned using virtual void volatile while decltype co_await ' +
+    'uint uint2 uint3 uint4 float2 float3 float4 float4x4 groupshared cbuffer register in out inout numthreads unroll').split(' '));
+  const TYPES = /^(std|size_t|uint8_t|uint16_t|uint32_t|uint64_t|int16_t|int32_t|int64_t|UINT|HRESULT|HWND|LONG|BOOL|Microsoft|D3D12_[A-Z_]+|DXGI_[A-Z_]+|ID3D12\w*|IDXGI\w*|StructuredBuffer|RWStructuredBuffer|Vector2|Vector3|Vector4|Matrix4x4|Quaternion|JSON|Passkey\w*|T)$/;
+  const TOKEN = /(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|('(?:[^'\\\n]|\\.)*')|(\b0x[0-9a-fA-F]+u?\b|\b\d+(?:\.\d+)?[fuU]?\b)|(^[ \t]*#\s*\w+)|([A-Za-z_]\w*)/gm;
+  function highlight(src) {
+    let out = '', last = 0, m;
+    TOKEN.lastIndex = 0;
+    while ((m = TOKEN.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      const t = m[0];
+      let cls = '';
+      if (m[1]) cls = 'hl-com';
+      else if (m[2] || m[3]) cls = 'hl-str';
+      else if (m[4]) cls = 'hl-num';
+      else if (m[5]) cls = 'hl-pp';
+      else if (m[6]) cls = KW.has(t) ? 'hl-kw' : (TYPES.test(t) ? 'hl-type' : '');
+      out += cls ? '<span class="' + cls + '">' + esc(t) + '</span>' : esc(t);
+      last = m.index + t.length;
+    }
+    return out + esc(src.slice(last));
+  }
+  // 「⊘」: 答えに直結するコメントの目印。行頭なら行ごと、行の途中ならそこから行末までを、回答前は表示しない
+  const HIDE_MARK = '⊘';
+  function stripHidden(s) { return String(s).split('\n').map(l => { const k = l.indexOf(HIDE_MARK); return k < 0 ? l : l.slice(0, k).trimEnd(); }).join('\n'); }
+
+  function codeBlock(code, reveal) {
+    const src = String(code.src).replace(/^\n+|\s+$/g, '');
+    const lines = src.split('\n');
+    // 「...」で省略を含む抜粋は行番号が連続しないため、先頭行の番号だけをファイル名の横に出す
+    const elided = lines.some(l => l.trim() === '...');
+    // before: 修正前のコード（今のファイルには無いので行番号は出さない） / after: 修正後の今のコード
+    const before = !!code.before;
+    const start = (elided || before) ? 0 : (code.line || 0);
+    let hiddenCount = 0;
+    const rows = [];
+    lines.forEach((l, i) => {
+      const k = l.indexOf(HIDE_MARK);
+      let html, cls = 'row';
+      if (k < 0) html = highlight(l);
+      else if (reveal) { html = highlight(l.slice(0, k)) + '<span class="hid-com">' + highlight(l.slice(k + 1)) + '</span>'; cls += ' revealed'; }
+      else {
+        hiddenCount++;
+        const kept = l.slice(0, k).trimEnd();
+        if (!kept.trim()) return; // 行全体がコメント: 行番号は飛ばしたまま行ごと出さない
+        html = highlight(kept);
+      }
+      rows.push('<span class="' + cls + '">' + (start ? '<span class="ln">' + (start + i) + '</span>' : '<span class="ln"></span>') + (html || ' ') + '</span>');
+    });
+    const tag = before ? '<span class="tag before">修正前のコード（現在は修正済み）</span>'
+      : code.after ? '<span class="tag after">修正後（現在のコード）</span>' : '';
+    const hideNote = hiddenCount ? '<span class="tag hidden-note">答えにつながるコメントは回答後に表示</span>'
+      : (reveal && lines.some(l => l.includes(HIDE_MARK)) ? '<span class="tag hidden-note shown">回答前に伏せていたコメントを強調表示</span>' : '');
+    const file = code.file ? '<div class="code-file">' + esc(fullPath(code.file)) + (code.line && !before ? ':' + code.line : '') +
+      (elided ? '　（抜粋・一部省略）' : '') + (code.note ? '　' + esc(code.note) : '') + tag + hideNote + '</div>' : '';
+    return '<div class="code">' + file + '<pre><code>' + rows.join('') + '</code></pre></div>';
+  }
+
+  // ---------- 選択肢の並び（問題IDから決まる固定シャッフル） ----------
+  function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function seededOrder(id, n) {
+    let x = hash(id) || 1;
+    const rnd = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+    const a = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
+  // ---------- 判定 ----------
+  function isDone(id) { return !!(answers[id] && answers[id].done); }
+  function isOk(id) { return !!(answers[id] && answers[id].done && answers[id].ok); }
+  function sameSet(a, b) { return a.length === b.length && [...a].sort().join() === [...b].sort().join(); }
+
+  // ---------- 描画 ----------
+  const listEl = document.getElementById('list');
+  const sideEl = document.getElementById('side');
+  const catSelect = document.getElementById('cat-select');
+
+  function visibleItems() {
+    const text = view.text.trim().toLowerCase();
+    let arr = items.filter(q => {
+      if (view.cat !== 'all' && q.cat !== view.cat) return false;
+      if (view.lv && q.lv !== view.lv) return false;
+      if (view.st === 'todo' && isDone(q.id)) return false;
+      if (view.st === 'ng' && !(isDone(q.id) && !isOk(q.id))) return false;
+      if (text) {
+        const hay = [q.q, q.exp, q.model, ...(q.choices || []), ...(q.refs || []).map(r => r.join(' ')), q.code && stripHidden(q.code.src)]
+          .filter(Boolean).join(' ').toLowerCase();
+        if (!hay.includes(text)) return false;
+      }
+      return true;
+    });
+    if (view.random) {
+      if (!randomOrder) randomOrder = new Map(items.map(q => [q.id, Math.random()]));
+      arr = arr.slice().sort((a, b) => randomOrder.get(a.id) - randomOrder.get(b.id));
+    }
+    return arr;
+  }
+
+  function refsHtml(q) {
+    if (!q.refs || !q.refs.length) return '';
+    const fileProto = location.protocol === 'file:';
+    let root = '';
+    if (fileProto) {
+      const p = decodeURIComponent(location.pathname).replace(/^\/([A-Za-z]:)/, '$1');
+      const i = p.toLowerCase().lastIndexOf('/docs/quiz/');
+      if (i >= 0) root = p.slice(0, i);
+    }
+    const li = q.refs.map(([p, line, desc]) => {
+      const path = fullPath(p) + (line ? ':' + line : '');
+      const vs = root ? '<a class="open" href="vscode://file/' + esc(root + '/' + fullPath(p)) + (line ? ':' + line : '') + '">VS Codeで開く</a>' : '';
+      return '<li><span class="path">' + esc(path) + '</span>' + (desc ? '<span class="desc">' + inline(desc) + '</span>' : '') +
+        '<button class="copy" data-copy="' + esc(path) + '">コピー</button>' + vs + '</li>';
+    }).join('');
+    return '<div class="refs"><h3>参照箇所</h3><ul>' + li + '</ul></div>';
+  }
+
+  function cardHtml(q, no) {
+    const a = answers[q.id] || {};
+    const done = !!a.done;
+    const cls = done ? (a.ok ? ' is-ok' : ' is-ng') : '';
+    let head = '<div class="card-head"><span class="qno">Q' + no + '</span>' +
+      '<span class="tag cat">' + esc(CAT_NAME[q.cat] || q.cat) + '</span>' +
+      '<span class="tag lv' + q.lv + '">' + LV_NAME[q.lv] + '</span>' +
+      '<span class="tag">' + TYPE_NAME[q.type] + '</span>' +
+      '<span class="head-right">' + (done ? '<span class="result-badge ' + (a.ok ? 'ok">' + (q.type === 'open' ? '理解できた' : '正解') : 'ng">' + (q.type === 'open' ? '要復習' : '不正解')) + '</span>' : '') +
+      '<span class="tag mono">' + esc(q.id) + '</span></span></div>';
+    let body = '<div class="qtext">' + fmt(q.q) + '</div>' + (q.code ? codeBlock(q.code, done || !!a.revealed) : '');
+
+    if (q.type === 'open') {
+      body += '<textarea class="open-answer" data-id="' + q.id + '" placeholder="自分の考えをメモ（任意。ブラウザに保存されます）">' + esc(a.memo || '') + '</textarea>';
+      if (!a.revealed) {
+        body += '<div class="actions"><button class="btn" data-act="reveal" data-id="' + q.id + '">解答例を表示</button></div>';
+      } else {
+        body += '<div class="exp"><div class="model"><h3>解答例</h3>' + fmt(q.model) + '</div>' + (q.exp ? fmt(q.exp) : '') +
+          (q.expCode ? [].concat(q.expCode).map(c => codeBlock(c, true)).join('') : '') + refsHtml(q) + '</div>';
+        body += '<div class="actions">' + (done ? '' : '<span class="hint">解答例と比べて自己採点：</span>') +
+          '<button class="btn ok" data-act="self-ok" data-id="' + q.id + '">理解できた</button>' +
+          '<button class="btn ng" data-act="self-ng" data-id="' + q.id + '">要復習</button>' +
+          '<button class="btn ghost" data-act="retry" data-id="' + q.id + '">やり直す</button></div>';
+      }
+    } else {
+      const order = seededOrder(q.id, q.choices.length);
+      const picked = new Set(done ? a.sel : (a.draft || []));
+      const ans = new Set(q.answer);
+      const multi = q.type === 'multi';
+      body += '<div class="choices">' + order.map((ci, k) => {
+        let c = 'choice' + (multi ? ' multi' : '');
+        let verdict = '';
+        if (done) {
+          if (ans.has(ci)) { c += ' right'; verdict = picked.has(ci) ? '正解' : '正解（未選択）'; }
+          else if (picked.has(ci)) { c += ' wrong'; verdict = '誤り'; }
+        } else if (picked.has(ci)) c += ' picked';
+        const mark = multi ? (picked.has(ci) || (done && ans.has(ci)) ? '✓' : String.fromCharCode(65 + k)) : String.fromCharCode(65 + k);
+        return '<button class="' + c + '" data-act="pick" data-id="' + q.id + '" data-ci="' + ci + '"' + (done ? ' disabled' : '') + '>' +
+          '<span class="mark">' + mark + '</span><span class="ctext">' + inline(q.choices[ci]) + '</span>' +
+          (verdict ? '<span class="verdict">' + verdict + '</span>' : '') + '</button>';
+      }).join('') + '</div>';
+      if (multi && !done) {
+        body += '<div class="actions"><button class="btn" data-act="submit" data-id="' + q.id + '"' + (picked.size ? '' : ' disabled') +
+          '>回答する</button><span class="hint">当てはまるものをすべて選択（正解は ' + q.answer.length + ' 個とは限りません）</span></div>';
+      }
+      if (done) {
+        body += '<div class="exp"><h3>解説</h3>' + fmt(q.exp) + (q.expCode ? [].concat(q.expCode).map(c => codeBlock(c, true)).join('') : '') + refsHtml(q) +
+          '<div class="actions"><button class="btn ghost" data-act="retry" data-id="' + q.id + '">もう一度解く</button></div></div>';
+      }
+    }
+    return '<article class="card' + cls + '" id="card-' + q.id + '">' + head + body + '</article>';
+  }
+
+  function numberOf(q) { return items.indexOf(q) + 1; }
+
+  function renderList() {
+    const arr = visibleItems();
+    listEl.innerHTML = arr.length ? arr.map(q => cardHtml(q, numberOf(q))).join('') :
+      '<div class="empty">条件に一致する問題はありません。</div>';
+  }
+  function rerenderCard(id) {
+    const el = document.getElementById('card-' + id);
+    const q = byId.get(id);
+    if (!el || !q) return renderList();
+    const tmp = document.createElement('div');
+    tmp.innerHTML = cardHtml(q, numberOf(q));
+    el.replaceWith(tmp.firstElementChild);
+  }
+
+  function renderSide() {
+    const counts = c => {
+      const qs = c === 'all' ? items : items.filter(q => q.cat === c);
+      return { total: qs.length, ok: qs.filter(q => isOk(q.id)).length, done: qs.filter(q => isDone(q.id)).length };
+    };
+    const all = counts('all');
+    const row = (id, name, k) => {
+      const pct = k.total ? Math.round(k.ok / k.total * 100) : 0;
+      return '<button class="cat-btn' + (view.cat === id ? ' active' : '') + '" data-cat="' + id + '"><span class="name">' + esc(name) +
+        '<span class="bar"><i style="width:' + pct + '%"></i></span></span><span class="cnt">' + k.ok + '/' + k.total + '</span></button>';
+    };
+    sideEl.innerHTML = '<h2>カテゴリ</h2>' + row('all', 'すべての問題', all) +
+      CATS.filter(c => items.some(q => q.cat === c.id)).map(c => row(c.id, c.name, counts(c.id))).join('');
+    catSelect.innerHTML = '<option value="all">すべてのカテゴリ（' + all.total + '問）</option>' +
+      CATS.filter(c => items.some(q => q.cat === c.id)).map(c => {
+        const k = counts(c.id);
+        return '<option value="' + c.id + '"' + (view.cat === c.id ? ' selected' : '') + '>' + esc(c.name) + '（' + k.ok + '/' + k.total + '）</option>';
+      }).join('');
+    catSelect.value = view.cat;
+  }
+
+  function renderStats() {
+    const total = items.length;
+    const done = items.filter(q => isDone(q.id)).length;
+    const ok = items.filter(q => isOk(q.id)).length;
+    document.getElementById('st-done').textContent = done + '/' + total;
+    document.getElementById('st-ok').textContent = ok;
+    document.getElementById('st-rate').textContent = done ? Math.round(ok / done * 100) + '%' : '-';
+    document.getElementById('progress-bar').style.width = (total ? done / total * 100 : 0) + '%';
+  }
+
+  function renderSummary() {
+    const rows = CATS.filter(c => items.some(q => q.cat === c.id)).map(c => {
+      const qs = items.filter(q => q.cat === c.id);
+      const ok = qs.filter(q => isOk(q.id)).length;
+      const ng = qs.filter(q => isDone(q.id) && !isOk(q.id)).length;
+      return '<div class="sum-row"><span>' + esc(c.name) + '</span><span class="sum-bar"><span class="ok" style="width:' + (ok / qs.length * 100) +
+        '%"></span><span class="ng" style="width:' + (ng / qs.length * 100) + '%"></span></span><span class="num">' + ok + ' / ' + qs.length + '</span></div>';
+    }).join('');
+    document.getElementById('summary').innerHTML = '<h2>カテゴリ別の成績</h2>' + rows +
+      '<div class="legend"><span><i style="background:var(--ok)"></i>正解・理解できた</span><span><i style="background:var(--ng)"></i>不正解・要復習</span><span><i style="background:var(--surface-2)"></i>未回答</span></div>';
+  }
+
+  function refreshMeta() { renderStats(); renderSide(); renderSummary(); }
+
+  // ---------- 操作 ----------
+  function commit() { save(STORE_KEY, answers); refreshMeta(); }
+
+  document.addEventListener('click', e => {
+    const copy = e.target.closest('.copy');
+    if (copy) {
+      const text = copy.dataset.copy;
+      const done = () => { copy.textContent = 'コピー済み'; copy.classList.add('done'); setTimeout(() => { copy.textContent = 'コピー'; copy.classList.remove('done'); }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+      else fallbackCopy(text, done);
+      return;
+    }
+    const cat = e.target.closest('.cat-btn');
+    if (cat) { view.cat = cat.dataset.cat; renderSide(); renderList(); window.scrollTo({ top: 0 }); return; }
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    const q = byId.get(id);
+    if (!q) return;
+    const a = answers[id] || (answers[id] = {});
+    switch (btn.dataset.act) {
+      case 'pick': {
+        if (a.done) return;
+        const ci = Number(btn.dataset.ci);
+        if (q.type === 'single') {
+          a.sel = [ci]; a.done = true; a.ok = q.answer.includes(ci); delete a.draft;
+        } else {
+          const s = new Set(a.draft || []);
+          s.has(ci) ? s.delete(ci) : s.add(ci);
+          a.draft = [...s];
+        }
+        break;
+      }
+      case 'submit':
+        if (!a.draft || !a.draft.length) return;
+        a.sel = a.draft.slice(); a.done = true; a.ok = sameSet(a.sel, q.answer); delete a.draft;
+        break;
+      case 'reveal': a.revealed = true; break;
+      case 'self-ok': a.revealed = true; a.done = true; a.ok = true; break;
+      case 'self-ng': a.revealed = true; a.done = true; a.ok = false; break;
+      case 'retry': {
+        const memo = a.memo;
+        answers[id] = memo ? { memo } : {};
+        break;
+      }
+    }
+    commit();
+    rerenderCard(id);
+  });
+
+  document.addEventListener('input', e => {
+    const ta = e.target.closest('textarea.open-answer');
+    if (!ta) return;
+    const a = answers[ta.dataset.id] || (answers[ta.dataset.id] = {});
+    a.memo = ta.value;
+    save(STORE_KEY, answers);
+  });
+
+  function fallbackCopy(text, done) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch { /* 失敗時は何もしない */ }
+    ta.remove();
+  }
+
+  function bindSeg(id, key, parse) {
+    const seg = document.getElementById(id);
+    seg.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      view[key] = parse(b.dataset.v);
+      renderList();
+    });
+  }
+  bindSeg('lv-seg', 'lv', Number);
+  bindSeg('st-seg', 'st', String);
+  catSelect.addEventListener('change', () => { view.cat = catSelect.value; renderSide(); renderList(); });
+  let searchTimer = 0;
+  document.getElementById('search').addEventListener('input', e => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { view.text = e.target.value; renderList(); }, 150);
+  });
+  document.getElementById('order-btn').addEventListener('click', e => {
+    view.random = !view.random;
+    randomOrder = null;
+    e.currentTarget.textContent = '出題順: ' + (view.random ? 'ランダム' : '通常');
+    renderList();
+  });
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    if (!confirm('すべての回答状況をリセットします。よろしいですか？')) return;
+    answers = {};
+    commit();
+    renderList();
+  });
+
+  // ---------- テーマ ----------
+  const themeBtn = document.getElementById('theme-btn');
+  const THEMES = ['auto', 'light', 'dark'];
+  const THEME_LABEL = { auto: '自動', light: 'ライト', dark: 'ダーク' };
+  let theme = load(THEME_KEY, 'auto');
+  function applyTheme() {
+    if (theme === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', theme);
+    themeBtn.textContent = 'テーマ: ' + THEME_LABEL[theme];
+  }
+  themeBtn.addEventListener('click', () => {
+    theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+    save(THEME_KEY, theme);
+    applyTheme();
+  });
+  applyTheme();
+
+  refreshMeta();
+  renderList();
+})();
+</script>
+</body>
+</html>

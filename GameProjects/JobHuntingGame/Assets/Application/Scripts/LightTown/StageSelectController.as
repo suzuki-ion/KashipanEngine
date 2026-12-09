@@ -68,8 +68,9 @@ class StageSelectController : ScriptComponentBehavior {
         title.SetText(catalog.Name(stage)+(catalog.Cleared(state,stage.GetString("id"))?TownTr("　（クリア済み）","  (cleared)"):""));
         description.SetText(catalog.Description(stage));
         string reason=catalog.LockReason(state,stage);
-        detail.SetText(reason!=""?TownTr("未解放：","Locked: ")+reason:
-            TownTr("必要な街灯：","Streetlights needed: ")+stage.GetInt("requiredStreetlights")+TownTr("（街にある街灯 ","  (town has ")+state.StreetlightCount()+TownTr("）　初回クリア：開拓地が広がる",")   First clear: the town's land grows"));
+        // 未達の条件があれば並べ、すべて満たしていれば条件と初回クリアの報酬を出す
+        detail.SetText(reason!=""?TownTr("未解放：あと ","Locked: still need ")+reason:
+            catalog.RequirementText(stage)+TownTr("　初回クリア：開拓地が広がり、建てられる建物が増える","   First clear: more land and new buildings"));
     }
     void Go(int index){
         string target="CityScene";
@@ -77,7 +78,7 @@ class StageSelectController : ScriptComponentBehavior {
             if(index==ExpeditionIndex())target="ExpeditionScene";
             else{Json@ stage=catalog.At(index);string reason=catalog.LockReason(state,stage);
                 if(reason!=""){notice.SetText(reason);return;}
-                state.data.SetString("selectedActionStage",stage.GetString("id"));target="ActionTutorialScene";}
+                state.data.SetString("selectedActionStage",stage.GetString("id"));target=stage.GetString("scene","ActionTutorialScene");}
         }
         if(!state.Save()){notice.SetText(TownTr("保存に失敗しました。再試行してください。","Save failed. Please retry."));return;}
         GetScene().SetNextSceneName(target);leaving=transition.Begin(target);if(!leaving)notice.SetText(TownTr("シーンの切り替えに失敗しました。","Unable to change scene."));

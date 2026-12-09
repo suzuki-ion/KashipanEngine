@@ -26,6 +26,7 @@ void PinRegressionRules() {
     if (rules is null) return;
     rules.SetInt("startLandSize", rules.GetInt("gridSize", 16));
     rules.SetInt("dispatchWood", 20); rules.SetInt("dispatchStone", 15); rules.SetInt("dispatchCrystal", 6);
+    rules.SetBool("unlockBuildingsByStage", false);
     SaveJsonFile("Assets/Application/Data/LightTownRules.json", rules);
 }
 void Run() {

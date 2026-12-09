@@ -249,16 +249,22 @@ class TownState {
         data.SetInt("stone", data.GetInt("stone") + stone);
         data.SetInt("crystal", data.GetInt("crystal") + crystal);
     }
-    string BuildProblem(int kind, int x, int z,int tier=0,int recipe=0) {
-        int size = int(rules.GetInt("gridSize", 16));
-        if (x < 0 || z < 0 || x >= size || z >= size) return TownTr("建築可能エリアの外です。", "Outside the building area.");
-        if (!Owned(x, z)) return TownTr("未開拓の土地です。アクションステージをクリアすると開拓できます。", "Unclaimed land. Clear action stages to expand the town.");
-        if (Occupied(x, z)) return TownTr("このマスには既に施設があります。", "This cell is occupied.");
+    // --- 建てられる建物の段階 ---
+    // 最初（チュートリアルのクリア後）は初段（tier 0）の建物だけ。アクションステージを初めてクリアするたびに1段ずつ増え、
+    // 4つ目のステージをクリアすると光の塔が建てられる。古いセーブ（記録が無い）は全段階解放済みとして扱う。
+    int StagesCleared(){return int(data.GetInt("actionStagesCleared",4));}
+    // ルールの unlockBuildingsByStage を false にすると段階の制限を外す（回帰テスト用）
+    int MaxBuildTier(){if(!rules.GetBool("unlockBuildingsByStage",true))return 2;return Min(Max(StagesCleared()-1,0),2);}
+    bool TowerUnlocked(){if(!rules.GetBool("unlockBuildingsByStage",true))return true;return StagesCleared()>=int(rules.GetInt("stagesForTower",4));}
+    // 建築メニューに出すか（まだ段階が解放されていない建物は出さない）
+    bool ChoiceAvailable(int kind,int tier){if(kind==5)return TowerUnlocked();return tier<=MaxBuildTier();}
+    // 場所に関係なく、今その建物を建てられない理由（建築メニューで薄暗く表示するのに使う）
+    string ChoiceProblem(int kind,int tier=0,int recipe=0) {
         Json@ d = Definition(kind,tier,recipe);
         if (d is null) return TownTr("施設を選択してください。", "Select a building.");
+        if (!ChoiceAvailable(kind,tier)) return kind==5?TownTr("すべてのアクションステージをクリアすると建てられます。","Clear every action stage to unlock."):TownTr("アクションステージをクリアすると建てられるようになります。","Clear more action stages to unlock.");
         if (data.GetInt("wood") < d.GetInt("wood") || data.GetInt("stone") < d.GetInt("stone") ||
             data.GetInt("crystal") < d.GetInt("crystal")) return TownTr("素材が足りません。", "Not enough materials.");
-        int width=int(d.GetInt("size",1));for(int dz=0;dz<width;++dz)for(int dx=0;dx<width;++dx){if(!InBounds(x+dx,z+dz))return TownTr("敷地がマップ外です","Footprint outside map");if(!Owned(x+dx,z+dz))return TownTr("敷地が未開拓の土地にかかっています","Footprint reaches unclaimed land");if(Occupied(x+dx,z+dz))return TownTr("敷地に別の建物があります","Footprint occupied");}
         array<string> refined={"planks","masonry","refinedCrystal"};for(uint i=0;i<refined.length();++i)if(data.GetInt(refined[i])<d.GetInt(refined[i]))return TownTr("加工資材が足りません","Not enough processed materials");
         if (kind == 5) {
             if (data.GetBool("cleared")) return TownTr("光の塔は完成しています。", "The Tower of Light is already complete.");
@@ -266,6 +272,17 @@ class TownState {
             if (data.GetFloat("energy") < rules.GetFloat("goalEnergy", 80)) return TownTr("光エネルギーが80必要です。", "80 light energy required.");
             if (data.GetFloat("prosperity") < rules.GetFloat("goalProsperity", 60)) return TownTr("繁栄度が60必要です。", "60 prosperity required.");
         }
+        return "";
+    }
+    string BuildProblem(int kind, int x, int z,int tier=0,int recipe=0) {
+        int size = int(rules.GetInt("gridSize", 16));
+        if (x < 0 || z < 0 || x >= size || z >= size) return TownTr("建築可能エリアの外です。", "Outside the building area.");
+        if (!Owned(x, z)) return TownTr("未開拓の土地です。アクションステージをクリアすると開拓できます。", "Unclaimed land. Clear action stages to expand the town.");
+        if (Occupied(x, z)) return TownTr("このマスには既に施設があります。", "This cell is occupied.");
+        string problem = ChoiceProblem(kind,tier,recipe);
+        if (problem != "") return problem;
+        Json@ d = Definition(kind,tier,recipe);
+        int width=int(d.GetInt("size",1));for(int dz=0;dz<width;++dz)for(int dx=0;dx<width;++dx){if(!InBounds(x+dx,z+dz))return TownTr("敷地がマップ外です","Footprint outside map");if(!Owned(x+dx,z+dz))return TownTr("敷地が未開拓の土地にかかっています","Footprint reaches unclaimed land");if(Occupied(x+dx,z+dz))return TownTr("敷地に別の建物があります","Footprint occupied");}
         return "";
     }
     array<float>@ PlacementDeltas(int kind,int tier=0){

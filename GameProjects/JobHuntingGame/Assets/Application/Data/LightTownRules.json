@@ -18,6 +18,7 @@
     "goalBuildingCount": 8,
     "goalEnergy": 80,
     "goalProsperity": 60,
+    "stagesForTower": 4,
     "stageColumns": 96,
     "stageRows": 8,
     "buildings": [

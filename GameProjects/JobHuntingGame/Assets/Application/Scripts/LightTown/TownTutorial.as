@@ -35,8 +35,8 @@ class TownTutorial {
             "Choose Streetlight and click a claimed cell to build it.\nStreetlights light up their surroundings and power your facilities.", 2);
         Add("施設は「道路に面していて」「街灯に照らされている」と稼働する。\n道路を選んで左ドラッグすると、続けて敷ける。",
             "Facilities work when they face a road and are lit by a streetlight.\nSelect Road and left-drag to lay several at once.", 3);
-        Add("街にある街灯の数が増えると、新しいアクションステージに挑める。\n画面下の「ステージ [Tab]」から出発しよう。資材はステージで集まる。",
-            "More streetlights in town unlock new action stages.\nHead out from Stages [Tab]. Materials come from the stages.");
+        Add("前のステージをクリアし、街灯の数や繁栄度などを条件まで育てると、次のステージに挑める。\nステージをクリアすると、建てられる建物の段階も上がる。「ステージ [Tab]」から出発しよう。",
+            "Clear the previous stage and grow streetlights and prosperity to unlock the next one.\nClearing stages also unlocks higher-tier buildings. Head out from Stages [Tab].");
         Add("ショップの建物が稼働していれば、超ジャンプや空中ジャンプなどの能力を買える。\n街を育てて、アクションを有利にしていこう。",
             "With a working shop, you can buy abilities like Super Jump and Air Jump.\nGrow your town to make the action easier.");
         startStreetlights = state.StreetlightCount();

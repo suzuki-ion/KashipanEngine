@@ -230,7 +230,7 @@ void Scene::PlayStop() {
     // インスタンス固有の値をキーへ含むものがあり、ここで破棄しないと旧インスタンス由来の
     // エントリが二度と参照されないまま溜まり続け、再生・停止を繰り返すたびにディスクリプタ
     // ヒープを消費し尽くしてクラッシュする（通常のシーン切り替え時はSceneManagerが
-    // 同様の破棄を行うが、Play/Stopはそこを経由しないため漏れていた）
+    // 同様の破棄を行うが、Play/Stopはそこを経由しないためここで行う）
     if (sGraphicsEngine_) sGraphicsEngine_->ReleaseRendererResources(Passkey<Scene>{});
 
     LoadFromJSON(snapshot);

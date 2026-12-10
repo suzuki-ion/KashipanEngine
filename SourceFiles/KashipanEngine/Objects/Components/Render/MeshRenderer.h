@@ -185,7 +185,10 @@ public:
         const size_t count=positions.size();
         if(count>UINT32_MAX || rotations.size()!=count || scales.size()!=count || colors.size()!=count)return false;
         for(size_t i=0;i<count;++i){
-            const auto &p=positions[i];const auto &q=rotations[i];const auto &s=scales[i];const auto &c=colors[i];
+            const auto &p = positions[i];
+            const auto &q = rotations[i];
+            const auto &s = scales[i];
+            const auto &c = colors[i];
             if(!std::isfinite(p.x)||!std::isfinite(p.y)||!std::isfinite(p.z)||
                !std::isfinite(q.x)||!std::isfinite(q.y)||!std::isfinite(q.z)||!std::isfinite(q.w)||
                !std::isfinite(s.x)||!std::isfinite(s.y)||!std::isfinite(s.z)||
@@ -193,13 +196,19 @@ public:
             const double length=double(q.x)*q.x+double(q.y)*q.y+double(q.z)*q.z+double(q.w)*q.w;
             if(length<1.e-12 || length>1.e30)return false;
         }
-        if(!worldInstancesEnabled_){worldInstancesEnabled_=true;MarkDrawListDirty();}
+        if (!worldInstancesEnabled_) {
+            worldInstancesEnabled_ = true;
+            MarkDrawListDirty();
+        }
         worldInstances_.resize(count);
         for(size_t i=0;i<count;++i){
-            auto &entry=worldInstances_[i];entry.world=rotations[i].Normalize().MakeRotateMatrix();
+            auto &entry = worldInstances_[i];
+            entry.world = rotations[i].Normalize().MakeRotateMatrix();
             const float factors[3]={scales[i].x,scales[i].y,scales[i].z};
             for(int row=0;row<3;++row)for(int col=0;col<3;++col)entry.world.m[row][col]*=factors[row];
-            entry.world.m[3][0]=positions[i].x;entry.world.m[3][1]=positions[i].y;entry.world.m[3][2]=positions[i].z;
+            entry.world.m[3][0] = positions[i].x;
+            entry.world.m[3][1] = positions[i].y;
+            entry.world.m[3][2] = positions[i].z;
             entry.color=colors[i];
         }
         return true;
@@ -212,24 +221,53 @@ public:
         for (size_t i=0;i<positions.size();++i) if (!std::isfinite(positions[i].x)||!std::isfinite(positions[i].y)||!std::isfinite(positions[i].z)||!std::isfinite(alpha[i])) return false;
         Matrix4x4 rotation=facing.Normalize().MakeRotateMatrix(), outerMatrix=rotation,innerMatrix=rotation;
         for (int row=0;row<3;++row) for(int col=0;col<3;++col) {outerMatrix.m[row][col]*=outerSize;innerMatrix.m[row][col]*=innerSize;}
-        if(!worldInstancesEnabled_){worldInstancesEnabled_=true;MarkDrawListDirty();}
+        if (!worldInstancesEnabled_) {
+            worldInstancesEnabled_ = true;
+            MarkDrawListDirty();
+        }
         worldInstances_.resize(positions.size()*2);
         for(size_t i=0;i<positions.size();++i){
-            auto &a=worldInstances_[i*2];auto &b=worldInstances_[i*2+1];a.world=outerMatrix;b.world=innerMatrix;
-            a.world.m[3][0]=b.world.m[3][0]=positions[i].x;a.world.m[3][1]=b.world.m[3][1]=positions[i].y;a.world.m[3][2]=b.world.m[3][2]=positions[i].z;
-            a.color=outer;a.color.w*=alpha[i];b.color=inner;
+            auto &a = worldInstances_[i * 2];
+            auto &b = worldInstances_[i * 2 + 1];
+            a.world = outerMatrix;
+            b.world = innerMatrix;
+            a.world.m[3][0] = b.world.m[3][0] = positions[i].x;
+            a.world.m[3][1] = b.world.m[3][1] = positions[i].y;
+            a.world.m[3][2] = b.world.m[3][2] = positions[i].z;
+            a.color = outer;
+            a.color.w *= alpha[i];
+            b.color = inner;
         }
         return true;
     }
-    bool HasWorldInstances() const noexcept {return worldInstancesEnabled_;}
-    uint32_t GetWorldInstanceCount() const noexcept {return static_cast<uint32_t>(worldInstances_.size());}
-    Vector3 GetWorldInstancePosition(uint32_t i) const {if(i>=worldInstances_.size())return {};const auto &m=worldInstances_[i].world;return {m.m[3][0],m.m[3][1],m.m[3][2]};}
-    Vector4 GetWorldInstanceColor(uint32_t i) const {return i<worldInstances_.size()?worldInstances_[i].color:Vector4{};}
-    void ClearWorldInstances(){worldInstancesEnabled_=false;worldInstances_.clear();expandedInstances_.clear();MarkDrawListDirty();}
+    bool HasWorldInstances() const noexcept { return worldInstancesEnabled_; }
+    uint32_t GetWorldInstanceCount() const noexcept { return static_cast<uint32_t>(worldInstances_.size()); }
+    Vector3 GetWorldInstancePosition(uint32_t i) const {
+        if (i >= worldInstances_.size()) return {};
+        const auto &m = worldInstances_[i].world;
+        return {m.m[3][0], m.m[3][1], m.m[3][2]};
+    }
+    Vector4 GetWorldInstanceColor(uint32_t i) const { return i < worldInstances_.size() ? worldInstances_[i].color : Vector4{}; }
+    void ClearWorldInstances() {
+        worldInstancesEnabled_ = false;
+        worldInstances_.clear();
+        expandedInstances_.clear();
+        MarkDrawListDirty();
+    }
     std::span<const SceneRenderer::DrawEntry> ExpandWorldInstances(const SceneRenderer::DrawEntry &base) const {
-        if(!(expandedTemplate_==base)){expandedInstances_.clear();expandedTemplate_=base;}
+        if (!(expandedTemplate_ == base)) {
+            expandedInstances_.clear();
+            expandedTemplate_ = base;
+        }
         expandedInstances_.resize(worldInstances_.size(),base);
-        for(size_t i=0;i<worldInstances_.size();++i){auto &entry=expandedInstances_[i];entry.instanceSource=nullptr;entry.allowInstancing=true;entry.worldMatrix=worldInstances_[i].world;entry.instanceColor=worldInstances_[i].color;entry.objectIdSeed=base.objectIdSeed+static_cast<float>(i);}
+        for (size_t i = 0; i < worldInstances_.size(); ++i) {
+            auto &entry = expandedInstances_[i];
+            entry.instanceSource = nullptr;
+            entry.allowInstancing = true;
+            entry.worldMatrix = worldInstances_[i].world;
+            entry.instanceColor = worldInstances_[i].color;
+            entry.objectIdSeed = base.objectIdSeed + static_cast<float>(i);
+        }
         return expandedInstances_;
     }
 
@@ -493,7 +531,10 @@ protected:
 
     bool LoadFromJson(const JSON &json) override {
         const bool batchEnabled=json.value("worldInstancesEnabled",false);
-        if(!batchEnabled||!worldInstancesEnabled_){worldInstances_.clear();expandedInstances_.clear();}
+        if (!batchEnabled || !worldInstancesEnabled_) {
+            worldInstances_.clear();
+            expandedInstances_.clear();
+        }
         worldInstancesEnabled_=batchEnabled;
         if (json.contains("targetObjectID")) {
             targetObjectID_ = FromJSON<UUID128>(json["targetObjectID"]);

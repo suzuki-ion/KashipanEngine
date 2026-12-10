@@ -110,7 +110,7 @@ protected:
     ///          ただしPlay中はUpdate()側で既に同じ処理を行っているため、ここでも呼ぶと同一フレームに
     ///          UpdateButtonState()が2回走ってしまう。isClicked_はUpdateButtonState()の呼び出しごとに
     ///          一度falseへリセットされる one-shot フラグのため、2回目の呼び出し（今回はこちら）で
-    ///          スクリプト側が読み取る前に握りつぶされ、クリック判定が漏れる原因になっていた。
+    ///          スクリプト側が読み取る前に握りつぶされ、クリック判定が漏れてしまう。
     ///          Play中はUpdate()に処理を委ね、ここでは何もしないことで二重呼び出しを避ける
     void ShowPersistentImGui() override {
         auto *sceneContext = GetOwnerSceneContext();

@@ -844,9 +844,8 @@ private:
         const float ascentPixels = FontManager::GetAscent(fontHandle, FontManager::kBakePixelHeight);
         const float descentPixels = FontManager::GetDescent(fontHandle, FontManager::kBakePixelHeight);
         const float lastBaselineOffset = static_cast<float>(lines.size() - 1) * lineHeightPixels;
-        // startYは1行目のベースライン。従来はベースライン自体を上端/中央/下端へ置いていたため、
-        // どの揃えでも文字のアセント分だけ上へずれていた。フォントメトリクス上のブロック上端・
-        // 中央・下端が原点へ一致するよう、アセント/ディセントを含めて求める。
+        // startYは1行目のベースライン。フォントメトリクス上のブロック上端・中央・下端が
+        // 原点へ一致するよう、アセント/ディセントを含めて求める。
         float startY = -ascentPixels;
         switch (verticalAlign_) {
             case VerticalAlign::Top:

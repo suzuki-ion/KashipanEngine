@@ -166,7 +166,14 @@ public:
     BatchCommand(J operations, UUID128 selected, std::shared_ptr<J> result) : operations_(std::move(operations)), selected_(selected), result_(std::move(result)) {}
     bool Execute(SceneEditorContext *context) override {
         if (built_) {
-            for (size_t i = 0; i < commands_.size(); ++i) { applied_[i] = commands_[i]->Execute(context); if (!applied_[i]) { applied_[i] = commands_[i]->HasAppliedChanges(); Undo(context); return false; } }
+            for (size_t i = 0; i < commands_.size(); ++i) {
+                applied_[i] = commands_[i]->Execute(context);
+                if (!applied_[i]) {
+                    applied_[i] = commands_[i]->HasAppliedChanges();
+                    Undo(context);
+                    return false;
+                }
+            }
             return true;
         }
         J aliases = J::object(); *result_ = J::array();
@@ -237,7 +244,10 @@ std::string ExtendedEditorApiCatalog() {
 std::string ExecuteExtendedEditorApi(SceneEditorContext *context, const UUID128 &selected, const Execute &execute,
     const std::string &tool, const std::string &arguments, EditorApiServices *services) {
     const auto args = J::parse(arguments); J result{{"ok", true}};
-    auto run = [&](std::unique_ptr<IEditorCommand> command) { Check(command && execute && execute(std::move(command)), "Editor command failed; inspect Undo history if restoration failed"); result["undoable"] = true; };
+    auto run = [&](std::unique_ptr<IEditorCommand> command) {
+        Check(command && execute && execute(std::move(command)), "Editor command failed; inspect Undo history if restoration failed");
+        result["undoable"] = true;
+    };
     auto stopped = [&] { Check(!context->IsPlaying(), "Stop Play before editing"); };
     auto host = [&]() { Check(services && services->editor, "This operation requires the live editor host"); return services->editor(tool, arguments); };
     if (tool == "scene_files" || tool == "play" || tool == "selection" || tool == "view" || tool == "editor_window" || tool == "runtime_status" || tool == "capture") return host();
@@ -269,7 +279,10 @@ std::string ExecuteExtendedEditorApi(SceneEditorContext *context, const UUID128 
         if (action == "undo") Check(commands->Undo(), "Nothing to undo or Undo failed");
         else if (action == "redo") Check(commands->Redo(), "Nothing to redo or Redo failed");
         else Check(action == "status", "Unknown history action");
-        result["can_undo"] = commands->CanUndo(); result["can_redo"] = commands->CanRedo(); result["undo_name"] = commands->GetUndoName(); result["redo_name"] = commands->GetRedoName();
+        result["can_undo"] = commands->CanUndo();
+        result["can_redo"] = commands->CanRedo();
+        result["undo_name"] = commands->GetUndoName();
+        result["redo_name"] = commands->GetRedoName();
     } else if (tool == "batch") {
         stopped(); const auto &operations = args.at("operations"); Check(operations.is_array() && !operations.empty() && operations.size() <= 64, "Invalid batch size");
         const std::set<std::string> allowed{"scene", "object", "create_object", "delete_object", "set_object", "add_component", "remove_component", "set_component_active", "set_property", "apply_sentence", "attach_script", "hierarchy", "duplicate", "component_json", "scene_components", "keyframes", "tilemap"};
@@ -372,7 +385,9 @@ std::string ExecuteExtendedEditorApi(SceneEditorContext *context, const UUID128 
             if (action == "resize") {
                 const int newWidth = args.at("width").get<int>(), newHeight = args.at("height").get<int>(); Check(newWidth >= 0 && newHeight >= 0 && newWidth <= 512 && newHeight <= 512, "Tilemap size exceeds 512x512");
                 std::vector<int> next(static_cast<size_t>(newWidth) * newHeight, -1);
-                for (int y = 0; y < (std::min)(height, newHeight); ++y) for (int x = 0; x < (std::min)(width, newWidth); ++x) next[static_cast<size_t>(y) * newWidth + x] = cells[static_cast<size_t>(y) * width + x];
+                for (int y = 0; y < (std::min)(height, newHeight); ++y)
+                    for (int x = 0; x < (std::min)(width, newWidth); ++x)
+                        next[static_cast<size_t>(y) * newWidth + x] = cells[static_cast<size_t>(y) * width + x];
                 width = newWidth; height = newHeight; cells = std::move(next);
             } else if (action == "clear") std::fill(cells.begin(), cells.end(), -1);
             else { Check(action == "set_cells", "Unknown tilemap action"); const auto &updates = args.at("cells"); Check(updates.is_array() && updates.size() <= 4096, "Too many cells");
@@ -397,7 +412,10 @@ std::string ExecuteExtendedEditorApi(SceneEditorContext *context, const UUID128 
                 if (paths.size() >= 4096) break;
             }
             std::sort(paths.begin(), paths.end()); const int offset = args.value("offset", 0), limit = args.value("limit", 100); Check(offset >= 0 && limit >= 1 && limit <= 200, "Invalid asset pagination");
-            result["paths"] = J::array(); for (size_t i = static_cast<size_t>(offset); i < paths.size() && i < static_cast<size_t>(offset) + limit; ++i) result["paths"].push_back(paths[i]); result["total"] = paths.size();
+            result["paths"] = J::array();
+            for (size_t i = static_cast<size_t>(offset); i < paths.size() && i < static_cast<size_t>(offset) + limit; ++i)
+                result["paths"].push_back(paths[i]);
+            result["total"] = paths.size();
         } else if (action == "reload") return host();
         else {
             const auto path = Utf8StringToPath(EditorApiProjectPath(Text(args, "path"))); const auto extension = PathToUtf8String(path.extension());
@@ -417,7 +435,10 @@ std::string ExecuteExtendedEditorApi(SceneEditorContext *context, const UUID128 
                 } else if (action == "move") {
                     const auto destination = Utf8StringToPath(EditorApiProjectPath(Text(args, "destination"))); Check(destination != path && destination.extension() == path.extension(), "Invalid destination");
                     Check(!std::filesystem::exists(destination) || args.value("overwrite", false), "Destination exists");
-                    auto group = std::make_unique<CompositeCommand>("AI move asset"); group->AddCommand(std::make_unique<FileCommand>(destination, ReadFile(path))); group->AddCommand(std::make_unique<FileCommand>(path, std::nullopt)); run(std::move(group));
+                    auto group = std::make_unique<CompositeCommand>("AI move asset");
+                    group->AddCommand(std::make_unique<FileCommand>(destination, ReadFile(path)));
+                    group->AddCommand(std::make_unique<FileCommand>(path, std::nullopt));
+                    run(std::move(group));
                 } else throw std::runtime_error("Unknown asset action");
                 result["reload_required"] = true;
             }

@@ -65,7 +65,7 @@ void SceneListEditor::ShowImGui() {
         for (const auto &entry : entries) {
             // 行のIDは整数(PushID(int))ではなく文字列(PushID(const char*))で積む。
             // TableHeadersRow側が列インデックスをPushID(int)で積んでおり、行インデックスと列インデックスが
-            // 一致した場合に同じラベル文字列(Switch列/Delete列など)のIDが衝突していたための対策。
+            // 一致すると同じラベル文字列(Switch列/Delete列など)のIDが衝突するため。
             ImGui::PushID(entry.name.c_str());
             ImGui::TableNextRow();
 

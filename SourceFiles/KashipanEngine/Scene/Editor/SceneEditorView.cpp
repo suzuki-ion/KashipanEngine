@@ -368,9 +368,8 @@ void SceneEditorView::UpdateCameraBuffer() {
         eye_ = target_ - forward * distance_;
     }
 
-    // ワールド行列を直接組み立てる（以前はTransformコンポーネント経由で計算していたが、
-    // カメラの実体はもうTransformを使わないため、Transform::GetWorldMatrixと同じ計算
-    // （回転→平行移動、スケールは常に単位行列扱い）をここで直接行う）
+    // エディターカメラはTransformを持たないため、Transform::GetWorldMatrixと同じ計算
+    // （回転→平行移動、スケールは常に単位行列扱い）でワールド行列を直接組み立てる
     Matrix4x4 translateMat;
     translateMat.MakeTranslate(eye_);
     const Matrix4x4 world = rotation * translateMat;
@@ -1587,11 +1586,8 @@ Vector3 SceneEditorView::ComputeCursorWorldPosition(const ImVec2 &screenPos, con
 
     // 「2D」表示モードはUpdateCamera2DBufferのコメントの通り、SpriteRendererの単位クアッドが乗る
     // Z=0平面を正面から見る専用の正射影カメラ（3Dのyaw_/pitch_/distance_/cameraEye_とは無関係）。
-    // 以前はここでY=0地面平面判定に続けて3D側のcameraEye_/distance_へフォールバックしていたが、
-    // 2DモードではrayDir.yがほぼ0（カメラがZ軸方向しか向かない）ため常にY=0判定をすり抜け、
-    // 無関係な（多くの場合原点付近の既定値のままの）3Dカメラ状態を使ってしまい、既存メッシュが
-    // 無い場所へドロップした際にプレハブが原点付近へ配置される不具合の原因になっていた。
-    // 2DモードではZ=0平面との交点をそのまま使う
+    // 2DモードではrayDir.yがほぼ0（カメラがZ軸方向しか向かない）ため、Y=0地面平面判定や
+    // 3D側のcameraEye_/distance_は使わず、Z=0平面との交点をそのまま使う
     if (displayMode_ == SceneRenderer::EditorDisplayMode::TwoDOnly) {
         if (std::abs(rayDir.z) > 1e-6f) {
             const float s = -rayStart.z / rayDir.z;
@@ -2333,8 +2329,7 @@ void SceneEditorView::HandleObjectPicking(SceneObjectHierarchy *hierarchy, const
     // 参照して判定するため、選択が無い（ShowGizmoがtargets.empty()で早期リターンし、Manipulate()が
     // 二度と呼ばれない）状態では、選択解除前にギズモが表示されていた古い画面位置がキャッシュされたまま
     // 残り続ける。その状態でマウスがたまたま古い位置に近いと、実際にはギズモが存在しないにもかかわらず
-    // IsOver()がtrueを返し続け、クリックによる再選択が握りつぶされてしまう
-    // （カメラを動かすと古いキャッシュ位置と実際のクリック位置がずれるため、症状が一時的に消えていた）。
+    // IsOver()がtrueを返し続け、クリックによる再選択が握りつぶされてしまう。
     // gizmoTargetObjects_（ShowGizmoが選択集合が変わった時点で更新する）が空の場合は、
     // ImGuizmoの戻り値を無条件に信用せず無視する
     if (!gizmoTargetObjects_.empty() && (ImGuizmo::IsUsing() || ImGuizmo::IsOver())) return;

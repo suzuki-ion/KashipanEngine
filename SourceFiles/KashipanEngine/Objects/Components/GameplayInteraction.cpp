@@ -550,7 +550,12 @@ bool AnimationStateSwitcher::Advance(double dt) {
 }
 void AnimationStateSwitcher::Update() { if (Gameplay::IsPlaying(GetOwnerSceneContext())) Advance(GetDeltaTime()); }
 JSON AnimationStateSwitcher::SaveToJson() const { return SaveSettings<AnimationStateSwitcher>(settings_); }
-bool AnimationStateSwitcher::LoadFromJson(const JSON &json) { if (!LoadSettings<AnimationStateSwitcher>(json, settings_)) return false; current_.clear(); hasLast_ = false; return true; }
+bool AnimationStateSwitcher::LoadFromJson(const JSON &json) {
+    if (!LoadSettings<AnimationStateSwitcher>(json, settings_)) return false;
+    current_.clear();
+    hasLast_ = false;
+    return true;
+}
 #if defined(USE_IMGUI)
 void AnimationStateSwitcher::ShowImGui() {
     ManagedHeader(settings_.shortTextManaged, settings_.sourceText);

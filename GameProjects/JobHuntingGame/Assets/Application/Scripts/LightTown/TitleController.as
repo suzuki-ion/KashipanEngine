@@ -15,7 +15,8 @@ class TitleController : ScriptComponentBehavior {
     void Start() {
         transition.Initialize(GetScene());
         SetCurrentLanguage(GetSettingString("language", "ja-JP"));
-        TownApplySettings(GetScene());backdrop.Initialize(GetScene());
+        TownApplySettings(GetScene());
+        backdrop.Initialize(GetScene());
         ui.Initialize(GetScene());
         const float menuX = 88;
         @title = ui.Text("LIGHT TOWN", menuX, 100, 58);
@@ -37,10 +38,23 @@ class TitleController : ScriptComponentBehavior {
         ui.buttonTexts[3].SetText(TownTr("終了", "Quit"));
     }
     void Update() {
-        if(transition.Update(GetDeltaTime()))return;if(transition.failed){leaving=false;transition.failed=false;}
+        if (transition.Update(GetDeltaTime())) return;
+        if (transition.failed) {
+            leaving = false;
+            transition.failed = false;
+        }
         backdrop.Update(GetDeltaTime());
         if (leaving) return;
-        if (settings.visible) { settings.Update();backdrop.ConfigureView(); if (settings.languageChanged) Refresh();if(!settings.visible&&settings.needsSceneRefresh){backdrop.world.Rebuild();settings.needsSceneRefresh=false;}return; }
+        if (settings.visible) {
+            settings.Update();
+            backdrop.ConfigureView();
+            if (settings.languageChanged) Refresh();
+            if (!settings.visible && settings.needsSceneRefresh) {
+                backdrop.world.Rebuild();
+                settings.needsSceneRefresh = false;
+            }
+            return;
+        }
         overwriteConfirm -= GetDeltaTime();
         int click = ui.Clicked();
         if (!canContinue) ui.buttonTexts[1].SetColor(Vector4(0.35f, 0.4f, 0.45f, 1));

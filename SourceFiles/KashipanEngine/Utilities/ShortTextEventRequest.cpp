@@ -416,7 +416,19 @@ std::string DescribeEventRequest(const EventRequest &r) {
         }
         switch (r.action.kind) {
         case EventActionKind::Tween: out << " キーフレームを再生: " << r.action.tweenText; break;
-        case EventActionKind::CallScript: out << " スクリプト関数 " << r.action.function << (r.action.passEvent ? "(GameEvent@)" : "(" + [&] { std::string s; for (const auto &a : r.action.functionArgs) s += (s.empty() ? "" : ", ") + a; return s; }() + ")") << " を呼ぶ"; break;
+        case EventActionKind::CallScript:
+            out << " スクリプト関数 " << r.action.function
+                << (r.action.passEvent ? "(GameEvent@)"
+                                       : "(" +
+                                             [&] {
+                                                 std::string s;
+                                                 for (const auto &a : r.action.functionArgs)
+                                                     s += (s.empty() ? "" : ", ") + a;
+                                                 return s;
+                                             }() +
+                                             ")")
+                << " を呼ぶ";
+            break;
         case EventActionKind::Emit: out << " イベント「" << r.action.event << "」を" << (r.action.targetMode == 0 ? "全体" : r.action.targetMode == 3 ? "送信元" : (r.action.targetMode == 2 ? "タグ " : "対象 ") + r.action.target) << "へ送る" << (r.action.args.empty() ? "" : "（" + values(r.action.args) + "）"); break;
         case EventActionKind::ComponentCommand: out << " " << r.action.command << (r.action.commandArgs.empty() ? "" : "（" + values(r.action.commandArgs) + "）"); break;
         }

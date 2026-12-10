@@ -363,7 +363,12 @@ void ShortTextBehaviorEditor::ShowLearning(EmptyObject *selected) {
             teachRecipe_.speed = kind == 1 ? 90.0f : 1.0f;
             teachRecipe_.direction = 1;
             teachRecipe_.rules.clear();
-            if (kind == 3) { ShortText::Rule rule; rule.event = ShortText::Event::KeyPressed; rule.actions.push_back({ShortText::Operation::SetVelocity, 1, 16}); teachRecipe_.rules.push_back(rule); }
+            if (kind == 3) {
+                ShortText::Rule rule;
+                rule.event = ShortText::Event::KeyPressed;
+                rule.actions.push_back({ShortText::Operation::SetVelocity, 1, 16});
+                teachRecipe_.rules.push_back(rule);
+            }
         }
         if (teachRecipe_.kind == ShortText::Kind::Rules) {
             ShowRules(teachRecipe_.rules);

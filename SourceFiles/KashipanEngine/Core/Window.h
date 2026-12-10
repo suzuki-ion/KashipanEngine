@@ -194,18 +194,22 @@ public:
     void SetWindowVisible(bool visible);
     bool IsStartupDeferred() const noexcept { return startupDeferred_; }
     void RestorePlacement(const WINDOWPLACEMENT &placement);
-	/// @brief 親ウィンドウを設定する
-	/// @param parentHwnd 親ウィンドウのHWND
-	void SetWindowParent(HWND parentHwnd, bool applyNative = true); // 物理(SetParent)反映可否を制御するフラグを追加（デフォルト true）
+    /// @brief 親ウィンドウを設定する
+    /// @param parentHwnd 親ウィンドウのHWND
+    /// @param applyNative trueならWin32のSetParentも呼び、OS上の親子関係にも反映する
+    void SetWindowParent(HWND parentHwnd, bool applyNative = true);
     /// @brief 親ウィンドウを設定する
     /// @param parentWindow 親ウィンドウのポインタ
-    void SetWindowParent(Window *parentWindow, bool applyNative = true); // 物理(SetParent)反映可否を制御するフラグを追加（デフォルト true）
+    /// @param applyNative trueならWin32のSetParentも呼び、OS上の親子関係にも反映する
+    void SetWindowParent(Window *parentWindow, bool applyNative = true);
     /// @brief 子ウィンドウを設定する
     /// @param childHwnd 子ウィンドウのHWND
-    void SetWindowChild(HWND childHwnd, bool applyNative = true); // 物理(SetParent)反映可否を制御するフラグを追加（デフォルト true）
+    /// @param applyNative trueならWin32のSetParentも呼び、OS上の親子関係にも反映する
+    void SetWindowChild(HWND childHwnd, bool applyNative = true);
     /// @brief 子ウィンドウを設定する
     /// @param childWindow 子ウィンドウのポインタ
-    void SetWindowChild(Window *childWindow, bool applyNative = true); // 物理(SetParent)反映可否を制御するフラグを追加（デフォルト true）
+    /// @param applyNative trueならWin32のSetParentも呼び、OS上の親子関係にも反映する
+    void SetWindowChild(Window *childWindow, bool applyNative = true);
     /// @brief 親ウィンドウを解除する
     void ClearWindowParent(bool applyNative = true); // 親解除
     /// @brief 子ウィンドウを解除する

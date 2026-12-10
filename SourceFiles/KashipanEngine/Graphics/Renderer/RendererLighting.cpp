@@ -194,12 +194,9 @@ void Renderer::BindCameraAndLights(ID3D12GraphicsCommandList *commandList,
     shaderBinder.SetCommandList(commandList);
 
     // エディター用描画先の場合はエディターカメラ（フリーカム）をgCamera3Dへ優先バインドする。
-    // ただしこれは3Dカメラの代替に過ぎないため、以前はここでelseに入り下のループを
-    // 丸ごとスキップしていた。すると同じ描画先に描くObject2D/Text2D等（gCamera2Dを使う）は
-    // シーン側のCameraRendererを一切バインドされず、ルート引数未初期化のままDrawされ、
-    // GPUベース検証で"Uninitialized root argument accessed"となりクラッシュしていた。
-    // gCamera3D分だけ上書きし、それ以外（gCamera2D等）は通常通りシーンのCameraRendererから
-    // バインドする
+    // 上書きするのはgCamera3Dだけで、同じ描画先に描くObject2D/Text2D等が使うgCamera2D等は
+    // 通常通りシーンのCameraRendererからバインドする（下のループを飛ばすとルート引数が
+    // 未初期化のままDrawされてしまう）
     auto *editorCameraBuffer = sceneRenderer->GetEditorCameraBuffer(target);
     if (editorCameraBuffer) {
         shaderBinder.Bind("Vertex:gCamera3D", editorCameraBuffer);

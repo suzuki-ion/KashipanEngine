@@ -258,11 +258,9 @@ private:
     }
 
     /// @brief アタッチされているCamera2D/Camera3Dの種類からバインド変数名を導出し直す
-    /// @details 以前はInitialize()時（コンポーネント付与時）の一度きりの判定だったため、
-    ///          複製後にCamera2D⇔Camera3Dを差し替えてもバインド名が古いまま残ってしまい、
-    ///          該当の定数バッファが実質どのシェーダー変数にもバインドされない（Bindが黙って
-    ///          失敗する）事故があった。これを防ぐため毎フレーム（UploadCameraConstant()から）
-    ///          呼び出し、常に現在アタッチされているコンポーネントへ追従させる
+    /// @details 複製後にCamera2D⇔Camera3Dを差し替えてもバインド名が古いまま残らないよう、
+    ///          Initialize()時の一度きりではなく毎フレーム（UploadCameraConstant()から）呼び出し、
+    ///          常に現在アタッチされているコンポーネントへ追従させる
     void RefreshBindVariableNames(ObjectContext *objectContext) {
         static const std::vector<std::string> kCamera2DNames = { "Vertex:gCamera2D", "Pixel:gCamera2D" };
         static const std::vector<std::string> kCamera3DNames = { "Vertex:gCamera3D", "Pixel:gCamera3D" };

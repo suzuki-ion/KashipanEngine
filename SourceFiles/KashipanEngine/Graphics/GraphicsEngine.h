@@ -36,7 +36,7 @@ public:
     ///          二度と参照されないまま溜まり続け、ディスクリプタヒープを再生・停止のたびに
     ///          消費し尽くしてクラッシュする（Play/Stopは通常のシーン切り替え
     ///          （SceneManager::CommitPendingSceneChange）を経由しないため、
-    ///          そちらで行っているキャッシュ破棄の対象から漏れていた）
+    ///          そちらのキャッシュ破棄が働かない）
     void ReleaseRendererResources(Passkey<Scene>);
 
     /// @brief 直近のRenderFrameで実際に発行されたドローコール数（パフォーマンス調査用）

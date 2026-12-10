@@ -238,7 +238,7 @@ private:
     /// @brief 複製先マテリアル（テクスチャ以外の全フィールド）を元マテリアルの最新値へ同期する
     /// @details 複製先マテリアル自体はApplyToRenderer初回適用時の一度きりの生成のため、
     ///          以後にマテリアルエディター等で元マテリアル（サンプラー・UV変換・色等）を編集しても
-    ///          複製先（実際にレンダラーが参照している方）へ反映されないままになっていた。
+    ///          複製先（実際にレンダラーが参照している方）へは反映されない。
     ///          そのためテクスチャ差し替え自体とは独立して毎フレーム同期する（TextureSource::SyncOverrideMaterialFieldsと同じ理由）
     void SyncOverrideMaterialFields() {
         if (overrideMaterialHandle_ == MaterialManager::kInvalidHandle) return;

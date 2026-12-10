@@ -161,7 +161,10 @@ bool ExecuteRenderingCommand(const std::string &command, const Value &args, Comm
             if (!IsTarget(target)) return Fail(error, "Target must own a Window or ScreenBuffer component");
             auto *camera = object->GetComponent<CameraRenderer>();
             if (!sprite && !mesh && !text && !camera) return Fail(error, "A renderer is required");
-            if (sprite) sprite->SetTargetObject(target); if (mesh) mesh->SetTargetObject(target); if (text) text->SetTargetObject(target); if (camera) camera->SetTargetObject(target);
+            if (sprite) sprite->SetTargetObject(target);
+            if (mesh) mesh->SetTargetObject(target);
+            if (text) text->SetTargetObject(target);
+            if (camera) camera->SetTargetObject(target);
             return true;
         }
         if (command == "render.order") {
@@ -217,7 +220,12 @@ bool ExecuteRenderingCommand(const std::string &command, const Value &args, Comm
             if (args.contains("anchor")) Array(args,"anchor",anchor); if (args.contains("pivot")) Array(args,"pivot",pivot); if (args.contains("offset")) Array(args,"offset",offset);
             const std::string edge = args.value("edge", std::string("center"));
             if (edge != "center" && edge != "left" && edge != "right" && edge != "top" && edge != "bottom" && edge != "top_right" && edge != "top_left" && edge != "bottom_left" && edge != "bottom_right") return Fail(error, "Unknown screen edge");
-            if (args.value("cover", false)) { auto scale = transform->GetScale(); scale.x = static_cast<float>(width); scale.y = static_cast<float>(height); transform->SetScale(scale); }
+            if (args.value("cover", false)) {
+                auto scale = transform->GetScale();
+                scale.x = static_cast<float>(width);
+                scale.y = static_cast<float>(height);
+                transform->SetScale(scale);
+            }
             auto position = transform->GetTranslate();
             position.x = center.x + offset[0]; position.y = center.y + offset[1];
             if (edge.find("left") != std::string::npos) position.x -= static_cast<float>(width * 0.5);
@@ -239,7 +247,14 @@ bool ExecuteRenderingCommand(const std::string &command, const Value &args, Comm
                 if (key == "color") material->color = color; else if (key == "rimColor") material->rimColor = color; else material->specularColor = color;
             } else if (key == "shininess" || key == "rimPower" || key == "rimIntensity" || key == "uvRotation") {
                 const float v = static_cast<float>(Number(args,"value",0));
-                if (key == "shininess") material->shininess = v; else if (key == "rimPower") material->rimPower = v; else if (key == "rimIntensity") material->rimIntensity = v; else material->uvRotation = v;
+                if (key == "shininess")
+                    material->shininess = v;
+                else if (key == "rimPower")
+                    material->rimPower = v;
+                else if (key == "rimIntensity")
+                    material->rimIntensity = v;
+                else
+                    material->uvRotation = v;
             } else if (key == "enableLighting" || key == "enableShadowMapProjection") {
                 if (!value.is_boolean()) return Fail(error,"Lighting flag must be boolean");
                 if (key == "enableLighting") material->enableLighting = value.get<bool>(); else material->enableShadowMapProjection = value.get<bool>();

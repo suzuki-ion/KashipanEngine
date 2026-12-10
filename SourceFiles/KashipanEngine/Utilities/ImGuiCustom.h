@@ -855,7 +855,29 @@ inline void ShowValue(const char *label, const std::any &value, const UiOptions 
 
     const auto &type = value.type();
 
-    if (type == typeid(int)) { ShowValue(label, std::any_cast<int>(value), opts); } else if (type == typeid(float)) { ShowValue(label, std::any_cast<float>(value), opts); } else if (type == typeid(double)) { ShowValue(label, std::any_cast<double>(value), opts); } else if (type == typeid(bool)) { ShowValue(label, std::any_cast<bool>(value), opts); } else if (type == typeid(std::string)) { ShowValue(label, std::any_cast<std::string>(value), opts); } else if (type == typeid(Vector2)) { ShowValue(label, std::any_cast<Vector2>(value), opts); } else if (type == typeid(Vector3)) { ShowValue(label, std::any_cast<Vector3>(value), opts); } else if (type == typeid(Vector4)) { ShowValue(label, std::any_cast<Vector4>(value), opts); } else if (type == typeid(Quaternion)) { ShowValue(label, std::any_cast<Quaternion>(value), opts); } else if (type == typeid(Matrix3x3)) { ShowValue(label, std::any_cast<Matrix3x3>(value), opts); } else if (type == typeid(Matrix4x4)) { ShowValue(label, std::any_cast<Matrix4x4>(value), opts); } else {
+    if (type == typeid(int)) {
+        ShowValue(label, std::any_cast<int>(value), opts);
+    } else if (type == typeid(float)) {
+        ShowValue(label, std::any_cast<float>(value), opts);
+    } else if (type == typeid(double)) {
+        ShowValue(label, std::any_cast<double>(value), opts);
+    } else if (type == typeid(bool)) {
+        ShowValue(label, std::any_cast<bool>(value), opts);
+    } else if (type == typeid(std::string)) {
+        ShowValue(label, std::any_cast<std::string>(value), opts);
+    } else if (type == typeid(Vector2)) {
+        ShowValue(label, std::any_cast<Vector2>(value), opts);
+    } else if (type == typeid(Vector3)) {
+        ShowValue(label, std::any_cast<Vector3>(value), opts);
+    } else if (type == typeid(Vector4)) {
+        ShowValue(label, std::any_cast<Vector4>(value), opts);
+    } else if (type == typeid(Quaternion)) {
+        ShowValue(label, std::any_cast<Quaternion>(value), opts);
+    } else if (type == typeid(Matrix3x3)) {
+        ShowValue(label, std::any_cast<Matrix3x3>(value), opts);
+    } else if (type == typeid(Matrix4x4)) {
+        ShowValue(label, std::any_cast<Matrix4x4>(value), opts);
+    } else {
         ImGui::LabelText(label, "[Unsupported Any Type: %s]", type.name());
     }
 }

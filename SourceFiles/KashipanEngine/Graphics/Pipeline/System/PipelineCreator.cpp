@@ -32,12 +32,27 @@ DXGI_FORMAT InferFormatFromMaskAndType(BYTE mask, D3D_REGISTER_COMPONENT_TYPE co
     if (compCount <= 0) compCount = 1;
     switch (compType) {
         case D3D_REGISTER_COMPONENT_UINT32:
-        switch (compCount) { case 1: return DXGI_FORMAT_R32_UINT; case 2: return DXGI_FORMAT_R32G32_UINT; case 3: return DXGI_FORMAT_R32G32B32_UINT; default: return DXGI_FORMAT_R32G32B32A32_UINT; }
+            switch (compCount) {
+                case 1: return DXGI_FORMAT_R32_UINT;
+                case 2: return DXGI_FORMAT_R32G32_UINT;
+                case 3: return DXGI_FORMAT_R32G32B32_UINT;
+                default: return DXGI_FORMAT_R32G32B32A32_UINT;
+            }
         case D3D_REGISTER_COMPONENT_SINT32:
-        switch (compCount) { case 1: return DXGI_FORMAT_R32_SINT; case 2: return DXGI_FORMAT_R32G32_SINT; case 3: return DXGI_FORMAT_R32G32B32_SINT; default: return DXGI_FORMAT_R32G32B32A32_SINT; }
+            switch (compCount) {
+                case 1: return DXGI_FORMAT_R32_SINT;
+                case 2: return DXGI_FORMAT_R32G32_SINT;
+                case 3: return DXGI_FORMAT_R32G32B32_SINT;
+                default: return DXGI_FORMAT_R32G32B32A32_SINT;
+            }
         case D3D_REGISTER_COMPONENT_FLOAT32:
         default:
-        switch (compCount) { case 1: return DXGI_FORMAT_R32_FLOAT; case 2: return DXGI_FORMAT_R32G32_FLOAT; case 3: return DXGI_FORMAT_R32G32B32_FLOAT; default: return DXGI_FORMAT_R32G32B32A32_FLOAT; }
+            switch (compCount) {
+                case 1: return DXGI_FORMAT_R32_FLOAT;
+                case 2: return DXGI_FORMAT_R32G32_FLOAT;
+                case 3: return DXGI_FORMAT_R32G32B32_FLOAT;
+                default: return DXGI_FORMAT_R32G32B32A32_FLOAT;
+            }
     }
 }
 std::string HrToHex(HRESULT hr) {

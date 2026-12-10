@@ -52,17 +52,37 @@ std::string SceneEditor::ExecuteAIEditorTool(const std::string &tool, const std:
             result["ids"] = selection();
         } else if (tool == "runtime_status" || tool == "play") {
             if (tool == "play") {
-                if (action == "start") { Check(!context_->IsPlaying(), "Already playing"); objectHierarchy_->ClearSelection(); commands_->BeginPlaySession(); context_->PlayStart(); }
-                else if (action == "stop") { Check(context_->IsPlaying(), "Not playing"); aiStepFrames_ = 0; EditorTestInput::Clear(); context_->PlayStop(); commands_->EndPlaySession(); objectHierarchy_->ClearSelection(); }
-                else if (action == "pause") { Check(context_->IsPlaying(), "Not playing"); context_->PlayPause(); }
-                else if (action == "resume") { Check(context_->IsPlaying(), "Not playing"); aiStepFrames_ = 0; context_->PlayResume(); }
-                else if (action == "step" || action == "run_frames") {
+                if (action == "start") {
+                    Check(!context_->IsPlaying(), "Already playing");
+                    objectHierarchy_->ClearSelection();
+                    commands_->BeginPlaySession();
+                    context_->PlayStart();
+                } else if (action == "stop") {
+                    Check(context_->IsPlaying(), "Not playing");
+                    aiStepFrames_ = 0;
+                    EditorTestInput::Clear();
+                    context_->PlayStop();
+                    commands_->EndPlaySession();
+                    objectHierarchy_->ClearSelection();
+                } else if (action == "pause") {
+                    Check(context_->IsPlaying(), "Not playing");
+                    context_->PlayPause();
+                } else if (action == "resume") {
+                    Check(context_->IsPlaying(), "Not playing");
+                    aiStepFrames_ = 0;
+                    context_->PlayResume();
+                } else if (action == "step" || action == "run_frames") {
                     Check(context_->IsPlaying() && context_->IsPaused(), "Pause Play before stepping");
                     const int frames = action == "step" ? 1 : args.at("frames").get<int>(); Check(frames >= 1 && frames <= 600, "Invalid frame count");
                     aiStepFrames_ = static_cast<unsigned>(frames); context_->RequestStepFrame(); result["queued"] = true;
-                } else Check(action == "status", "Unknown Play action");
+                } else
+                    Check(action == "status", "Unknown Play action");
             }
-            result["playing"] = context_->IsPlaying(); result["paused"] = context_->IsPaused(); result["editor_frame"] = aiFrame_; result["pending_steps"] = aiStepFrames_; result["selection"] = selection();
+            result["playing"] = context_->IsPlaying();
+            result["paused"] = context_->IsPaused();
+            result["editor_frame"] = aiFrame_;
+            result["pending_steps"] = aiStepFrames_;
+            result["selection"] = selection();
         } else if (tool == "view") {
             Check(sceneView_ != nullptr, "Scene view unavailable");
             if (action == "set") Check(sceneView_->SetApiCamera(args.at("settings")), "Invalid camera settings");
@@ -99,11 +119,20 @@ std::string SceneEditor::ExecuteAIEditorTool(const std::string &tool, const std:
                 Check(!context_->IsPlaying(), "Stop Play before replacing a scene");
                 Check(!HasUnsavedSceneChanges() || args.value("discard_unsaved", false), "Scene has unsaved edits; save first or explicitly allow discard_unsaved");
                 aiStepFrames_ = 0; EditorTestInput::Clear();
-                if (action == "switch") { Check(manager && manager->ChangeScene(args.at("name").get<std::string>()), "Cannot switch to unregistered scene"); result["queued"] = true; result["will_rebind"] = true; result["target_scene"] = args.at("name"); }
-                else {
+                if (action == "switch") {
+                    Check(manager && manager->ChangeScene(args.at("name").get<std::string>()), "Cannot switch to unregistered scene");
+                    result["queued"] = true;
+                    result["will_rebind"] = true;
+                    result["target_scene"] = args.at("name");
+                } else {
                     J next;
-                    if (action == "new") { const auto name = args.at("name").get<std::string>(); Check(!name.empty() && name.size() <= 256, "Invalid scene name"); next = {{"sceneName", name}, {"sceneID", UUID128(true).ToString()}, {"sceneObjects", J::array()}, {"sceneComponents", J::array()}}; }
-                    else { Check(action == "load", "Unknown scene action"); const auto path = EditorApiProjectPath(args.at("path").get<std::string>()); next = LoadSceneFromPath(path); Check(next.is_object() && next.contains("sceneName"), "Scene load failed"); }
+                    if (action == "new") { const auto name = args.at("name").get<std::string>(); Check(!name.empty() && name.size() <= 256, "Invalid scene name"); next = {{"sceneName", name}, {"sceneID", UUID128(true).ToString()}, {"sceneObjects", J::array()}, {"sceneComponents", J::array()}};
+                    } else {
+                        Check(action == "load", "Unknown scene action");
+                        const auto path = EditorApiProjectPath(args.at("path").get<std::string>());
+                        next = LoadSceneFromPath(path);
+                        Check(next.is_object() && next.contains("sceneName"), "Scene load failed");
+                    }
                     Check(next.value("sceneObjects", J::array()).size() <= 8192 && next.value("sceneComponents", J::array()).size() <= 256, "Scene exceeds API limits");
                     const auto previous = context_->SaveSceneToJSON();
                     if (!context_->LoadSceneFromJSON(next)) {

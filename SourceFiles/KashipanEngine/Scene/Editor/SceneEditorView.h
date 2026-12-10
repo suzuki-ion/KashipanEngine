@@ -375,7 +375,7 @@ private:
     bool flyMode_ = false;
     /// @brief フライモードの移動速度（単位/秒。マウスホイールで調整可能。シーンごとに保存される）
     float flySpeed_ = 5.0f;
-    /// @brief 縦画角（ラジアン。以前はCamera3Dコンポーネントが持っていた値）
+    /// @brief 縦画角（ラジアン）
     float fovY_ = 0.45f;
     float nearClip_ = 0.1f;
     float farClip_ = 1000.0f;

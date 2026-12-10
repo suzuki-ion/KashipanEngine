@@ -19,7 +19,7 @@ class Goal : ScriptComponentBehavior {
         if (hit.otherObject is null) return;
         if (hit.otherCollider is null) return;
         if (hit.otherCollider.GetTag() != playerColliderTag) {
-            // Box形態ではGroundBoxタグになるため、Playerスクリプトでも判定する。
+            // タグがPlayerSphere以外でも、Playerスクリプトを持つオブジェクトならプレイヤーとして扱う。
             ScriptComponent@ playerScript;
             if (!hit.otherObject.GetComponent(@playerScript)) return;
             string scriptPath = playerScript.GetScriptPath();

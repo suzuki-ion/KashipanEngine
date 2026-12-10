@@ -19,9 +19,8 @@ class Enemy : ScriptComponentBehavior {
     float edgeSensorMissTolerance = 0.05f;
 
     // 他オブジェクトのスクリプトから ScriptComponent.SetVariable(...) で撃破を要求するためのシグナル
-    // （プレイヤーがBox形態で踏んだ時、Cone形態で刺さった時など、自分自身の衝突判定を経由しない
-    // 撃破手段のために用意している。trueにするとUpdate()冒頭で消費され、通常の踏まれ判定と同じ
-    // 撃破処理が実行される）
+    // （ステージ側の処理など、自分自身の衝突判定を経由しない撃破のために用意している。
+    // trueにするとUpdate()冒頭で消費され、通常の踏まれ判定と同じ撃破処理が実行される）
     [SerializeField]
     bool requestDefeat = false;
 

@@ -27,12 +27,26 @@ inline bool ValidValue(const Value &v, int depth = 0) {
 inline Value ArithmeticValue(const std::string &op,const Value &a,const Value &b,int depth=0) {
     if(depth>8)throw std::runtime_error("arithmetic depth");
     if(a.is_array()||b.is_array()) {
-        size_t count=a.is_array()?a.size():b.size();if(count > kMaxValueArrayElements||(a.is_array()&&b.is_array()&&a.size()!=b.size()))throw std::runtime_error("vector dimensions differ");
+        size_t count = a.is_array() ? a.size() : b.size();
+        if (count > kMaxValueArrayElements || (a.is_array() && b.is_array() && a.size() != b.size()))
+            throw std::runtime_error("vector dimensions differ");
         Value result=Value::array();for(size_t i=0;i<count;++i)result.push_back(ArithmeticValue(op,a.is_array()?a[i]:a,b.is_array()?b[i]:b,depth+1));return result;
     }
-    if(!a.is_number()||!b.is_number())throw std::runtime_error("numeric operand required");double x=a.get<double>(),y=b.get<double>(),v=0;
-    if(op=="add")v=x+y;else if(op=="sub")v=x-y;else if(op=="mul")v=x*y;else if(op=="div"){if(y==0)throw std::runtime_error("division by zero");v=x/y;}else throw std::runtime_error("arithmetic operator");
-    if(!std::isfinite(v)||std::abs(v) > kMaxVariableMagnitude)throw std::runtime_error("numeric result out of range");return v;
+    if (!a.is_number() || !b.is_number()) throw std::runtime_error("numeric operand required");
+    double x = a.get<double>(), y = b.get<double>(), v = 0;
+    if (op == "add")
+        v = x + y;
+    else if (op == "sub")
+        v = x - y;
+    else if (op == "mul")
+        v = x * y;
+    else if (op == "div") {
+        if (y == 0) throw std::runtime_error("division by zero");
+        v = x / y;
+    } else
+        throw std::runtime_error("arithmetic operator");
+    if (!std::isfinite(v) || std::abs(v) > kMaxVariableMagnitude) throw std::runtime_error("numeric result out of range");
+    return v;
 }
 // コードは評価せず、明示的な演算子を持つ上限付きの式ツリーを使用する。
 inline Value Evaluate(const Value &expr, const Value &environment, int depth = 0) {
@@ -80,8 +94,22 @@ inline Value Evaluate(const Value &expr, const Value &environment, int depth = 0
         }
         return Value();
     }
-    if (op == "contains") {auto collection=at(0),value=at(1);if(collection.is_array())return std::find(collection.begin(),collection.end(),value)!=collection.end();if(collection.is_string()&&value.is_string())return collection.get<std::string>().find(value.get<std::string>())!=std::string::npos;throw std::runtime_error("contains needs array or string");}
-    if (op == "concat") { std::string text; for (const auto &arg : args) { auto value = Evaluate(arg, environment, depth + 1); text += value.is_string() ? value.get<std::string>() : value.dump(); } if (text.size() > kMaxValueStringBytes) throw std::runtime_error("text too long"); return text; }
+    if (op == "contains") {
+        auto collection = at(0), value = at(1);
+        if (collection.is_array()) return std::find(collection.begin(), collection.end(), value) != collection.end();
+        if (collection.is_string() && value.is_string())
+            return collection.get<std::string>().find(value.get<std::string>()) != std::string::npos;
+        throw std::runtime_error("contains needs array or string");
+    }
+    if (op == "concat") {
+        std::string text;
+        for (const auto &arg : args) {
+            auto value = Evaluate(arg, environment, depth + 1);
+            text += value.is_string() ? value.get<std::string>() : value.dump();
+        }
+        if (text.size() > kMaxValueStringBytes) throw std::runtime_error("text too long");
+        return text;
+    }
     if(op=="add"||op=="sub"||op=="mul"||op=="div")return ArithmeticValue(op,at(0),at(1));
     auto number = [&](size_t i) { const auto value = at(i); if (!value.is_number()) throw std::runtime_error("numeric operand required"); return value.get<double>(); };
     double value = 0;
@@ -92,11 +120,25 @@ inline Value Evaluate(const Value &expr, const Value &environment, int depth = 0
     else if (op == "le") return number(0) <= number(1);
     else if (op == "gt") return number(0) > number(1);
     else if (op == "ge") return number(0) >= number(1);
-    else if (op == "between") { const double v = number(0); return v >= number(1) && v <= number(2); }
-    else if (op == "random") { static thread_local std::mt19937 generator(0x4b5345); const double lo = number(0), hi = number(1); if (lo > hi) throw std::runtime_error("random bounds"); value = std::uniform_real_distribution<double>(lo, hi)(generator); }
-    else if (op == "vector" || op == "color") { Value v = Value::array(); for (const auto &arg : args) v.push_back(Evaluate(arg, environment, depth + 1)); return v; }
-    else if (op == "component") {double index=number(1);auto collection=at(0);if(index<0||index!=std::floor(index)||index>1024||!collection.is_array()||index>=collection.size())throw std::runtime_error("component index");return collection.at(static_cast<size_t>(index));}
-    else throw std::runtime_error("unknown expression operator");
+    else if (op == "between") { const double v = number(0); return v >= number(1) && v <= number(2);
+    } else if (op == "random") {
+        static thread_local std::mt19937 generator(0x4b5345);
+        const double lo = number(0), hi = number(1);
+        if (lo > hi) throw std::runtime_error("random bounds");
+        value = std::uniform_real_distribution<double>(lo, hi)(generator);
+    } else if (op == "vector" || op == "color") {
+        Value v = Value::array();
+        for (const auto &arg : args)
+            v.push_back(Evaluate(arg, environment, depth + 1));
+        return v;
+    } else if (op == "component") {
+        double index = number(1);
+        auto collection = at(0);
+        if (index < 0 || index != std::floor(index) || index > 1024 || !collection.is_array() || index >= collection.size())
+            throw std::runtime_error("component index");
+        return collection.at(static_cast<size_t>(index));
+    } else
+        throw std::runtime_error("unknown expression operator");
     if (!std::isfinite(value) || std::abs(value) > kMaxVariableMagnitude) throw std::runtime_error("numeric result out of range");
     return value;
 }

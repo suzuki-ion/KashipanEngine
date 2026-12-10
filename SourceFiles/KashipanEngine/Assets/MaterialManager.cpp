@@ -133,8 +133,7 @@ bool LoadMaterialFromJSON(const std::string& filePath, MaterialManager::Material
 
 MaterialHandle RegisterEntry(MaterialEntry&& entry) {
     // ハンドルは使い回さず単調増加で採番する。
-    // 以前は sMaterials.size() + 1 で採番していたため、マテリアルを削除した後に新規登録すると
-    // 生き残っている既存ハンドルと衝突して kInvalidHandle が返り、以後の新規追加が全て失敗していた。
+    // 要素数から採番すると、削除後の新規登録が生きている既存ハンドルと衝突するため。
     while (sNextHandle == MaterialManager::kInvalidHandle || sMaterials.contains(sNextHandle)) {
         ++sNextHandle;
     }

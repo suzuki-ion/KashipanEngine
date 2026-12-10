@@ -439,7 +439,15 @@ bool Session::Start(Provider provider, Mode mode, const std::string &model,
         }
     } catch (...) { return false; }
     Join(); cancel_ = false;
-    { std::lock_guard lock(mutex_); state_.busy = true; state_.success = false; state_.output.clear(); state_.sentence.clear(); state_.diagnostics.clear(); state_.status = "契約アカウントを再確認中…"; }
+    {
+        std::lock_guard lock(mutex_);
+        state_.busy = true;
+        state_.success = false;
+        state_.output.clear();
+        state_.sentence.clear();
+        state_.diagnostics.clear();
+        state_.status = "契約アカウントを再確認中…";
+    }
     worker_ = std::thread([this, provider, mode, account, args, windows, project, prompt, tools] {
         bool terminal = false;
         int exitCode = 1;

@@ -1647,13 +1647,11 @@ void Collider::Update2D() {
     // （上のStay継続ループと違い、判定失敗＝接触終了として自分でExitを発火する）
     // 総当たりだとコライダー数の二乗で悪化するため、AABBグリッドで近傍の組だけに絞り込む。
     {
-        // NOTE: ここで組んだ候補ペアは、後続のtestStaticPair内のDispatch2D経由でユーザースクリプトの
+        // ここで組んだ候補ペアは、後続のtestStaticPair内のDispatch2D経由でユーザースクリプトの
         // OnCollisionEnter/Stay/Exitが呼ばれ、そこでColliderの追加・削除（colliders2D_の再配置・
         // 再確保）が起こり得る。そのため候補・既存ペアは常にcolliders2D_内の生インデックスではなく
         // ColliderIDで保持し、実際に使う直前にFind2D(id)で毎回引き直す（IDならcolliders2D_が
-        // 途中で変化してもぶら下がらない）。過去はここが生インデックス直参照になっており、
-        // ループ中の追加/削除でインデックスがずれてcolliders2D_の範囲外・別要素を指してしまい、
-        // ComputeStaticStaticHitInfo2D内のb2Body_GetTransform等が不正なb2ShapeIdを踏んでクラッシュしていた
+        // 途中で変化してもぶら下がらない）。
         // BuildGrid2D/BuildGridCandidatePairs2DはColliderIDをstd::size_tの不透明なペイロードとして
         // 扱うだけなので、colliders2D_内の位置ではなくColliderIDそのものを渡す
         std::vector<std::size_t> staticIds;

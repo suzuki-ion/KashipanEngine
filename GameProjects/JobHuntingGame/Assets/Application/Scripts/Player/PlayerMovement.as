@@ -259,14 +259,25 @@ class PlayerMovement {
             stick.z = 0.0f;
         }
         Vector3 motion=(velocity+surfaceVelocity+slideVelocity+stick)*Min(dt,.1f);
-        int steps=int(Ceil(motion.Length()/.10f));if(steps<1)steps=1;if(steps>256)steps=256;
+        int steps = int(Ceil(motion.Length() / .10f));
+        if (steps < 1) steps = 1;
+        if (steps > 256) steps = 256;
         Vector3 increment=motion/float(steps);
         for(int step=0;step<steps;++step){
-            Vector3 before=tf.GetTranslate();tf.SetTranslate(before+increment);
+            Vector3 before = tf.GetTranslate();
+            tf.SetTranslate(before + increment);
             if(!ResolveMovementOverlap()){
                 tf.SetTranslate(before);
-                if(Abs(increment.x)>.00001f){increment.x=0;velocity.x=0;slideVelocity.x=0;surfaceVelocity.x=0;if(IsDashing())dashTimer=0;}
-                else{increment.y=0;velocity.y=0;}
+                if (Abs(increment.x) > .00001f) {
+                    increment.x = 0;
+                    velocity.x = 0;
+                    slideVelocity.x = 0;
+                    surfaceVelocity.x = 0;
+                    if (IsDashing()) dashTimer = 0;
+                } else {
+                    increment.y = 0;
+                    velocity.y = 0;
+                }
             }
         }
     }
@@ -280,7 +291,15 @@ class PlayerMovement {
 
     // 死亡・リスポーン時に移動関連の速度を全てリセットする
     void ResetVelocities() {
-        rawGroundDelta=Vector3();hasGroundContact=false;isOnSteepSlopeContact=false;groundHitNormal=Vector3(0,1,0);airborneTime=1000;state=PlayerGroundState::Airborne;wasGrounded=false;isJumping=false;wasJumping=false;
+        rawGroundDelta = Vector3();
+        hasGroundContact = false;
+        isOnSteepSlopeContact = false;
+        groundHitNormal = Vector3(0, 1, 0);
+        airborneTime = 1000;
+        state = PlayerGroundState::Airborne;
+        wasGrounded = false;
+        isJumping = false;
+        wasJumping = false;
         velocity = Vector3(0.0f, 0.0f, 0.0f);
         slideVelocity = Vector3(0.0f, 0.0f, 0.0f);
         surfaceVelocity = Vector3(0.0f, 0.0f, 0.0f);
@@ -304,40 +323,85 @@ class PlayerMovement {
     }
 
     bool QueryPlayerBox(CollisionShape3D &out shape){
-        BoxCollider@ box;Transform@ tf=GetTransform();if(tf is null||!GetComponent(@box)||!box.IsActive())return false;
-        Vector3 size=box.GetSize(),scale=tf.GetScale();shape.type=CollisionShapeType3D::Box;shape.center=tf.GetWorldPosition()+box.GetCenter();shape.halfExtents=Vector3(Abs(size.x*scale.x),Abs(size.y*scale.y),Abs(size.z*scale.z))*.5f;return true;
+        BoxCollider@ box;
+        Transform@ tf = GetTransform();
+        if (tf is null || !GetComponent(@box) || !box.IsActive()) return false;
+        Vector3 size = box.GetSize(), scale = tf.GetScale();
+        shape.type = CollisionShapeType3D::Box;
+        shape.center = tf.GetWorldPosition() + box.GetCenter();
+        shape.halfExtents = Vector3(Abs(size.x * scale.x), Abs(size.y * scale.y), Abs(size.z * scale.z)) * .5f;
+        return true;
     }
     void ProbeGround(){
-        if(hasGroundContact||velocity.y>0||isJumping)return;CollisionShape3D shape;if(!QueryPlayerBox(shape))return;shape.center.y-=.035f;shape.halfExtents.x*=.97f;
+        if (hasGroundContact || velocity.y > 0 || isJumping) return;
+        CollisionShape3D shape;
+        if (!QueryPlayerBox(shape)) return;
+        shape.center.y -= .035f;
+        shape.halfExtents.x *= .97f;
         array<CollisionHit@>@ hits=QueryCollision3D(shape,false,GetOwnerObject());
-        for(uint i=0;i<hits.length();++i){CollisionHit@ h=hits[i];if(h.otherCollider is null||h.otherCollider.GetTag()!=groundColliderTag||h.normal.y<=owner.groundedThreshold)continue;
-            hasGroundContact=true;groundHitNormal=h.normal;isOnSteepSlopeContact=h.normal.y<owner.slideThreshold;rawGroundDelta=Vector3();Transform@ surface;PreTransform@ previous;
-            if(h.otherObject !is null&&h.otherObject.GetComponent(@surface)&&h.otherObject.GetComponent(@previous))rawGroundDelta=surface.GetWorldPosition()-previous.GetPreviousWorldPosition();break;}
+        for (uint i = 0; i < hits.length(); ++i) {
+            CollisionHit@ h = hits[i];
+            if (h.otherCollider is null || h.otherCollider.GetTag() != groundColliderTag || h.normal.y <= owner.groundedThreshold) continue;
+            hasGroundContact = true;
+            groundHitNormal = h.normal;
+            isOnSteepSlopeContact = h.normal.y < owner.slideThreshold;
+            rawGroundDelta = Vector3();
+            Transform@ surface;
+            PreTransform@ previous;
+            if (h.otherObject !is null && h.otherObject.GetComponent(@surface) && h.otherObject.GetComponent(@previous))
+                rawGroundDelta = surface.GetWorldPosition() - previous.GetPreviousWorldPosition();
+            break;
+        }
     }
     bool TryQueryStep(CollisionShape3D shape){
-        if(!(hasGroundContact||IsGrounded())||velocity.y>0||isJumping)return false;Vector3 center=shape.center;shape.center.y+=.078f;if(GroundOverlap(shape))return false;
+        if (!(hasGroundContact || IsGrounded()) || velocity.y > 0 || isJumping) return false;
+        Vector3 center = shape.center;
+        shape.center.y += .078f;
+        if (GroundOverlap(shape)) return false;
         float low=0,high=.078f;for(uint i=0;i<5;++i){float middle=(low+high)*.5f;shape.center.y=center.y+middle;if(GroundOverlap(shape))low=middle;else high=middle;}
-        GetTransform().SetTranslate(GetTransform().GetTranslate()+Vector3(0,high+.002f,0));return true;
+        GetTransform().SetTranslate(GetTransform().GetTranslate() + Vector3(0, high + .002f, 0));
+        return true;
     }
     bool ResolveMovementOverlap(){
-        for(int pass=0;pass<5;++pass){CollisionShape3D shape;if(!QueryPlayerBox(shape))return true;array<CollisionHit@>@ hits=QueryCollision3D(shape,false,GetOwnerObject());int best=-1;float deepest=.0002f;
-            for(uint i=0;i<hits.length();++i)if(hits[i].otherCollider !is null&&hits[i].otherCollider.GetTag()==groundColliderTag&&hits[i].penetration>deepest){best=int(i);deepest=hits[i].penetration;}
-            if(best<0)return true;CollisionHit@ hit=hits[uint(best)];Vector3 n=hit.normal;n.z=0;if(n.LengthSquared()<.01f)return false;
+        for (int pass = 0; pass < 5; ++pass) {
+            CollisionShape3D shape;
+            if (!QueryPlayerBox(shape)) return true;
+            array<CollisionHit@>@ hits = QueryCollision3D(shape, false, GetOwnerObject());
+            int best = -1;
+            float deepest = .0002f;
+            for (uint i = 0; i < hits.length(); ++i)
+                if (hits[i].otherCollider !is null && hits[i].otherCollider.GetTag() == groundColliderTag &&
+                    hits[i].penetration > deepest) {
+                    best = int(i);
+                    deepest = hits[i].penetration;
+                }
+            if (best < 0) return true;
+            CollisionHit@ hit = hits[uint(best)];
+            Vector3 n = hit.normal;
+            n.z = 0;
+            if (n.LengthSquared() < .01f) return false;
             if(Abs(n.x)>.5f&&Abs(n.y)<.2f&&TryQueryStep(shape))continue;
             Vector3 correction=n*(hit.penetration+.0005f);
             if(n.y>owner.groundedThreshold){
                 correction=Vector3(0,(hit.penetration+.0005f)/n.y,0);
                 // ProbeGroundより先にここで接地した場合も、乗っている床の移動量を測って動く床に追従させる
                 if(!hasGroundContact)rawGroundDelta=MeasureSurfaceDelta(hit.otherObject);
-                hasGroundContact=true;groundHitNormal=n;isOnSteepSlopeContact=n.y<owner.slideThreshold;
+                hasGroundContact = true;
+                groundHitNormal = n;
+                isOnSteepSlopeContact = n.y < owner.slideThreshold;
             }
-            GetTransform().SetTranslate(GetTransform().GetTranslate()+correction);velocity=CancelIntoSurface(velocity,n);slideVelocity=CancelIntoSurface(slideVelocity,n);
+            GetTransform().SetTranslate(GetTransform().GetTranslate() + correction);
+            velocity = CancelIntoSurface(velocity, n);
+            slideVelocity = CancelIntoSurface(slideVelocity, n);
         }
-        CollisionShape3D remaining;if(!QueryPlayerBox(remaining))return true;return !GroundOverlap(remaining);
+        CollisionShape3D remaining;
+        if (!QueryPlayerBox(remaining)) return true;
+        return !GroundOverlap(remaining);
     }
     // 床オブジェクトの前フレームからのワールド移動量（親子関係で動く床も含む）
     Vector3 MeasureSurfaceDelta(Object@ surfaceObject){
-        Transform@ surface;PreTransform@ previous;
+        Transform@ surface;
+        PreTransform@ previous;
         if(surfaceObject is null||!surfaceObject.GetComponent(@surface)||!surfaceObject.GetComponent(@previous))return Vector3();
         return surface.GetWorldPosition()-previous.GetPreviousWorldPosition();
     }

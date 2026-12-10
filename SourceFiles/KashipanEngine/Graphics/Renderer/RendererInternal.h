@@ -59,8 +59,8 @@ namespace KashipanEngine::RendererInternal {
 ///          作り直した瞬間、もう片方が同一フレーム内で既にコマンドリストへ積んだ描画コマンド
 ///          （まだExecuteCommandLists/GPU実行前）が参照しているリソース・ディスクリプタを
 ///          破棄してしまう。IGraphicsResourceの解放はGPUフェンス待ちを行わず即座にCOM解放＆
-///          ディスクリプタスロットを再利用可能にするため、これが原因でGPU側が無効な
-///          ScreenBuffer関連リソースを参照し、SwapChain::Presentの失敗という形でクラッシュしていた。
+///          ディスクリプタスロットを再利用可能にするため、GPU側が無効なリソースを参照して
+///          SwapChain::Presentが失敗する。
 struct MultiPassDitherScratchSet {
     /// @brief 1パス分の描画結果を書き込むスクラッチカラー（毎パス透明クリアして使い回す）
     std::unique_ptr<RenderTargetResource> scratchColor;

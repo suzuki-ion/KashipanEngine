@@ -131,16 +131,26 @@ ApiContext BuildApiContext(const std::filesystem::path &engineRoot, const std::s
         if (source) ++result.sourceFiles; else ++result.referenceFiles;
         return true;
     };
-    const auto bindingsPath = engineRoot / L"SourceFiles/KashipanEngine/Scene/Components/Script/ScriptBindings.cpp";
-    const auto bindings = Read(bindingsPath);
+    // スクリプト登録はカテゴリごとに Script/Bindings/*.cpp へ分割されている（ScriptBindings.cpp は登録順の管理のみ）。
+    struct BindingSource { std::string label; std::string text; };
+    std::vector<BindingSource> bindingSources;
+    const auto scriptDirectory = engineRoot / L"SourceFiles/KashipanEngine/Scene/Components/Script";
+    if (auto text = Read(scriptDirectory / L"ScriptBindings.cpp"); !text.empty())
+        bindingSources.push_back({ "Scene/Components/Script/ScriptBindings.cpp", std::move(text) });
+    for (const auto &path : Files(scriptDirectory / L"Bindings", false)) {
+        if (path.extension() != L".cpp") continue;
+        if (auto text = Read(path); !text.empty())
+            bindingSources.push_back({ "Scene/Components/Script/Bindings/" + PathText(path.filename()), std::move(text) });
+    }
     for (const auto &term : terms) {
         bool found = false;
         // スクリプト生成では、C++内部実装より登録済みのAngelScript宣言を強い根拠として扱う。
-        auto binding = Snippet(bindings, term, 19000);
-        if (!binding.empty()) {
+        for (const auto &bindingSource : bindingSources) {
+            auto binding = Snippet(bindingSource.text, term, 19000);
+            if (binding.empty()) continue;
             // 複数の型を問い合わせる場合、同じバインディングソースから別々の区間が必要になることがある。
             if (result.text.size() + binding.size() + 256 < maximumBytes) {
-                result.text += "\n--- ENGINE SOURCE API: Scene/Components/Script/ScriptBindings.cpp; query=" + term + " ---\n" + binding;
+                result.text += "\n--- ENGINE SOURCE API: " + bindingSource.label + "; query=" + term + " ---\n" + binding;
                 ++result.sourceFiles; found = true;
             }
         }

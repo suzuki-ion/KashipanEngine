@@ -48,7 +48,7 @@ C++ / DirectX12 ベースの自作ゲームエンジン。エディター内蔵�
   - `Objects/Collision/` — 狭域衝突判定の数学的処理（ReactPhysics3Dベースの`RigidBody`コンポーネントとは別）。
   - 直下: `EmptyObject`（基底オブジェクト型）, `IObjectComponent`, `ComponentPool`/`ChunkedPool`（コンポーネント格納/プーリング）。
 - **`Scene/`** — シーングラフ、シリアライズ、エディターUI。
-  - `Scene/Components/` — シーン単位のコンポーネント。`Script/`にAngelScript統合（`SceneScriptEngine`, `EditorToolManager`等、`EngineData/EditorTools/*.as`の読み込み元）。
+  - `Scene/Components/` — シーン単位のコンポーネント。`Script/`にAngelScript統合（`SceneScriptEngine`, `EditorToolManager`等、`EngineData/EditorTools/*.as`の読み込み元）。スクリプトへのエンジンAPI登録は`Script/Bindings/`にカテゴリ別の`.cpp`で分割され、登録順は`ScriptBindings.cpp`の`RegisterEngineScriptBindings`が管理する。
   - `Scene/Editor/` — ImGuiベースのシーンエディターUI全般（階層/インスペクター/アセットウィンドウ/プレハブシステム/`SceneCrashRecovery`等）。
   - 直下: `Scene`, `SceneManager`, `SceneFileIO`（シーンJSON永続化）。
 - **`Math/`** — コア数学型（`Vector2/3/4`, `Matrix3x3/4x4`, `Quaternion`, `Color`）。

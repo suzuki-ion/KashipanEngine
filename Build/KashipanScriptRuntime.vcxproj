@@ -392,6 +392,9 @@
     <ClCompile Include="..\SourceFiles\KashipanEngine\Splash\SplashScreen.cpp">
       <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Splash\</ObjectFileName>
     </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Splash\DevelopmentSplashScreen.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Splash\</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="..\SourceFiles\KashipanEngine\Graphics\BlueNoiseGenerator.cpp">
       <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Graphics\</ObjectFileName>
     </ClCompile>
@@ -628,8 +631,66 @@
     </ClCompile>
     <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\ScriptBindings.cpp">
       <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsCollision.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
       <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
-
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsAudio.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsCore.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsPhysics.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsPostEffect.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsRender.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsUI.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsCore.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsGameEvent.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsJson.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsMath.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsObject.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsProcedural.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsWindow.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptPredefinedGenerator.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\ScriptObjectHandle.cpp">
       <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\</ObjectFileName>
@@ -665,6 +726,12 @@
       <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\</ObjectFileName>
     </ClCompile>
     <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\SceneManager.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\SceneLoading.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\ScenePreparation.cpp">
       <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\</ObjectFileName>
     </ClCompile>
     <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\SceneFileIO.cpp">

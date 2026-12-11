@@ -421,6 +421,9 @@
     <Filter Include="SourceFiles\KashipanEngine\Scene\Components\Script">
       <UniqueIdentifier>{3139EDBD-7BFC-5341-B6C6-4F04D7C1670E}</UniqueIdentifier>
     </Filter>
+    <Filter Include="SourceFiles\KashipanEngine\Scene\Components\Script\Bindings">
+      <UniqueIdentifier>{F8D8BCCD-83AC-58D2-B490-2AADFA855B48}</UniqueIdentifier>
+    </Filter>
     <Filter Include="SourceFiles\KashipanEngine\Scene\Editor">
       <UniqueIdentifier>{7C7BDA60-CE48-555A-9958-48428DB35A2E}</UniqueIdentifier>
     </Filter>
@@ -929,6 +932,51 @@
     </ClCompile>
     <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\AngelScriptDebugServer.cpp">
       <Filter>SourceFiles\KashipanEngine\Scene\Components\Script</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsCollision.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsAudio.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsCore.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsPhysics.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsPostEffect.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsRender.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsUI.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsCore.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsGameEvent.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsJson.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsMath.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsObject.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsProcedural.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsWindow.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptPredefinedGenerator.cpp">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
     </ClCompile>
     <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\EditorToolManager.cpp">
       <Filter>SourceFiles\KashipanEngine\Scene\Components\Script</Filter>
@@ -2782,6 +2830,9 @@
     </ClInclude>
     <ClInclude Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\AngelScriptDebugServer.h">
       <Filter>SourceFiles\KashipanEngine\Scene\Components\Script</Filter>
+    </ClInclude>
+    <ClInclude Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsInternal.h">
+      <Filter>SourceFiles\KashipanEngine\Scene\Components\Script\Bindings</Filter>
     </ClInclude>
     <ClInclude Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\EditorToolManager.h">
       <Filter>SourceFiles\KashipanEngine\Scene\Components\Script</Filter>

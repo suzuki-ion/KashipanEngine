@@ -1035,6 +1035,65 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(RepositoryRoot)EngineTool
     </ClCompile>
     <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\ScriptBindings.cpp">
       <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsCollision.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsAudio.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsCore.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsPhysics.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsPostEffect.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsRender.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsComponentsUI.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsCore.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsGameEvent.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsJson.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsMath.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsObject.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsProcedural.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsWindow.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptPredefinedGenerator.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\</ObjectFileName>
       <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Compute\SceneComputeProcessor.cpp">
@@ -1846,6 +1905,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(RepositoryRoot)EngineTool
     <ClInclude Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\ScriptObjectHandle.h" />
     <ClInclude Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\ScriptComponentHandle.h" />
     <ClInclude Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\ScriptBindings.h" />
+    <ClInclude Include="..\SourceFiles\KashipanEngine\Scene\Components\Script\Bindings\ScriptBindingsInternal.h" />
     <ClInclude Include="..\SourceFiles\KashipanEngine\Scene\Components\Compute\SceneComputeProcessor.h" />
     <ClInclude Include="..\SourceFiles\KashipanEngine\Scene\Components\ISceneComponent.h" />
     <ClInclude Include="..\SourceFiles\KashipanEngine\Scene\Components\InputDeviceSettings.h" />

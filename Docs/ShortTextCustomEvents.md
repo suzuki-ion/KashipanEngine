@@ -12,7 +12,7 @@
 | シーンコンポーネント | `GameEventRouter`（`Scene/Components/GameEventRouter.h`） | イベント定義（保存される）、送信キュー、購読、配送、診断 |
 | オブジェクトコンポーネント | `GameEventListener`（`Objects/Components/GameEventListener.h`） | きっかけ（イベント受信／再生開始／接触／キー）＋条件＋動作の受信処理 |
 | 純粋データ | `GameEvents`（`Utilities/GameEvents.h`） | 名前規則、引数スキーマ、型付きペイロードの検証、JSON |
-| スクリプト | `GameEvent` 型と `EmitEvent` など（`ScriptBindings.cpp`） | 送信・購読・定義・型付き getter |
+| スクリプト | `GameEvent` 型と `EmitEvent` など（`Script/Bindings/ScriptBindingsGameEvent.cpp`） | 送信・購読・定義・型付き getter |
 | ゲーム部品 | `Health` `ContactDamage` `Pickup` `Inventory` `Lifetime` `Spawner` `Interactable` `Respawner` `Checkpoint` `Dialogue` `AnimationStateSwitcher`（`Objects/Components/GameplayComponents.h`） | 10 カテゴリの部品。イベントを送り、`GameEventListener` の「部品の命令」で操作される |
 | 短文 | `ShortTextEventRequest`（文法）、`ShortTextEventPlan`（エディタ計画・Undo） | 短文から定義・受信処理・部品を作成 |
 

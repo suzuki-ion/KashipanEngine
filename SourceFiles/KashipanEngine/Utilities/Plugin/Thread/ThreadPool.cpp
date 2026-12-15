@@ -1,5 +1,5 @@
 #include "ThreadPool.h"
-#include <KashipanEngine.h>
+#include "Debug/Logger.h"
 
 Plugin::ThreadPool::ThreadPool() {
 	size_t threadCount = std::thread::hardware_concurrency();

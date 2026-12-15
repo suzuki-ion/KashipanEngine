@@ -73,7 +73,7 @@ KashipanEngineの内部コード、及びエディター上の操作やオブジ
 
 <a id="development"></a>
 ## 開発について
-KashipanEngineの開発では、AIコーディングエージェントであるAnthropicの[Claude Code](https://claude.com/claude-code)及びOpenAIの[Codex](https://openai.com/ja-JP/codex/)を補助的に使用しています。実装方針の検討や設計は開発者自身が行い、Claude Code、Codexはその補助として利用しています。
+KashipanEngineの開発では、AIコーディングエージェントであるAnthropicの[Claude Code](https://claude.com/claude-code)及びOpenAIの[Codex](https://openai.com/ja-JP/codex/)を使用しています。2026年5月頃までのエンジンの土台は主に開発者自身が書き、2026年夏以降に追加したエディターなどの機能は、コードの多くをAIが書いています。何を作るかの判断、仕様、設計の選択、動作の確認は開発者自身が行っています。
 
 <a id="license"></a>
 ## ライセンス

@@ -900,6 +900,9 @@
     <ClCompile Include="..\SourceFiles\KashipanEngine\Objects\ParameterBinding.cpp">
       <Filter>SourceFiles\KashipanEngine\Objects</Filter>
     </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\pch.cpp">
+      <Filter>SourceFiles\KashipanEngine</Filter>
+    </ClCompile>
     <ClCompile Include="..\SourceFiles\KashipanEngine\Scene\Components\Audio\SceneAudioPlayer.cpp">
       <Filter>SourceFiles\KashipanEngine\Scene\Components\Audio</Filter>
     </ClCompile>
@@ -2793,6 +2796,9 @@
       <Filter>SourceFiles\KashipanEngine\Objects</Filter>
     </ClInclude>
     <ClInclude Include="..\SourceFiles\KashipanEngine\ObjectsHeaders.h">
+      <Filter>SourceFiles\KashipanEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\SourceFiles\KashipanEngine\pch.h">
       <Filter>SourceFiles\KashipanEngine</Filter>
     </ClInclude>
     <ClInclude Include="..\SourceFiles\KashipanEngine\Scene\Components\Audio\SceneAudioPlayer.h">

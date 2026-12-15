@@ -1,4 +1,5 @@
 #include "SkinnedMeshRenderer.h"
+#include "Graphics/PipelineManager.h"
 
 #include <algorithm>
 #include <cstdio>

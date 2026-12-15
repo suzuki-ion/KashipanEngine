@@ -11,7 +11,6 @@
 #include "Assets/MaterialManager.h"
 #include "Assets/ModelManager.h"
 #include "Graphics/IRenderTarget.h"
-#include "Graphics/PipelineManager.h"
 #include "Graphics/Resources/ConstantBufferResource.h"
 #include "Graphics/Resources/RWStructuredBufferResource.h"
 #include "Graphics/Resources/StructuredBufferResource.h"

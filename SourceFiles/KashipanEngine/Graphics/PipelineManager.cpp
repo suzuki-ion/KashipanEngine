@@ -11,6 +11,9 @@
 #include <cctype>
 
 #include "Utilities/FileIO/JSON.h"
+#include "Graphics/Pipeline/ComponentsPresetContainer.h"
+#include "Graphics/Pipeline/System/PipelineCreator.h"
+#include "Graphics/Pipeline/System/ShaderCompiler.h"
 #include "Utilities/FileIO/Directory.h"
 #include "Core/ProjectPaths.h"
 
@@ -50,8 +53,9 @@ PipelineManager::PipelineManager(Passkey<GraphicsEngine>, ID3D12Device *device, 
     assert(device != nullptr);
     device_ = device;
 
+    components_ = std::make_unique<ComponentsPresetContainer>(Passkey<PipelineManager>{});
     shaderCompiler_ = std::make_unique<ShaderCompiler>(Passkey<PipelineManager>{}, device_, cookedAssets_);
-    pipelineCreator_ = std::make_unique<PipelineCreator>(Passkey<PipelineManager>{}, device_, &components_, shaderCompiler_.get());
+    pipelineCreator_ = std::make_unique<PipelineCreator>(Passkey<PipelineManager>{}, device_, components_.get(), shaderCompiler_.get());
 
     pipelineSettingsPath_ = ProjectPaths::ToPhysical(pipelineSettingsPath);
     Json settings = LoadJSON(pipelineSettingsPath_);
@@ -109,10 +113,10 @@ bool PipelineManager::ReloadPipelines() {
     const auto previousShaderIDs = ShaderCompiler::CaptureCompiledShaderIDs(Passkey<PipelineManager>{});
     shaderCompiler_->ClearReuseCache(Passkey<PipelineManager>{});
     auto previousPipelines = std::move(pipelineInfos_);
-    auto previousComponents = std::move(components_);
+    auto previousComponents = std::move(*components_);
     try {
         pipelineInfos_.clear();
-        components_ = ComponentsPresetContainer(Passkey<PipelineManager>{});
+        *components_ = ComponentsPresetContainer(Passkey<PipelineManager>{});
         LoadPreset();
         LoadPipelines();
         pipelineCreator_->ClearRootSignatureCache(Passkey<PipelineManager>{});
@@ -121,13 +125,13 @@ bool PipelineManager::ReloadPipelines() {
     } catch (const std::exception &exception) {
         ShaderCompiler::DestroyCompiledShadersExcept(Passkey<PipelineManager>{}, previousShaderIDs);
         pipelineInfos_ = std::move(previousPipelines);
-        components_ = std::move(previousComponents);
+        *components_ = std::move(previousComponents);
         Log(std::string("Pipeline reload failed; keeping previous pipelines: ") + exception.what(), LogSeverity::Error);
         return false;
     } catch (...) {
         ShaderCompiler::DestroyCompiledShadersExcept(Passkey<PipelineManager>{}, previousShaderIDs);
         pipelineInfos_ = std::move(previousPipelines);
-        components_ = std::move(previousComponents);
+        *components_ = std::move(previousComponents);
         Log("Pipeline reload failed; keeping previous pipelines.", LogSeverity::Error);
         return false;
     }
@@ -163,18 +167,18 @@ void PipelineManager::LoadPreset() {
     using namespace Pipeline::JsonParser;
 
     const std::unordered_map<std::string, std::function<void(const Json&, const std::string&, const std::filesystem::path &)>> handlers = {
-        {"BlendState",              [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_.RegisterBlendState(n, ParseBlendState(j)); }},
-        {"ComputePipelineState",    [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_.RegisterComputePipelineState(n, ParseComputePipelineState(j)); }},
-        {"DepthStencilState",       [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_.RegisterDepthStencilState(n, ParseDepthStencilState(j)); }},
-        {"DescriptorRange",         [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_.RegisterDescriptorRange(n, ParseDescriptorRanges(j)); }},
-        {"GraphicsPipelineState",   [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_.RegisterGraphicsPipelineState(n, ParseGraphicsPipelineState(j)); }},
-        {"InputLayout",             [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_.RegisterInputLayout(n, ParseInputLayout(j)); }},
-        {"RasterizerState",         [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_.RegisterRasterizerState(n, ParseRasterizerState(j)); }},
-        {"RootConstants",           [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_.RegisterRootConstants(n, ParseRootConstants(j)); }},
-        {"RootDescriptor",          [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_.RegisterRootDescriptor(n, ParseRootDescriptor(j)); }},
-        {"RootParameter",           [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_.RegisterRootParameter(n, ParseRootParameters(j).parameters); }},
-        {"RootSignature",           [this](const Json &j, const std::string &n, const std::filesystem::path &){ auto p = ParseRootSignature(j); components_.RegisterRootSignature(n, p); }},
-        {"Sampler",                 [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_.RegisterSampler(n, ParseSamplerState(j)); }}
+        {"BlendState",              [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_->RegisterBlendState(n, ParseBlendState(j)); }},
+        {"ComputePipelineState",    [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_->RegisterComputePipelineState(n, ParseComputePipelineState(j)); }},
+        {"DepthStencilState",       [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_->RegisterDepthStencilState(n, ParseDepthStencilState(j)); }},
+        {"DescriptorRange",         [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_->RegisterDescriptorRange(n, ParseDescriptorRanges(j)); }},
+        {"GraphicsPipelineState",   [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_->RegisterGraphicsPipelineState(n, ParseGraphicsPipelineState(j)); }},
+        {"InputLayout",             [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_->RegisterInputLayout(n, ParseInputLayout(j)); }},
+        {"RasterizerState",         [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_->RegisterRasterizerState(n, ParseRasterizerState(j)); }},
+        {"RootConstants",           [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_->RegisterRootConstants(n, ParseRootConstants(j)); }},
+        {"RootDescriptor",          [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_->RegisterRootDescriptor(n, ParseRootDescriptor(j)); }},
+        {"RootParameter",           [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_->RegisterRootParameter(n, ParseRootParameters(j).parameters); }},
+        {"RootSignature",           [this](const Json &j, const std::string &n, const std::filesystem::path &){ auto p = ParseRootSignature(j); components_->RegisterRootSignature(n, p); }},
+        {"Sampler",                 [this](const Json &j, const std::string &n, const std::filesystem::path &){ components_->RegisterSampler(n, ParseSamplerState(j)); }}
         // Shader は下の特別処理で扱う
     };
 
@@ -209,17 +213,17 @@ void PipelineManager::LoadPreset() {
                 auto parsed = ParseShader(j, baseDir);
                 for (auto &stage : parsed.stages) {
                     if (stage.isUsePreset) {
-                        if (components_.HasCompiledShader(stage.presetName)) {
-                            auto reused = components_.GetCompiledShader(stage.presetName);
+                        if (components_->HasCompiledShader(stage.presetName)) {
+                            auto reused = components_->GetCompiledShader(stage.presetName);
                             if (!stage.compileInfo.name.empty() && stage.compileInfo.name != stage.presetName) {
-                                components_.RegisterCompiledShader(stage.compileInfo.name, reused);
+                                components_->RegisterCompiledShader(stage.compileInfo.name, reused);
                             }
                         } else {
                             Log(Translation("engine.graphics.pipeline.shader.blob.notfound") + stage.presetName + " " + Translation("label.filepath") + file, LogSeverity::Warning);
                         }
                     } else {
                         auto compiled = shaderCompiler_->CompileShader(stage.compileInfo);
-                        if (compiled) components_.RegisterCompiledShader(stage.compileInfo.name, compiled);
+                        if (compiled) components_->RegisterCompiledShader(stage.compileInfo.name, compiled);
                         else Log(Translation("engine.graphics.shadercompiler.compile.failed") + stage.compileInfo.filePath + " " + Translation("label.filepath") + file, LogSeverity::Error);
                     }
                 }

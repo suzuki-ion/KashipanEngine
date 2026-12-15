@@ -150,7 +150,7 @@ bool DevelopmentAssistantEditor::Show(SceneEditorContext *context, SceneEditorCo
                 const auto action = Json::parse(args).value("action", std::string{});
                 if (action == "new" || action == "load") requireSceneRefresh_ = true;
             }
-            if (parsed.value("will_rebind", false)) expectedScene_ = parsed.at("target_scene").get<std::string>();
+            if (parsed.value("will_rebind", false)) expectedScene_ = parsed.at("target_scene").template get<std::string>();
             apiLog_ += tool + ": " + (parsed.value("ok", false) ? "成功" : parsed.value("error", std::string{"失敗"})) + "\n";
             if (apiLog_.size() > 8192) apiLog_.erase(0, apiLog_.find('\n', apiLog_.size() - 8192) + 1);
             return result;

@@ -10,7 +10,6 @@
 #include "Objects/Components/PostProcessing/IPostProcessComponent.h"
 #include "Graphics/Pipeline/System/PipelineBinder.h"
 #include "Graphics/Pipeline/System/ShaderVariableBinder.h"
-#include "Graphics/PipelineManager.h"
 #include "Graphics/Resources/ConstantBufferResource.h"
 #include "Graphics/Resources/RenderTargetResource.h"
 #include "Graphics/Resources/ShaderResourceResource.h"

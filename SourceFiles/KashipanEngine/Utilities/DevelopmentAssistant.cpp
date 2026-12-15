@@ -234,7 +234,7 @@ void Discover(Provider provider, Account &account, std::atomic<bool> &cancel) {
                 auto page = ParseModels(provider, result.dump());
                 models.insert(models.end(), page.begin(), page.end());
                 if (++pages > 10 || models.size() > 512) { complete = failed = true; return {}; }
-                if (result.contains("nextCursor") && result["nextCursor"].is_string() && !result["nextCursor"].get<std::string>().empty()) {
+                if (result.contains("nextCursor") && result["nextCursor"].is_string() && !result["nextCursor"].template get<std::string>().empty()) {
                     return Json{{"id", 2}, {"method", "model/list"}, {"params", {{"limit", 100}, {"includeHidden", false}, {"cursor", result["nextCursor"]}}}}.dump() + "\n";
                 }
                 complete = true;

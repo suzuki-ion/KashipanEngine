@@ -3,8 +3,6 @@
 #include <vector>
 #include <string>
 
-#include <KashipanEngine.h>
-
 class GameTimer {
 public:
 

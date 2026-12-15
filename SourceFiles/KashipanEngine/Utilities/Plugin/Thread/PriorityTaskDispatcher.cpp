@@ -1,6 +1,6 @@
 #include "PriorityTaskDispatcher.h"
 #include <algorithm>
-#include <KashipanEngine.h>
+#include "Debug/Logger.h"
 
 Plugin::PriorityTaskDispatcher::PriorityTaskDispatcher(
 	std::function<bool(const std::function<void()>&)> addTaskFunc,

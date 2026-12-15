@@ -6,7 +6,11 @@
 
 #include <angelscript.h>
 #include <add_on/scriptarray/scriptarray.h>
+// Windows SDKの interface マクロと asbind20::interface の衝突回避（ScriptBindingsInternal.h と同様）
+#pragma push_macro("interface")
+#undef interface
 #include <asbind20/asbind.hpp>
+#pragma pop_macro("interface")
 
 #include <imgui.h>
 #include <imgui_internal.h>

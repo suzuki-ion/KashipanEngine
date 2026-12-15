@@ -20,6 +20,11 @@
     <ProjectGuid>{d1e4ef8d-2f51-44ba-8e14-0bb122cabfa6}</ProjectGuid>
     <RootNamespace>KashipanEngine</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <!-- 64bit版コンパイラを使う（既定の32bit版はメモリ上限があり遅い） -->
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+    <!-- ファイルごとにObjectFileNameが異なり、cl.exeがフォルダー単位で直列に呼ばれるのを防ぐ -->
+    <UseMultiToolTask>true</UseMultiToolTask>
+    <EnforceProcessCountAcrossBuilds>true</EnforceProcessCountAcrossBuilds>
   </PropertyGroup>
   <Import Project="$(MSBuildThisFileDirectory)RepositoryPaths.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -111,8 +116,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(RepositoryRoot)EngineTool
       <TreatWarningAsError>true</TreatWarningAsError>
       <AdditionalIncludeDirectories>$(RepositoryRoot)Externals\ReactPhysics3D\include;$(RepositoryRoot)Externals\Box2D\include;$(RepositoryRoot)Externals\Assimp\include;$(RepositoryRoot)Externals\imgui;$(RepositoryRoot)SourceFiles\MyStd;$(RepositoryRoot)Externals\DirectXTex;$(RepositoryRoot)Externals\Common;$(RepositoryRoot)Externals\utf8;$(RepositoryRoot)Externals\nlohmann;$(RepositoryRoot)SourceFiles\KashipanEngine;$(RepositoryRoot)SourceFiles\Application;%(AdditionalIncludeDirectories);$(RepositoryRoot)Externals\angelscript\include</AdditionalIncludeDirectories>
       <ObjectFileName>$(IntDir)%(Filename).obj</ObjectFileName>
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <ForcedIncludeFiles>Debug/Logger.h</ForcedIncludeFiles>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>pch.h;Debug/Logger.h</ForcedIncludeFiles>
       <OpenMPSupport>false</OpenMPSupport>
       <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
     </ClCompile>
@@ -157,8 +163,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(RepositoryRoot)EngineTool
       <TreatWarningAsError>true</TreatWarningAsError>
       <AdditionalIncludeDirectories>$(RepositoryRoot)Externals\ReactPhysics3D\include;$(RepositoryRoot)Externals\Box2D\include;$(RepositoryRoot)Externals\Assimp\include;$(RepositoryRoot)Externals\imgui;$(RepositoryRoot)SourceFiles\MyStd;$(RepositoryRoot)Externals\DirectXTex;$(RepositoryRoot)Externals\Common;$(RepositoryRoot)Externals\utf8;$(RepositoryRoot)Externals\nlohmann;$(RepositoryRoot)SourceFiles\KashipanEngine;$(RepositoryRoot)SourceFiles\Application;%(AdditionalIncludeDirectories);$(RepositoryRoot)Externals\angelscript\include</AdditionalIncludeDirectories>
       <ObjectFileName>$(IntDir)%(Filename).obj</ObjectFileName>
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <ForcedIncludeFiles>Debug/Logger.h</ForcedIncludeFiles>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>pch.h;Debug/Logger.h</ForcedIncludeFiles>
       <OpenMPSupport>false</OpenMPSupport>
       <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
     </ClCompile>
@@ -206,8 +213,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(RepositoryRoot)EngineTool
       <TreatWarningAsError>true</TreatWarningAsError>
       <AdditionalIncludeDirectories>$(RepositoryRoot)Externals\ReactPhysics3D\include;$(RepositoryRoot)Externals\Box2D\include;$(RepositoryRoot)Externals\Assimp\include;$(RepositoryRoot)Externals\imgui;$(RepositoryRoot)SourceFiles\MyStd;$(RepositoryRoot)Externals\DirectXTex;$(RepositoryRoot)Externals\Common;$(RepositoryRoot)Externals\utf8;$(RepositoryRoot)Externals\nlohmann;$(RepositoryRoot)SourceFiles\KashipanEngine;$(RepositoryRoot)SourceFiles\Application;%(AdditionalIncludeDirectories);$(RepositoryRoot)Externals\angelscript\include</AdditionalIncludeDirectories>
       <ObjectFileName>$(IntDir)%(Filename).obj</ObjectFileName>
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <ForcedIncludeFiles>Debug/Logger.h</ForcedIncludeFiles>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>pch.h;Debug/Logger.h</ForcedIncludeFiles>
       <OpenMPSupport>false</OpenMPSupport>
       <Optimization>MaxSpeed</Optimization>
       <WholeProgramOptimization>false</WholeProgramOptimization>
@@ -945,6 +953,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(RepositoryRoot)EngineTool
     </ClCompile>
     <ClCompile Include="..\SourceFiles\KashipanEngine\Input\Mouse.cpp">
       <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\Input\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\SourceFiles\KashipanEngine\pch.cpp">
+      <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\</ObjectFileName>
+      <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="..\SourceFiles\KashipanEngine\KashipanEngine.cpp">
       <ObjectFileName>$(IntDir)SourceFiles\KashipanEngine\</ObjectFileName>
@@ -1772,6 +1784,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(RepositoryRoot)EngineTool
     <ClInclude Include="..\SourceFiles\KashipanEngine\Input\EditorTestInput.h" />
     <ClInclude Include="..\SourceFiles\KashipanEngine\Input\MouseButton.h" />
     <ClInclude Include="..\SourceFiles\KashipanEngine\KashipanEngine.h" />
+    <ClInclude Include="..\SourceFiles\KashipanEngine\pch.h" />
     <ClInclude Include="..\SourceFiles\KashipanEngine\MathHeaders.h" />
     <ClInclude Include="..\SourceFiles\KashipanEngine\Math\Matrix3x3.h" />
     <ClInclude Include="..\SourceFiles\KashipanEngine\Math\Matrix4x4.h" />
@@ -2061,6 +2074,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(RepositoryRoot)EngineTool
     <ClInclude Include="..\SourceFiles\MyStd\OnlyPointer.h" />
     <ClInclude Include="..\SourceFiles\MyStd\UniversalIndex.h" />
     <ClInclude Include="..\SourceFiles\MyStd\VectorMap.h" />
+  </ItemGroup>
+  <ItemGroup Label="ExternalSourcesWithoutPCH">
+    <ClCompile Update="..\Externals\**\*.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles>Debug/Logger.h</ForcedIncludeFiles>
+    </ClCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

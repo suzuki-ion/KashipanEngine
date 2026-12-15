@@ -14,7 +14,12 @@
 
 #include <angelscript.h>
 #include <add_on/scriptarray/scriptarray.h>
+// Windows SDKのCOMヘッダー(combaseapi.h)が定義する interface マクロが asbind20 の
+// asbind20::interface と衝突するため、読み込む間だけ一時的に解除する
+#pragma push_macro("interface")
+#undef interface
 #include <asbind20/asbind.hpp>
+#pragma pop_macro("interface")
 
 #include "Math/Quaternion.h"
 #include "Math/Vector2.h"

@@ -1,6 +1,6 @@
 #include "ThreadWorker.h"
 #include <objbase.h>
-#include <KashipanEngine.h>
+#include "Debug/Logger.h"
 
 Plugin::ThreadWorker::ThreadWorker() {
 	// スレッドを起動

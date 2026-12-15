@@ -6,14 +6,14 @@
 #include <memory>
 #include "Utilities/FileIO/JSON.h"
 #include "Graphics/Pipeline/PipelineInfo.h"
-#include "Graphics/Pipeline/System/ShaderCompiler.h"
-#include "Graphics/Pipeline/ComponentsPresetContainer.h"
-#include "Graphics/Pipeline/System/PipelineCreator.h"
 #include "Graphics/Pipeline/System/ShaderVariableBinder.h"
 
 namespace KashipanEngine {
 
 class GraphicsEngine;
+class ShaderCompiler;
+class ComponentsPresetContainer;
+class PipelineCreator;
 class CookedAssets;
 class Renderer;
 
@@ -92,7 +92,8 @@ private:
     ID3D12Device *device_ = nullptr;
 
     std::unique_ptr<ShaderCompiler> shaderCompiler_;
-    ComponentsPresetContainer components_{ Passkey<PipelineManager>{} };
+    // PipelineCreator がアドレスを保持するため、中身の入れ替えは *components_ に対して行う
+    std::unique_ptr<ComponentsPresetContainer> components_;
     std::unique_ptr<PipelineCreator> pipelineCreator_;
 
     std::string pipelineSettingsPath_;
